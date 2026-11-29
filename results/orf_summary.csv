@@ -1,0 +1,5 @@
+name,strand,frame,start,end,length_nt,length_aa,matches_cds
+TEM-1,+,1,100,961,861,286,True
+TEM-2,+,1,100,961,861,286,True
+TEM-3,+,1,100,961,861,286,True
+TEM-4,+,1,100,961,861,286,True
