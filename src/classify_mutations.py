@@ -135,7 +135,8 @@ def classify_variant(cds:str, muts:list, variant_name:str) -> list:
 def apply_mutations(cds: str, muts: list) -> str:
     s = list(cds)
     # giảm dần theo position; nếu cùng position thì insertion (ưu tiên 0) đứng trước các loại khác (ưu tiên 1)
-    sorted_muts = sorted(
+    sorted_muts = s
+    orted(
         muts,
         key=lambda m: (-m["position"], 0 if m["type"] == "insertion" else 1)
     )
