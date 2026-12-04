@@ -1,0 +1,73 @@
+
+LOCUS       NG_050149                966 bp    DNA     linear   CON 08-JUN-2016
+DEFINITION  Klebsiella pneumoniae blaTEM gene for class A beta-lactamase
+            TEM-104, complete CDS.
+ACCESSION   NG_050149
+VERSION     NG_050149.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Klebsiella pneumoniae
+  ORGANISM  Klebsiella pneumoniae
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Klebsiella; Klebsiella
+            pneumoniae complex.
+REFERENCE   1  (bases 1 to 966)
+  AUTHORS   Li,J.-B., Li,X. and Yu,Y.-S.
+  TITLE     Cloning and pronucleus expression of the encoding gene of TEM-104
+            type of beta-lactamases
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 966)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-JUN-2016) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AF516719.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..966
+                     /organism="Klebsiella pneumoniae"
+                     /mol_type="genomic DNA"
+                     /db_xref="taxon:573"
+     gene            101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01103"
+                     /allele="blaTEM-104"
+     CDS             101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01103"
+                     /allele="blaTEM-104"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="class A beta-lactamase TEM-104"
+                     /protein_id="WP_063864795.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIV
+                     EIGASLIKHW"
+ORIGIN      
+        1 aacccctatt tgtttatttt tctaaataca ttcaaatatg tatccgctca tgagacaata
+       61 accctggtaa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacattttcg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgccttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca cgagtgggtt acatcgaact
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgat
+      301 gagcactttt aaagttctgc tatgtggtgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttgagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccataaccat
+      481 gagtgataac actgctgcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aactcgcctt gatcgttggg aaccggagct
+      601 gaatgaagcc ataccaaacg acgagcgtga caccacgatg cctgcagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gagccggtga gcgtgggtct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac acgacgggga gtcaggcaac
+      901 tatggatgaa cgaaatagac agatcgtcga gataggtgcc tcactgatta agcattggta
+      961 actgtc
+
+//

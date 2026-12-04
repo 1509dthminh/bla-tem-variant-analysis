@@ -1,0 +1,67 @@
+
+LOCUS       NG_056417                861 bp    DNA     linear   CON 15-DEC-2022
+DEFINITION  Escherichia coli ESY001 blaTEM gene for extended-spectrum class A
+            beta-lactamase TEM-230, complete CDS.
+ACCESSION   NG_056417
+VERSION     NG_056417.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Escherichia coli
+  ORGANISM  Escherichia coli
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Escherichia.
+REFERENCE   1  (bases 1 to 861)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-DEC-2022) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from MG821377.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..861
+                     /organism="Escherichia coli"
+                     /mol_type="genomic DNA"
+                     /strain="ESY001"
+                     /db_xref="taxon:562"
+     gene            1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_05367"
+                     /allele="blaTEM-230"
+     CDS             1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_05367"
+                     /allele="blaTEM-230"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="extended-spectrum class A beta-lactamase
+                     TEM-230"
+                     /protein_id="WP_104009854.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKTGAGERGSRGIIAALGPDGKPSRIVVIYMTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 atgagtattc aacattttcg tgtcgccctt attccctttt ttgcggcatt ttgccttcct
+       61 gtttttgctc acccagaaac gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca
+      121 cgagtgggtt acatcgaact ggatctcaac agcggtaaga tccttgagag ttttcgcccc
+      181 gaagaacgtt ttccaatgat gagcactttt aaagttctgc tatgtggtgc ggtattatcc
+      241 cgtgttgacg ccgggcaaga gcaactcggt cgccgcatac actattctca gaatgacttg
+      301 gttgagtact caccagtcac agaaaagcat cttacggatg gcatgacagt aagagaatta
+      361 tgcagtgctg ccataaccat gagtgataac actgctgcca acttacttct gacaacgatc
+      421 ggaggaccga aggagctaac cgcttttttg cacaacatgg gggatcatgt aactcgcctt
+      481 gatcgttggg aaccggagct gaatgaagcc ataccaaacg acgagcgtga caccacgatg
+      541 cctgcagcaa tggcaacaac gttgcgcaaa ctattaactg gcgaactact tactctagct
+      601 tcccggcaac aattaataga ctggatggag gcggataaag ttgcaggacc acttctgcgc
+      661 tcggcccttc cggctggctg gtttattgct gataaaactg gagccggtga gcgtgggtct
+      721 cgcggtatca ttgcagcact ggggccagat ggtaagccct cccgtatcgt agttatctac
+      781 atgacgggga gtcaggcaac tatggatgaa cgaaatagac agatcgctga gataggtgcc
+      841 tcactgatta agcattggta a
+
+//

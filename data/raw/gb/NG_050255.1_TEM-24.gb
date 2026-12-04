@@ -1,0 +1,78 @@
+
+LOCUS       NG_050255                969 bp    DNA     linear   CON 25-MAY-2022
+DEFINITION  Klebsiella pneumoniae CF 1104 blaTEM gene for extended-spectrum
+            class A beta-lactamase TEM-24, complete CDS.
+ACCESSION   NG_050255
+VERSION     NG_050255.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Klebsiella pneumoniae
+  ORGANISM  Klebsiella pneumoniae
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Klebsiella; Klebsiella
+            pneumoniae complex.
+REFERENCE   1  (bases 1 to 969)
+  AUTHORS   Chanal,C., Poupart,M.C., Sirot,D., Labia,R., Sirot,J. and Cluzel,R.
+  TITLE     Nucleotide sequences of CAZ-2, CAZ-6, and CAZ-7 beta-lactamase
+            genes
+  JOURNAL   Antimicrob. Agents Chemother. 36 (9), 1817-1820 (1992)
+   PUBMED   1416873
+REFERENCE   2
+  AUTHORS   Chanal,C., Poupart,M.C. and Sirot,D.
+  JOURNAL   Unpublished
+REFERENCE   3  (bases 1 to 969)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-MAY-2022) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from X65253.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..969
+                     /organism="Klebsiella pneumoniae"
+                     /mol_type="genomic DNA"
+                     /strain="CF 1104"
+                     /db_xref="taxon:573"
+     gene            101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_00147"
+                     /allele="blaTEM-24"
+     CDS             101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_00147"
+                     /allele="blaTEM-24"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="extended-spectrum class A beta-lactamase TEM-24"
+                     /protein_id="WP_015365452.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDKLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVK
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DSWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGTGKRGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 aacccctatt tgtttatttt tctaaataca ttcaaataag tatccgctca tgagacaata
+       61 accctgataa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacatttccg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgccttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagataa gttgggtgca cgagtgggtt acatcgagct
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgat
+      301 gagcactttt aaagttctgc tatgtggtgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttaagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccataaccat
+      481 gagtgataac actgcggcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aactcgcctt gatagttggg aaccggagct
+      601 gaatgaagcc ataccaaacg acgagcgtga caccacgatg cctgcagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gaaccggtaa gcgtgggtct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac acgacgggga gtcaggcaac
+      901 tatggatgaa cgaaatagac agatcgctga gataggtgcc tcactgatta agcattggta
+      961 actgtcaga
+
+//

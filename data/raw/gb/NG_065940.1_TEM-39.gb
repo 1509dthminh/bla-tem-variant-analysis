@@ -1,0 +1,73 @@
+
+LOCUS       NG_065940                861 bp    DNA     linear   CON 25-MAY-2022
+DEFINITION  Escherichia coli GP1453_1 blaTEM gene for inhibitor-resistant
+            broad-spectrum class A beta-lactamase TEM-39, complete CDS.
+ACCESSION   NG_065940
+VERSION     NG_065940.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Escherichia coli
+  ORGANISM  Escherichia coli
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Escherichia.
+REFERENCE   1  (bases 1 to 861)
+  AUTHORS   Findlay,J. and Avison,M.B.
+  TITLE     Novel TEM variant found in Escherichia coli from dogs in the UK
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 861)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-MAY-2022) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from MN175303.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..861
+                     /organism="Escherichia coli"
+                     /mol_type="genomic DNA"
+                     /strain="GP1453_1"
+                     /isolation_source="Dog feces"
+                     /db_xref="taxon:562"
+                     /geo_loc_name="United Kingdom"
+     gene            1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_06348"
+                     /allele="blaTEM-39"
+     CDS             1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_06348"
+                     /allele="blaTEM-39"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="inhibitor-resistant broad-spectrum class A
+                     beta-lactamase TEM-39"
+                     /protein_id="WP_148044474.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMLSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRREPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERDRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 atgagtattc aacatttccg tgtcgccctt attccctttt ttgcggcatt ttgccttcct
+       61 gtttttgctc acccagaaac gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca
+      121 cgagtgggtt acatcgagct ggatctcaac agcggtaaga tccttgagag ttttcgcccc
+      181 gaagaacgtt ttccaatgct gagcactttt aaagttctgc tatgtggtgc ggtattatcc
+      241 cgtgttgacg ccgggcaaga gcaactcggt cgccgcatac actattctca gaatgacttg
+      301 gttgagtact caccagtcac agaaaagcat cttacggatg gcatgacagt aagagaatta
+      361 tgcagtgctg ccataaccat gagtgataac actgcggcca acttacttct gacaacgatc
+      421 ggaggaccga aggagctaac cgcttttttg cacaacatgg gggatcatgt aacccgcctt
+      481 gatcgtcggg aaccggagct gaatgaagcc ataccaaacg acgagcgtga caccacgatg
+      541 cctgcagcaa tggcaacaac gttgcgcaaa ctattaactg gcgaactact tactctagct
+      601 tcccggcaac aattaataga ctggatggag gcggataaag ttgcaggacc acttctgcgc
+      661 tcggcccttc cggctggctg gtttattgct gataaatctg gagccggtga gcgtggatct
+      721 cgcggtatca ttgcagcact ggggccagat ggtaagccct cccgtatcgt agttatctac
+      781 acgacgggga gtcaggcaac tatggatgaa cgagatagac agatcgctga gataggtgcc
+      841 tcactgatta agcattggta a
+
+//

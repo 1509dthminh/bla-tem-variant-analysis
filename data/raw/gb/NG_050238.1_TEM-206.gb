@@ -1,0 +1,77 @@
+
+LOCUS       NG_050238                861 bp    DNA     linear   CON 05-AUG-2026
+DEFINITION  Escherichia coli S2.2-EK plasmid pEC-S2.2 blaTEM gene for
+            broad-spectrum class A beta-lactamase TEM-206, complete CDS.
+ACCESSION   NG_050238
+VERSION     NG_050238.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Escherichia coli
+  ORGANISM  Escherichia coli
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Escherichia.
+REFERENCE   1  (bases 1 to 861)
+  AUTHORS   von Salviati,C., Roschanski,N., Friese,A., Laube,H., Guerra-
+            Roman,B., Kaesbohrer,A., Kreienbrock,L. and Roesler,U.
+  TITLE     ESBL/AmpC-producing E. coli in German pig fattening farms: A
+            longitudinal study
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 861)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from KC783461.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..861
+                     /organism="Escherichia coli"
+                     /mol_type="genomic DNA"
+                     /strain="S2.2-EK"
+                     /isolation_source="feces"
+                     /host="pig"
+                     /db_xref="taxon:562"
+                     /plasmid="pEC-S2.2"
+                     /PCR_primers="fwd_name: tem-f, fwd_seq: gcggaacccctatttg,
+                     rev_name: tem-r, rev_seq: accaatgcttaatcagtgag"
+     gene            1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_03029"
+                     /allele="blaTEM-206"
+     CDS             1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_03029"
+                     /allele="blaTEM-206"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="broad-spectrum class A beta-lactamase TEM-206"
+                     /protein_id="WP_040197984.1"
+                     /translation="MSIQHFRVTLIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 atgagtattc aacattttcg tgtcaccctt attccctttt ttgcggcatt ttgccttcct
+       61 gtttttgctc acccagaaac gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca
+      121 cgagtgggtt acatcgaact ggatctcaac agcggtaaga tccttgagag ttttcgcccc
+      181 gaagaacgtt ttccaatgat gagcactttt aaagttctgc tatgtggtgc ggtattatcc
+      241 cgtgttgacg ccgggcaaga gcaactcggt cgccgcatac actattctca gaatgacttg
+      301 gttgagtact caccagtcac agaaaagcat cttacggatg gcatgacagt aagagaatta
+      361 tgcagtgctg ccataaccat gagtgataac actgctgcca acttacttct gacaacgatc
+      421 ggaggaccga aggagctaac cgcttttttg cacaacatgg gggatcatgt aactcgcctt
+      481 gatcgttggg aaccggagct gaatgaagcc ataccaaacg acgagcgtga caccacgatg
+      541 cctgcagcaa tggcaacaac gttgcgcaaa ctattaactg gcgaactact tactctagct
+      601 tcccggcaac aattaataga ctggatggag gcggataaag ttgcaggacc acttctgcgc
+      661 tcggcccttc cggctggctg gtttattgct gataaatctg gagccggtga gcgtgggtct
+      721 cgcggtatca ttgcagcact ggggccagat ggtaagccct cccgtatcgt agttatctac
+      781 acgacgggga gtcaggcaac tatggatgaa cgaaatagac agatcgctga gataggtgcc
+      841 tcactgatta agcattggta a
+
+//

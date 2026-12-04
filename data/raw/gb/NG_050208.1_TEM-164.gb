@@ -1,0 +1,86 @@
+
+LOCUS       NG_050208                961 bp    DNA     linear   CON 05-AUG-2026
+DEFINITION  Klebsiella pneumoniae plasmid pML1708 blaTEM gene for
+            extended-spectrum class A beta-lactamase TEM-164, complete CDS.
+ACCESSION   NG_050208
+VERSION     NG_050208.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Klebsiella pneumoniae
+  ORGANISM  Klebsiella pneumoniae
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Klebsiella; Klebsiella
+            pneumoniae complex.
+REFERENCE   1  (bases 1 to 961)
+  AUTHORS   Ben Achour,N., Mercuri,P.S., Ben Moussa,M., Galleni,M. and
+            Belhadj,O.
+  TITLE     Characterization of a novel extended-spectrum TEM-type
+            beta-lactamase, TEM-164, in a clinical strain of Klebsiella
+            pneumoniae in Tunisia
+  JOURNAL   Microb. Drug Resist. 15 (3), 195-199 (2009)
+   PUBMED   19728777
+REFERENCE   2  (bases 1 to 961)
+  AUTHORS   Nahed,B.A., Paola,M., Chedly,C., Cherifa,B., Mohamed,B.M.,
+            Jean-Marie,F., Moreno,G. and Omrane,B.
+  TITLE     A Novel Extended-Spectrum TEM-Type beta-Lactamase, TEM-162, from
+            Klebsiella pneumoniae
+  JOURNAL   Unpublished
+REFERENCE   3  (bases 1 to 961)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from EU274580.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..961
+                     /organism="Klebsiella pneumoniae"
+                     /mol_type="genomic DNA"
+                     /db_xref="taxon:573"
+                     /plasmid="pML1708"
+                     /PCR_primers="fwd_seq: ataaaattcttgaagacgaaa, rev_seq:
+                     gacagttaccaatgcttaatc"
+     gene            101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_02042"
+                     /allele="blaTEM-164"
+     CDS             101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_02042"
+                     /allele="blaTEM-164"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="extended-spectrum class A beta-lactamase
+                     TEM-164"
+                     /protein_id="WP_032492113.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQVGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQTA
+                     EIGASLIKHW"
+ORIGIN      
+        1 aacccctttt tgtttatttt tctaaataca ttcaaatatg tatccgctca tgagacaata
+       61 accctggtaa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacattttcg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgccttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagatca ggtgggtgca cgagtgggtt acatcgaact
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgat
+      301 gagcactttt aaagttctgc tatgtggtgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttgagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccataaccat
+      481 gagtgataac actgctgcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aactcgcctt gatcgttggg aaccggagct
+      601 gaatgaagcc ataccaaacg acgagcgtga caccacgatg cctgcagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gagccggtga gcgtgggtct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac acgacgggga gtcaggcaac
+      901 tatggatgaa cgaaatagac agaccgctga gataggtgcc tcactgatta agcattggta
+      961 a
+
+//

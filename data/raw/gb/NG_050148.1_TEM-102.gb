@@ -1,0 +1,73 @@
+
+LOCUS       NG_050148                929 bp    DNA     linear   CON 25-MAY-2022
+DEFINITION  Plasmid pWW100 blaTEM gene for extended-spectrum class A
+            beta-lactamase TEM-102, complete CDS.
+ACCESSION   NG_050148
+VERSION     NG_050148.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Plasmid pWW100
+  ORGANISM  Plasmid pWW100
+            other sequences; plasmids.
+REFERENCE   1  (bases 1 to 929)
+  AUTHORS   Wu,W.-Y., Lai,S.-S. and Liu,S.-T.
+  TITLE     Characterization of an extended-spectrum beta-lactamase encoded by
+            a broad-host range plasmid pWW100
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 929)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-MAY-2022) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AY040093.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..929
+                     /organism="Plasmid pWW100"
+                     /mol_type="genomic DNA"
+                     /db_xref="taxon:167474"
+                     /plasmid="pWW100"
+                     /note="broad-host range plasmid, unknown host"
+     gene            69..929
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_00178"
+                     /allele="blaTEM-102"
+     CDS             69..929
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_00178"
+                     /allele="blaTEM-102"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="extended-spectrum class A beta-lactamase
+                     TEM-102"
+                     /protein_id="WP_063864794.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFVRPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAAVGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 aatatgtcaa cagctcatga gcaataccct ggtaaatgct ttcaataata atgaaaaagg
+       61 gaaggagtat gagtattcaa cattttcgtg tcgcccttat tccctttttt gcggcatttt
+      121 gccttcctgt ttttgtacgc ccagaaacgc tggtgaaagt aaaagatgct gaagatcagt
+      181 tgggtgcacg agtgggttac atcgaactgg atctcaacag cggtaagatc cttgagagtt
+      241 ttcgccccga agaacgtttt ccaatgatga gcacttttaa agttctgcta tgtggtgcgg
+      301 tattatcccg tgttgacgcc gggcaagagc aactcggacg ccgcatacac tattctcaga
+      361 atgacttggt tgagtactca ccagtcacag aaaagcatct tacggatggc atgacagtaa
+      421 gagaattatg cagtgctgcc ataaccatga gtgataacac tgctgccaac ttacttctga
+      481 caacgatcgg aggaccgaag gagctaaccg cttttttgca caacatgggg gatcatgtaa
+      541 ctcgccttga tcgttgggaa ccggagctga atgaagccat accaaacgac gagcgtgaca
+      601 ccacgatgcc tgtagcaatg gcaacgactt tgcgcaaact attaactggc gaactactta
+      661 ctctagcttc ccggcaacaa ttaatagact ggatggaggc ggataaagtt gcaggaccac
+      721 ttctgcgctc ggcccttccg gctggctggt ttattgctga taaatctgga gccggtgagc
+      781 gggggtctcg cggtatcatt gcagcagtcg ggccagatgg taagccctcc cgtatcgtag
+      841 ttatctacac gacggggagt caggcaacta tggatgaacg aaatagacag atcgctgaga
+      901 taggtgcctc actgattaag cattggtaa
+
+//

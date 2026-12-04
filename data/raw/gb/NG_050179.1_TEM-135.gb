@@ -1,0 +1,82 @@
+
+LOCUS       NG_050179               1061 bp    DNA     linear   CON 05-AUG-2026
+DEFINITION  Salmonella enterica subsp. enterica serovar Typhimurium plasmid
+            pFPTB1 blaTEM gene for broad-spectrum class A beta-lactamase
+            TEM-135, complete CDS.
+ACCESSION   NG_050179
+VERSION     NG_050179.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Salmonella enterica subsp. enterica serovar Typhimurium (Salmonella
+            typhimurium)
+  ORGANISM  Salmonella enterica subsp. enterica serovar Typhimurium
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Salmonella.
+REFERENCE   1
+  AUTHORS   Pasquali,F., Kehrenberg,C., Manfreda,G. and Schwarz,S.
+  TITLE     Physical linkage of Tn3 and part of Tn1721 in a tetracycline and
+            ampicillin resistance plasmid from Salmonella Typhimurium
+  JOURNAL   J. Antimicrob. Chemother. 55 (4), 562-565 (2005)
+   PUBMED   15731203
+REFERENCE   2  (bases 1 to 1061)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AJ634602.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..1061
+                     /organism="Salmonella enterica subsp. enterica serovar
+                     Typhimurium"
+                     /mol_type="genomic DNA"
+                     /serovar="Typhimurium"
+                     /isolate="66"
+                     /host="Oryctolagus cuniculus (rabbit)"
+                     /db_xref="taxon:90371"
+                     /plasmid="pFPTB1"
+                     /geo_loc_name="Italy:Padova"
+     gene            101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01319"
+                     /allele="blaTEM-135"
+     CDS             101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01319"
+                     /allele="blaTEM-135"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="broad-spectrum class A beta-lactamase TEM-135"
+                     /protein_id="WP_015058868.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTTPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 aacccctatt tgtttatttt tctaaataca ttcaaatatg tatccgctca tgagacaata
+       61 accctggtaa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacattttcg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgccttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca cgagtgggtt acatcgaact
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgat
+      301 gagcactttt aaagttctgc tatgtggtgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttgagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccataaccat
+      481 gagtgataac actgctgcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aactcgcctt gatcgttggg aaccggagct
+      601 gaatgaagcc ataccaaacg acgagcgtga caccacgacg cctgcagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gagccggtga gcgtgggtct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac acgacgggga gtcaggcaac
+      901 tatggatgaa cgaaatagac agatcgctga gataggtgcc tcactgatta agcattggta
+      961 actgtcagac caagtttact catatatact ttagattgat ttaaaaactt catttttaat
+     1021 ttaaaaggat ctaggtgaag atcctttttg ataatctcat g
+
+//

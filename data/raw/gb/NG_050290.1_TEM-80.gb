@@ -1,0 +1,76 @@
+
+LOCUS       NG_050290                974 bp    DNA     linear   CON 25-MAY-2022
+DEFINITION  Enterobacter cloacae blaTEM gene for inhibitor-resistant
+            broad-spectrum class A beta-lactamase TEM-80, complete CDS.
+ACCESSION   NG_050290
+VERSION     NG_050290.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Enterobacter cloacae
+  ORGANISM  Enterobacter cloacae
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Enterobacter; Enterobacter
+            cloacae complex.
+REFERENCE   1  (bases 1 to 974)
+  AUTHORS   Arpin,C., Labia,R., Dubois,V., Noury,P., Souquet,M. and Quentin,C.
+  TITLE     TEM-80, a novel inhibitor-resistant beta-lactamase in a clinical
+            isolate of Enterobacter cloacae
+  JOURNAL   Antimicrob. Agents Chemother. 46 (5), 1183-1189 (2002)
+   PUBMED   11959543
+REFERENCE   2  (bases 1 to 974)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-MAY-2022) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AF347054.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..974
+                     /organism="Enterobacter cloacae"
+                     /mol_type="genomic DNA"
+                     /db_xref="taxon:550"
+                     /note="encoded by conjugative plasmid"
+     gene            101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_00797"
+                     /allele="blaTEM-80"
+     CDS             101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_00797"
+                     /allele="blaTEM-80"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="inhibitor-resistant broad-spectrum class A
+                     beta-lactamase TEM-80"
+                     /protein_id="WP_063865024.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMLSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAVTMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERDRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 aacccctatt tgtttatttt tctaaataca ttcaaatatg tatccgctca tgagacaata
+       61 accctgataa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacatttccg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgccttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca cgagtgggtt acatcgaact
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgct
+      301 gagcactttt aaagttctgc tatgtggcgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttgagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccgtaaccat
+      481 gagtgataac actgcggcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aactcgcctt gatcgttggg aaccggagct
+      601 gaatgaagcc ataccaaacg acgagcgtga caccacgatg cctgcagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gagccggtga gcgtgggtct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac acgacgggga gtcaggcaac
+      901 tatggatgaa cgagatagac agatcgctga gataggtgcc tcactgatta agcattggta
+      961 actgtcagac caag
+
+//

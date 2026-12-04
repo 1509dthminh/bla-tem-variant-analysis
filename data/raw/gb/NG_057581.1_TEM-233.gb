@@ -1,0 +1,76 @@
+
+LOCUS       NG_057581                861 bp    DNA     linear   CON 26-JUN-2018
+DEFINITION  Escherichia coli E9A52022 blaTEM gene for class A beta-lactamase
+            TEM-233, complete CDS.
+ACCESSION   NG_057581
+VERSION     NG_057581.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Escherichia coli
+  ORGANISM  Escherichia coli
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Escherichia.
+REFERENCE   1  (bases 1 to 861)
+  AUTHORS   Rogovskyy,A.S., Gillis,D.C., Park,K.S., Lee,J.H., Jeon,J.H. and
+            Lee,S.H.
+  TITLE     A Novel Complex Mutant beta-Lactamase, TEM-1-like, produced by
+            Escherichia coli
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 861)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-MAY-2018) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from MH270416.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..861
+                     /organism="Escherichia coli"
+                     /mol_type="genomic DNA"
+                     /strain="E9A52022"
+                     /isolation_source="fluid from the left hind leg"
+                     /host="Arabian horse"
+                     /db_xref="taxon:562"
+                     /collection_date="12-May-2014"
+                     /collected_by="Artem S. Rogovskyy"
+     gene            1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_05558"
+                     /allele="blaTEM-233"
+     CDS             1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_05558"
+                     /allele="blaTEM-233"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="class A beta-lactamase TEM-233"
+                     /protein_id="WP_109791184.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEHLGRRIHYSQNDLVE
+                     SPPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDEANRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 atgagtattc aacatttccg tgtcgccctt attccctttt ttgcggcatt ttgccttcct
+       61 gtttttgctc acccagaaac gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca
+      121 cgagtgggtt acatcgaact ggatctcaac agcggtaaga tccttgagag ttttcgcccc
+      181 gaagaacgtt ttccaatgat gagcactttt aaagttctgc tatgtggtgc ggtattatcc
+      241 cgtgtggacg ccgggcaaga gcacctcggt cgccgcatac actattctca gaatgacttg
+      301 gttgagtccc caccagtcac agaaaagcat cttacggatg gcatgacagt aagagaatta
+      361 tgcagtgctg ccataaccat gagtgataac actgctgcca acttacttct gacaacgatc
+      421 ggaggaccga aggagctaac cgcttttttg cacaacatgg gggatcatgt aactcgcctt
+      481 gatcgttggg aaccggagct gaatgaagcc ataccaaacg acgagcgtga caccacgatg
+      541 cctgcagcaa tggcaacaac gttgcgcaaa ctattaactg gcgaactact tactctagct
+      601 tcccggcaac aattaataga ctggatggag gcggataaag ttgcaggacc acttctgcgc
+      661 tcggcccttc cggctggctg gtttattgct gataaatctg gagccggtga gcgtgggtct
+      721 cgcggtatca ttgcagcact ggggccagat ggtaagccct cccgtatcgt agttatctac
+      781 acgacgggga gtcaggcaac tatggatgaa gcaaatagac agatcgctga gataggtgcc
+      841 tcactgatta agcattggta a
+
+//

@@ -1,0 +1,83 @@
+
+LOCUS       NG_068038                861 bp    DNA     linear   CON 13-JUL-2020
+DEFINITION  Neisseria gonorrhoeae NG59 blaTEM gene for class A beta-lactamase
+            TEM-228, complete CDS.
+ACCESSION   NG_068038
+VERSION     NG_068038.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Neisseria gonorrhoeae
+  ORGANISM  Neisseria gonorrhoeae
+            Bacteria; Pseudomonadati; Pseudomonadota; Betaproteobacteria;
+            Neisseriales; Neisseriaceae; Neisseria.
+REFERENCE   1  (bases 1 to 861)
+  AUTHORS   Stefanelli,P., Carannante,A., Bonanno,C.L., Cusini,M., Ghisetti,V.,
+            Mencacci,A., Barbui,A.M., Prignano,G., Vocale,C. and Vacca,P.
+  TITLE     Retrospective molecular study of gonococci isolated in two time
+            periods 2003-2004 and 2014-2015: analysis of
+            Penicillinase-producing Neisseria gonorrhoeae and their blaTEM gene
+            variants
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 861)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-JUL-2020) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from KY851075.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            The sequence as originally reported had an incomplete coding region
+            feature because of a missing stop codon. The stop codon in this
+            record was completed by homology to a closely related complete
+            coding region.
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..861
+                     /organism="Neisseria gonorrhoeae"
+                     /mol_type="genomic DNA"
+                     /strain="NG59"
+                     /isolation_source="urethral discharge from a patient"
+                     /host="Homo sapiens"
+                     /db_xref="taxon:485"
+                     /geo_loc_name="Italy: Tourin"
+                     /collection_date="2016"
+                     /collected_by="Istituto Superiore di Sanita"
+     gene            1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_06678"
+                     /allele="blaTEM-228"
+     CDS             1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_06678"
+                     /allele="blaTEM-228"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="class A beta-lactamase TEM-228"
+                     /protein_id="WP_164461302.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPATMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 atgagtattc aacattttcg tgtcgccctt attccctttt ttgcggcatt ttgccttcct
+       61 gtttttgctc acccagaaac gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca
+      121 cgagtgggtt acatcgaact ggatctcaac agcggtaaga tccttgagag ttttcgcccc
+      181 gaagaacgtt ttccaatgat gagcactttt aaagttctgc tatgtggtgc ggtattatcc
+      241 cgtgttgacg ccgggcaaga gcaactcggt cgccgcatac actattctca gaatgacttg
+      301 gttgagtact caccagtcac agaaaagcat cttacggatg gcatgacagt aagagaatta
+      361 tgcagtgctg ccataaccat gagtgataac actgctgcca acttacttct gacaacgatc
+      421 ggaggaccga aggagctaac cgcttttttg cacaacatgg gggatcatgt aactcgcctt
+      481 gatcgttggg aaccggagct gaatgaagcc ataccaaacg acgagcgtga caccacgatg
+      541 cctgcaacaa tggcaacaac gttgcgcaaa ctattaactg gcgaactact tactctagct
+      601 tcccggcaac aattaataga ctggatggag gcggataaag ttgcaggacc acttctgcgc
+      661 tcggcccttc cggctggctg gtttattgct gataaatctg gagccggtga gcgtgggtct
+      721 cgcggtatca ttgcagcact ggggccagat ggtaagccct cccgtatcgt agttatctac
+      781 acgacgggga gtcaggcaac tatggatgaa cgaaatagac agatcgctga gataggtgcc
+      841 tcactgatta agcattggta a
+
+//

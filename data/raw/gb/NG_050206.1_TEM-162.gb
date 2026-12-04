@@ -1,0 +1,79 @@
+
+LOCUS       NG_050206                943 bp    DNA     linear   CON 05-AUG-2026
+DEFINITION  Acinetobacter haemolyticus plasmid pUPI191 blaTEM gene for class A
+            beta-lactamase TEM-162, complete CDS.
+ACCESSION   NG_050206
+VERSION     NG_050206.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Acinetobacter haemolyticus
+  ORGANISM  Acinetobacter haemolyticus
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Moraxellales; Moraxellaceae; Acinetobacter.
+REFERENCE   1  (bases 1 to 943)
+  AUTHORS   Yavankar,S.P. and Chopade,B.A.
+  TITLE     Molecular characterization of beta-lactamase gene encoded by
+            plasmid pUPI191 from A. haemolyticus TA34 isolated from tribal
+            population of India
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 943)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from EF468463.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..943
+                     /organism="Acinetobacter haemolyticus"
+                     /mol_type="genomic DNA"
+                     /isolate="TA34"
+                     /db_xref="taxon:29430"
+                     /plasmid="pUPI191"
+                     /geo_loc_name="India: Maharashtra, Satpuda Ranges"
+                     /PCR_primers="fwd_seq: ttgcgctcactgcccaatattcagtcg,
+                     rev_seq: agcgcagcgagtaatattcggaggaagcgga"
+                     /note="isolated from tribal population never exposed to
+                     modern antibiotics"
+     gene            67..927
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01917"
+                     /allele="blaTEM-162"
+     CDS             67..927
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01917"
+                     /allele="blaTEM-162"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="class A beta-lactamase TEM-162"
+                     /protein_id="WP_063864872.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPKTLVKVKDAENQLGARVGY
+                     IELDLNSGKILESFRPEKRFPMMSTFKVLLCGAVLSRIDAGQEQLGRRIHYSQSDVVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 catcgactcg gactacgacc attacccctg ataatgcttc ataatattag aaaaaggaga
+       61 aagagtatga gtattcaaca tttccgtgtc gcccttattc ccttttttgc ggctttttgc
+      121 cttcctgttt ttgctcaccc aaaaacgctg gtgaaagtaa aagatgctga aaatcagttg
+      181 ggtgcacgag tgggttacat cgaactggat ctcaacagcg gtaagatcct tgagagtttt
+      241 cgccccgaaa aacgttttcc aatgatgagc acttttaaag ttctgctatg tggcgcggta
+      301 ttatcccgta ttgacgccgg gcaagagcaa ctcggtcgcc gcatacacta ttctcagagt
+      361 gacgtggttg agtactcacc agtcacagaa aagcatctta cggatggcat gacagtaaga
+      421 gaattatgca gtgctgccat aaccatgagt gataacactg cggccaactt acttctgaca
+      481 acgatcggag gaccgaagga gctaaccgct tttttgcaca acatggggga tcatgtaact
+      541 cgccttgatc gttgggaacc ggagctgaat gaagccatac caaacgacga gcgtgacacc
+      601 acgatgcctg tagcaatggc aacaacgttg cgcaaactat taactggcga actacttact
+      661 ctagcttccc ggcaacaatt aatagactgg atggaggcgg ataaagttgc aggaccactt
+      721 ctgcgctcgg cccttccggc tggctggttt attgctgata aatctggagc cggtgagcgt
+      781 gggtctcgcg gtatcattgc agcactgggg ccagatggta agccctcccg tatcgtagtt
+      841 atctacacga cggggagtca ggcaactatg gatgaacgaa atagacagat cgctgagata
+      901 ggtgcctcac tgattaagca ttggtaactg tcagaccaag ttt
+
+//

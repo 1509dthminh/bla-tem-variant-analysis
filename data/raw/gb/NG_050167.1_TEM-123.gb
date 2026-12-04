@@ -1,0 +1,71 @@
+
+LOCUS       NG_050167                858 bp    DNA     linear   CON 25-MAY-2022
+DEFINITION  Proteus mirabilis blaTEM gene for extended-spectrum class A
+            beta-lactamase TEM-123, complete CDS.
+ACCESSION   NG_050167
+VERSION     NG_050167.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Proteus mirabilis
+  ORGANISM  Proteus mirabilis
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Morganellaceae; Proteus.
+REFERENCE   1  (bases 1 to 858)
+  AUTHORS   Perilli,M. and Amicosante,G.
+  TITLE     Characterization of a new beta-lactamase (TEM-123) in a Proteus
+            mirabilis clinical isolate
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 858)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-MAY-2022) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AY327539.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..858
+                     /organism="Proteus mirabilis"
+                     /mol_type="genomic DNA"
+                     /db_xref="taxon:584"
+     gene            1..858
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01232"
+                     /allele="blaTEM-123"
+     CDS             1..858
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01232"
+                     /allele="blaTEM-123"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="extended-spectrum class A beta-lactamase
+                     TEM-123"
+                     /protein_id="WP_063864809.1"
+                     /translation="MSIKHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVK
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGASERGSRGIIALGPDGKPSRIVVIYTTGSQATMDEANRQIAE
+                     IGASLIKHW"
+ORIGIN      
+        1 atgagtatta aacatttccg tgtcgccctt attccctttt ttgcggcatt ttgccttcct
+       61 gtttttgctc acccagaaac gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca
+      121 cgagtgggtt acatcgagct ggatctcaac agcggtaaga tccttgagag ttttcgcccc
+      181 gaagaacgtt ttccaatgat gagcactttt aaagttctgc tatgtggtgc ggtattatcc
+      241 cgtgttgacg ccgggcaaga gcaactcggt cgccgcatac actattctca gaatgacttg
+      301 gttaagtact caccagtcac agaaaagcat cttacggatg gcatgacagt aagagaatta
+      361 tgcagtgctg ccataaccat gagtgataac actgcggcca acttacttct gacaacgatc
+      421 ggaggaccga aggagctaac cgcttttttg cacaacatgg gggatcatgt aactcgcctt
+      481 gatcgttggg aaccggagct gaatgaagcc ataccaaacg acgagcgtga caccacgatg
+      541 cctgcagcaa tggcaacaac gttgcgcaaa ctattaactg gcgaactact tactctagct
+      601 tcccggcaac aattaataga ctggatggag gcggataaag ttgcaggacc acttctgcgc
+      661 tcggcccttc cggctggctg gtttattgct gataaatctg gagccagtga gcgtggatct
+      721 cgcggtatca ttgcactggg gccagatggt aagccctccc gtatcgtagt tatctacacg
+      781 acggggagtc aggcaactat ggatgaagca aatagacaga tcgctgagat aggtgcctca
+      841 ctgattaagc attggtaa
+
+//

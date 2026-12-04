@@ -1,0 +1,78 @@
+
+LOCUS       NG_050175                961 bp    DNA     linear   CON 25-MAY-2022
+DEFINITION  Salmonella enterica subsp. enterica serovar Typhimurium blaTEM gene
+            for extended-spectrum class A beta-lactamase TEM-131, complete CDS.
+ACCESSION   NG_050175
+VERSION     NG_050175.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Salmonella enterica subsp. enterica serovar Typhimurium (Salmonella
+            typhimurium)
+  ORGANISM  Salmonella enterica subsp. enterica serovar Typhimurium
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Salmonella.
+REFERENCE   1  (bases 1 to 961)
+  AUTHORS   Kruger,T., Szabo,D., Keddy,K.H., Deeley,K., Marsh,J.W., Hujer,A.M.,
+            Bonomo,R.A. and Paterson,D.L.
+  TITLE     Infections with nontyphoidal Salmonella species producing TEM-63 or
+            a novel TEM enzyme, TEM-131, in South Africa
+  JOURNAL   Antimicrob. Agents Chemother. 48 (11), 4263-4270 (2004)
+   PUBMED   15504851
+REFERENCE   2  (bases 1 to 961)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-MAY-2022) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AY436361.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..961
+                     /organism="Salmonella enterica subsp. enterica serovar
+                     Typhimurium"
+                     /mol_type="genomic DNA"
+                     /serovar="Typhimurium"
+                     /db_xref="taxon:90371"
+     gene            101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01243"
+                     /allele="blaTEM-131"
+     CDS             101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01243"
+                     /allele="blaTEM-131"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="extended-spectrum class A beta-lactamase
+                     TEM-131"
+                     /protein_id="WP_063864850.1"
+                     /translation="MSIQHFRVALIPFFAAFCFPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVK
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DSWEPELNEAIPNDERDTTTPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGTGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 aacccctatt tgtttatttt tctaaataca ttcaaatatg tatccgctca tgagacaata
+       61 accctgataa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacatttccg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgctttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca cgagtgggtt acatcgagct
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgat
+      301 gagcactttt aargttctgc tatgtggtgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttaagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccataaccat
+      481 gagtgataac actgcggcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aacccgcctt gatagttggg aaccggagct
+      601 gaatgaagcc ataccaaacg acgagcgtga caccacgacg cctgcagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gaaccggtga gcgtgggtct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac acgacgggga gtcaggcaac
+      901 tatggatgaa cgaaatagac agatcgctga gataggtgcc tcactgatta agcattggta
+      961 a
+
+//

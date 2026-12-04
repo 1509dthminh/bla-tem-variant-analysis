@@ -1,0 +1,87 @@
+
+LOCUS       NG_050224                958 bp    DNA     linear   CON 14-MAY-2026
+DEFINITION  Proteus mirabilis 7001324 plasmid unnamed blaTEM gene for
+            extended-spectrum class A beta-lactamase TEM-187, complete CDS.
+ACCESSION   NG_050224
+VERSION     NG_050224.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Proteus mirabilis
+  ORGANISM  Proteus mirabilis
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Morganellaceae; Proteus.
+REFERENCE   1  (bases 1 to 958)
+  AUTHORS   Corvec,S., Beyrouthy,R., Cremet,L., Aubin,G.G., Robin,F., Bonnet,R.
+            and Reynaud,A.
+  TITLE     TEM-187, a New Extended-Spectrum beta-Lactamase with Weak Activity
+            in a Proteus mirabilis Clinical Strain
+  JOURNAL   Antimicrob. Agents Chemother. 57 (5), 2410-2412 (2013)
+   PUBMED   23478954
+REFERENCE   2  (bases 1 to 958)
+  AUTHORS   Cremet,L., Bemer,P., Rome,J., Juvin,M.-E., Navas,D., Bourigault,C.,
+            Guillouzouic,A., Lepelletier,D., Asseray,N., Perrouin-Verbe,B. and
+            Corvec,S.
+  TITLE     ESBL-producing Proteus mirabilis isolates: a 3-year period
+            misidentified clonal outbreak in a French physical medicine
+            department
+  JOURNAL   Unpublished
+REFERENCE   3  (bases 1 to 958)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-MAY-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from HM246246.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..958
+                     /organism="Proteus mirabilis"
+                     /mol_type="genomic DNA"
+                     /strain="7001324"
+                     /isolation_source="urine sample from a patient
+                     hospitalized in a French physical medicine department"
+                     /host="Homo sapiens"
+                     /db_xref="taxon:584"
+                     /plasmid="unnamed"
+     gene            101..958
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_02563"
+                     /allele="blaTEM-187"
+     CDS             101..958
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_02563"
+                     /allele="blaTEM-187"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="extended-spectrum class A beta-lactamase
+                     TEM-187"
+                     /protein_id="WP_032494853.1"
+                     /translation="MSIQHFRVALIPFFAAFCFPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DHWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYMTGSQATMDERNRQIA
+                     EIGASLIKH"
+ORIGIN      
+        1 aacccctatt tgtttatttt tctaaataca ttcaaatatg tatccgctca tgagacaata
+       61 accctgataa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacatttccg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgctttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca cgagtgggtt acatcgagct
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgat
+      301 gagcactttt aaagttctgc tatgtggtgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttgagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccataaccat
+      481 gagtgataac actgcggcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aacccgcctt gatcattggg aaccggagct
+      601 gaatgaagcc ataccaaacg acgagcgtga caccacgatg cctgtagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gagccggtga gcgtggatct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac atgacgggga gtcaggcaac
+      901 tatggatgaa cgaaatagac agatcgctga gataggtgcc tcactgatta agcattga
+
+//

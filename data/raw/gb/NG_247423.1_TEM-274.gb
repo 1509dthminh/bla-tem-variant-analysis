@@ -1,0 +1,67 @@
+
+LOCUS       NG_247423                899 bp    DNA     linear   CON 05-AUG-2026
+DEFINITION  Salmonella sp. CS41 blaTEM gene for class A beta-lactamase TEM-274,
+            complete CDS.
+ACCESSION   NG_247423
+VERSION     NG_247423.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Salmonella sp.
+  ORGANISM  Salmonella sp.
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Salmonella.
+REFERENCE   1  (bases 1 to 899)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from PZ563063.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..899
+                     /organism="Salmonella sp."
+                     /mol_type="genomic DNA"
+                     /strain="CS41"
+                     /db_xref="taxon:599"
+                     /geo_loc_name="India: Hyderabad,Abids"
+                     /collection_date="2025"
+     gene            39..899
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_09903"
+                     /allele="blaTEM-274"
+     CDS             39..899
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_09903"
+                     /allele="blaTEM-274"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="class A beta-lactamase TEM-274"
+                     /protein_id="WP_498365752.1"
+                     /translation="MDPQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERSRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 gggcgaattg aatttagcgg ccgcgaattc gcccttgtat ggatcctcaa catttccgtg
+       61 tcgcccttat tccctttttt gcggcatttt gccttcctgt ttttgctcac ccagaaacgc
+      121 tggtgaaagt aaaagatgct gaagatcagt tgggtgcccg agtgggttac atcgaactgg
+      181 atctcaacag cggtaagatc cttgagagtt ttcgccccga agaacgtttt ccaatgatga
+      241 gcacttttaa agttctgcta tgtggcgcgg tattatcccg tgttgacgcc gggcaagagc
+      301 aactcggtcg ccgcatacac tattctcaga atgacttggt tgagtactca ccagtcacag
+      361 aaaagcatct tacggatggc atgacagtaa gagaattatg cagtgctgcc ataaccatga
+      421 gtgataacac tgctgccaac ttacttctga caacgatcgg aggaccgaag gagctaaccg
+      481 cttttttgca caacatgggg gatcatgtaa ctcgccttga tcgttgggaa ccggagctga
+      541 atgaagccat accaaacgac gagcgtgaca ccacgatgcc tgcagcaatg gcaacaacgt
+      601 tgcgcaaact attaactggc gaactactta ctctagcttc ccggcaacaa ttaatagact
+      661 ggatggaggc ggataaagtt gcaggaccac ttctgcgctc ggcccttccg gctggctggt
+      721 ttattgctga taaatcagga gccggtgagc gtgggtctcg cggtatcatt gcagcactgg
+      781 ggccagatgg taagccctcc cgtatcgtag ttatctacac gacggggagt caggcaacta
+      841 tggatgaacg aagtagacag atcgctgaga taggtgcctc actgattaag cattggtaa
+
+//

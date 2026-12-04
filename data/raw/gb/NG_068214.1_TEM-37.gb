@@ -1,0 +1,84 @@
+
+LOCUS       NG_068214               1061 bp    DNA     linear   CON 05-AUG-2026
+DEFINITION  Escherichia coli CFS3273 plasmid pCFS3273-2 blaTEM gene for
+            inhibitor-resistant broad-spectrum class A beta-lactamase TEM-37,
+            complete CDS.
+ACCESSION   NG_068214
+VERSION     NG_068214.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Escherichia coli
+  ORGANISM  Escherichia coli
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Escherichia.
+REFERENCE   1  (bases 1 to 1061)
+  AUTHORS   Nguyen,S.V., Hurley,D., Bai,L., Naithani,A., El Garch,F.,
+            Woehrle,F., Miossec,C., Roques,B., Gaora,P.O., Bono,J.L. and
+            Fanning,S.
+  TITLE     Comparative genomics of Escherichia coli recovered from cattle
+            presenting with diarrhoea or mastitis elaborating a variable geno-
+            and phenotype under colistin selection
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1061)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from CP026934.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..1061
+                     /organism="Escherichia coli"
+                     /mol_type="genomic DNA"
+                     /strain="CFS3273"
+                     /isolation_source="Bovine adult"
+                     /host="Bos taurus"
+                     /db_xref="taxon:562"
+                     /plasmid="pCFS3273-2"
+                     /geo_loc_name="France"
+                     /collection_date="03-May-2007"
+     gene            101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_06745"
+                     /allele="blaTEM-37"
+     CDS             101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_06745"
+                     /allele="blaTEM-37"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="inhibitor-resistant broad-spectrum class A
+                     beta-lactamase TEM-37"
+                     /protein_id="WP_159373457.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMISTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERDRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 aacccctatt tgtttatttt tctaaataca ttcaaatatg tatccgctca tgagacaata
+       61 accctggtaa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacattttcg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgccttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca cgagtgggtt acatcgaact
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgat
+      301 cagcactttt aaagttctgc tatgtggtgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttgagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccataaccat
+      481 gagtgataac actgctgcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aactcgcctt gatcgttggg aaccggagct
+      601 gaatgaagcc ataccaaacg acgagcgtga caccacgatg cctgcagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gagccggtga gcgtgggtct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac acgacgggga gtcaggcaac
+      901 tatggatgaa cgagatagac agatcgctga gataggtgcc tcactgatta agcattggta
+      961 actgtcagac caagtttact catatatact ttagattgat ttaaaacttc atttttaatt
+     1021 taaaaggatc taggtgaaga tcctttttga taatctcatg a
+
+//

@@ -1,0 +1,75 @@
+
+LOCUS       NG_050184                941 bp    DNA     linear   CON 05-AUG-2026
+DEFINITION  Enterobacter cloacae plasmid EC002 blaTEM gene for broad-spectrum
+            class A beta-lactamase TEM-141, complete CDS.
+ACCESSION   NG_050184
+VERSION     NG_050184.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Enterobacter cloacae
+  ORGANISM  Enterobacter cloacae
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Enterobacter; Enterobacter
+            cloacae complex.
+REFERENCE   1  (bases 1 to 941)
+  AUTHORS   Liu,G., Ling,B.D., Xie,Y.E., Lin,L., Zeng,Y., Zhang,X. and Lei,J.
+  TITLE     Characterization of CTX-M-22 and TEM-141 Encoded by a single
+            plasmid from a clinical isolate of Enterobacter cloacae in China
+  JOURNAL   Jpn. J. Infect. Dis. 60 (5), 295-297 (2007)
+   PUBMED   17881870
+REFERENCE   2  (bases 1 to 941)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AY956335.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..941
+                     /organism="Enterobacter cloacae"
+                     /mol_type="genomic DNA"
+                     /isolation_source="clinical isolate"
+                     /db_xref="taxon:550"
+                     /plasmid="EC002"
+     gene            39..899
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01527"
+                     /allele="blaTEM-141"
+     CDS             39..899
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01527"
+                     /allele="blaTEM-141"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="broad-spectrum class A beta-lactamase TEM-141"
+                     /protein_id="WP_032491376.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVEDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 ggagctcgcg cgcctgcagg tcgacactag tggatcccat gagtattcaa catttccgtg
+       61 tcgcccttat tccctttttt gcggcatttt gccttcctgt ttttgctcac ccagaaacgc
+      121 tggtgaaagt agaagatgct gaagatcagt tgggtgcacg agtgggttac atcgaactgg
+      181 atctcaacag cggtaagatc cttgagagtt ttcgccccga agaacgtttt ccaatgatga
+      241 gcacttttaa agttctgcta tgtggtgcgg tattatcccg tgttgacgcc gggcaagagc
+      301 aactcggtcg ccgcatacac tattctcaga atgacttggt tgagtactca ccagtcacag
+      361 aaaagcatct tacggatggc atgacagtaa gagaattatg cagtgctgcc ataaccatga
+      421 gtgataacac tgctgccaac ttacttctga caacgatcgg aggaccgaag gagctaaccg
+      481 cttttttgca caacatgggg gatcatgtaa ctcgccttga tcgttgggaa ccggagctga
+      541 atgaagccat accaaacgac gagcgtgaca ccacgatgcc tgcagcaatg gcaacaacgt
+      601 tgcgcaaact attaactggc gaactactta ctctagcttc ccggcaacaa ttaatagact
+      661 ggatggaggc ggataaagtt gcaggaccac ttctgcgctc ggcccttccg gctggctggt
+      721 ttattgctga taaatctgga gccggtgagc gtgggtctcg cggtatcatt gcagcactgg
+      781 ggccagatgg taagccctcc cgtatcgtag ttatctacac gacggggagt caggcaacta
+      841 tggatgaacg aaatagacag atcgctgaga taggtgcctc actgattaag cattggtaag
+      901 aattcaaaaa gcttctcgag agtacgttta gagcggccgc g
+
+//

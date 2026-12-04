@@ -1,0 +1,80 @@
+
+LOCUS       NG_050281                861 bp    DNA     linear   CON 05-AUG-2026
+DEFINITION  Klebsiella pneumoniae subsp. pneumoniae CLSiS 3151/98 plasmid
+            pbla-TEM-68 blaTEM gene for inhibitor-resistant extended-spectrum
+            class A beta-lactamase TEM-68, complete CDS.
+ACCESSION   NG_050281
+VERSION     NG_050281.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Klebsiella pneumoniae subsp. pneumoniae
+  ORGANISM  Klebsiella pneumoniae subsp. pneumoniae
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Klebsiella; Klebsiella
+            pneumoniae complex.
+REFERENCE   1
+  AUTHORS   Fiett,J., Palucha,A., Miaczynska,B., Stankiewicz,M.,
+            Przondo-Mordarska,H., Hryniewicz,W. and Gniadkowski,M.
+  TITLE     A novel complex mutant beta-lactamase, TEM-68, identified in a
+            Klebsiella pneumoniae isolate from an outbreak of extended-spectrum
+            beta-lactamase-producing Klebsiellae
+  JOURNAL   Antimicrob. Agents Chemother. 44 (6), 1499-1505 (2000)
+   PUBMED   10817699
+REFERENCE   2  (bases 1 to 861)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AJ239002.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..861
+                     /organism="Klebsiella pneumoniae subsp. pneumoniae"
+                     /mol_type="genomic DNA"
+                     /strain="CLSiS 3151/98"
+                     /db_xref="taxon:72407"
+                     /plasmid="pbla-TEM-68"
+                     /geo_loc_name="Poland:Wroclaw"
+     gene            1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_00637"
+                     /allele="blaTEM-68"
+     CDS             1..861
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_00637"
+                     /allele="blaTEM-68"
+                     /EC_number="3.5.2.6"
+                     /function="antimicrobial resistance"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="inhibitor-resistant extended-spectrum class A
+                     beta-lactamase TEM-68"
+                     /protein_id="WP_032489741.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGASKRGSRGIIAALGPDGKPSRIVVIYMTGSQATMDELNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 atgagtattc aacattttcg tgtcgccctt attccctttt ttgcggcatt ttgccttcct
+       61 gtttttgctc acccagaaac gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca
+      121 cgagtgggtt acatcgaact ggatctcaac agcggtaaga tccttgagag ttttcgcccc
+      181 gaagaacgtt ttccaatgat gagcactttt aaagttctgc tatgtggtgc ggtattatcc
+      241 cgtgttgacg ccgggcaaga gcaactcggt cgccgcatac actattctca gaatgacttg
+      301 gttgagtact caccagtcac agaaaagcat cttacggatg gcatgacagt aagagaatta
+      361 tgcagtgctg ccataaccat gagtgataac actgcggcca acttacttct gacaacgatc
+      421 ggaggaccga aggagctaac cgcttttttg cacaacatgg gggatcatgt aacccgcctt
+      481 gatcgttggg aaccggagct gaatgaagcc ataccaaacg acgagcgtga caccacgatg
+      541 cctgcagcaa tggcaacaac gttgcgcaaa ctattaactg gcgaactact tactctagct
+      601 tcccggcaac aattaataga ctggatggag gcggataaag ttgcaggacc acttctgcgc
+      661 tcggcccttc cggctggctg gtttattgct gataaatctg gagccagtaa gcgtggatct
+      721 cgcggtatca ttgcagcact ggggccagat ggtaagccct cccgtatcgt agttatctac
+      781 atgacgggga gtcaggcaac tatggatgaa ctaaatagac agatcgctga gataggtgcc
+      841 tcactgatta agcattggta a
+
+//

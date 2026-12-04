@@ -1,0 +1,72 @@
+
+LOCUS       NG_245132               1054 bp    DNA     linear   CON 03-JUN-2025
+DEFINITION  Escherichia coli dsg_0185_gsfc blaTEM gene for class A
+            beta-lactamase TEM-264, complete CDS.
+ACCESSION   NG_245132
+VERSION     NG_245132.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Escherichia coli
+  ORGANISM  Escherichia coli
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Escherichia.
+REFERENCE   1  (bases 1 to 1054)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-MAY-2025) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from gb|JBJJAU010000011.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..1054
+                     /organism="Escherichia coli"
+                     /mol_type="genomic DNA"
+                     /strain="dsg_0185_gsfc"
+                     /isolation_source="urine"
+                     /host="Homo sapiens"
+                     /db_xref="taxon:562"
+                     /geo_loc_name="India: Gujarat"
+                     /collection_date="2023-02-15"
+     gene            94..954
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_09317"
+                     /allele="blaTEM-264"
+     CDS             94..954
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_09317"
+                     /allele="blaTEM-264"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="class A beta-lactamase TEM-264"
+                     /protein_id="WP_430702262.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVE
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGAGERGSRGIIAALGLDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 ggggatgata agtttatcac caccgactat ttgcaacagt gcctgagaca ataaccctgg
+       61 taaatgcttc aataatattg aaaaaggaag agtatgagta ttcaacattt tcgtgtcgcc
+      121 cttattccct tttttgcggc attttgcctt cctgtttttg ctcacccaga aacgctggtg
+      181 aaagtaaaag atgctgaaga tcagttgggt gcacgagtgg gttacatcga actggatctc
+      241 aacagcggta agatccttga gagttttcgc cccgaagaac gttttccaat gatgagcact
+      301 tttaaagttc tgctatgtgg tgcggtatta tcccgtgttg acgccgggca agagcaactc
+      361 ggtcgccgca tacactattc tcagaatgac ttggttgagt actcaccagt cacagaaaag
+      421 catcttacgg atggcatgac agtaagagaa ttatgcagtg ctgccataac catgagtgat
+      481 aacactgctg ccaacttact tctgacaacg atcggaggac cgaaggagct aaccgctttt
+      541 ttgcacaaca tgggggatca tgtaactcgc cttgatcgtt gggaaccgga gctgaatgaa
+      601 gccataccaa acgacgagcg tgacaccacg atgcctgcag caatggcaac aacgttgcgc
+      661 aaactattaa ctggcgaact acttactcta gcttcccggc aacaattaat agactggatg
+      721 gaggcggata aagttgcagg accacttctg cgctcggccc ttccggctgg ctggtttatt
+      781 gctgataaat ctggagccgg tgagcgtggg tctcgcggta tcattgcagc actggggcta
+      841 gatggtaagc cctcccgtat cgtagttatc tacacgacgg ggagtcaggc aactatggat
+      901 gaacgaaata gacagatcgc tgagataggt gcctcactga ttaagcattg gtaactgtca
+      961 gaccaagttt actcatatat actttagatt gatttaaaac ttcattttta atttaaaagg
+     1021 atctaggtga agatcctttt tgataatctc atga
+
+//

@@ -1,0 +1,77 @@
+
+LOCUS       NG_050182                966 bp    DNA     linear   CON 27-OCT-2026
+DEFINITION  Salmonella enterica plasmid pCN2310 blaTEM gene for
+            extended-spectrum class A beta-lactamase TEM-138, complete CDS.
+ACCESSION   NG_050182
+VERSION     NG_050182.1
+DBLINK      BioProject: PRJNA313047
+KEYWORDS    RefSeq.
+SOURCE      Salmonella enterica
+  ORGANISM  Salmonella enterica
+            Bacteria; Pseudomonadati; Pseudomonadota; Gammaproteobacteria;
+            Enterobacterales; Enterobacteriaceae; Salmonella.
+REFERENCE   1  (bases 1 to 966)
+  AUTHORS   Chouchani,C., Berlemont,R., Masmoudi,A., Galleni,M., Frere,J.M.,
+            Belhadj,O. and Ben-Mahrez,K.
+  TITLE     A novel extended-spectrum TEM-type beta-lactamase, TEM-138, from
+            Salmonella enterica serovar Infantis
+  JOURNAL   Antimicrob. Agents Chemother. 50 (9), 3183-3185 (2006)
+   PUBMED   16940125
+REFERENCE   2  (bases 1 to 966)
+  CONSRTM   NCBI Refseq Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-OCT-2026) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AY853593.1.
+            This record has been chosen as a reference for antimicrobial
+            resistance. For more general information:
+            http://www.ncbi.nlm.nih.gov/pathogens/
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..966
+                     /organism="Salmonella enterica"
+                     /mol_type="genomic DNA"
+                     /serovar="Infantis"
+                     /db_xref="taxon:28901"
+                     /plasmid="pCN2310"
+     gene            101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01477"
+                     /allele="blaTEM-138"
+     CDS             101..961
+                     /gene="blaTEM"
+                     /locus_tag="A7J11_01477"
+                     /allele="blaTEM-138"
+                     /EC_number="3.5.2.6"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="extended-spectrum class A beta-lactamase
+                     TEM-138"
+                     /protein_id="WP_032491283.1"
+                     /translation="MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGY
+                     IELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVK
+                     YSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRL
+                     DRWEPELNEAIPIDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPL
+                     LRSALPAGWFIADKSGASERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIA
+                     EIGASLIKHW"
+ORIGIN      
+        1 aacccctatt tgtttatttt tctaaataca ttcaaatatg tatccgctca tgagacaata
+       61 accctgataa atgcttcaat aatattgaaa aaggaagagt atgagtattc aacatttccg
+      121 tgtcgccctt attccctttt ttgcggcatt ttgccttcct gtttttgctc acccagaaac
+      181 gctggtgaaa gtaaaagatg ctgaagatca gttgggtgca cgagtgggtt acatcgagct
+      241 ggatctcaac agcggtaaga tccttgagag ttttcgcccc gaagaacgtt ttccaatgat
+      301 gagcactttt aaagttctgc tatgtggtgc ggtattatcc cgtgttgacg ccgggcaaga
+      361 gcaactcggt cgccgcatac actattctca gaatgacttg gttaagtact caccagtcac
+      421 agaaaagcat cttacggatg gcatgacagt aagagaatta tgcagtgctg ccataaccat
+      481 gagtgataac actgcggcca acttacttct gacaacgatc ggaggaccga aggagctaac
+      541 cgcttttttg cacaacatgg gggatcatgt aacccgcctt gatcgttggg aaccggagct
+      601 gaatgaagcc ataccaatcg acgagcgtga caccacgatg cctgcagcaa tggcaacaac
+      661 gttgcgcaaa ctattaactg gcgaactact tactctagct tcccggcaac aattaataga
+      721 ctggatggag gcggataaag ttgcaggacc acttctgcgc tcggcccttc cggctggctg
+      781 gtttattgct gataaatctg gagccagtga gcgtggatct cgcggtatca ttgcagcact
+      841 ggggccagat ggtaagccct cccgtatcgt agttatctac acgacgggga gtcaggcaac
+      901 tatggatgaa cgaaatagac agatcgctga gataggtgcc tcactgatta agcattggta
+      961 actgtc
+
+//
