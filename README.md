@@ -37,5 +37,12 @@ thêm sau
 # 6. Khai báo sử dụng AI
 có. chi tiết thêm sau
 # 7. Tài liệu tham khảo
-- Giáo trình môn học
-- Các paper tham khảo sẽ bổ sung sau 
+- Giáo trình của môn học
+- Các paper tham khảo:  
+[1] T. Palzkill, "Structural and Mechanistic Basis for Extended-Spectrum Drug-Resistance Mutations...," Front. Mol. Biosci., vol. 5, art. no. 16, Feb. 2018, doi: 10.3389/fmolb.2018.00016  (ý nghĩa từng thay thế aa trong TEM thực tế)
+
+[2] M. L. M. Salverda, J. A. G. M. de Visser, and M. Barlow, "Natural evolution of TEM-1 β-lactamase: experimental reconstruction and clinical relevance," FEMS Microbiology Reviews, vol. 34, no. 6, pp. 1015–1036, Nov. 2010, doi: 10.1111/j.1574-6976.2010.00222.x. (nguyên nhân sinh biến thể, tại sao chỉ trình bày vài đột biến kháng thuốc)
+
+
+
+
