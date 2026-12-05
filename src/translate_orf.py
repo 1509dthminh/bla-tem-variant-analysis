@@ -1,4 +1,5 @@
 import csv
+import re
 from pathlib import Path
 
 from Bio import SeqIO
@@ -216,27 +217,56 @@ def write_results(records, results_dir) -> None:
 
 
 
+def _extract_gb_tem_name(gb_path: Path) -> str:
+    match = re.search(r"(?:^|_)(TEM-[A-Za-z0-9-]+)$", gb_path.stem)
+    if not match:
+        raise ValueError(f"{gb_path}: không tìm thấy tên biến thể TEM- trong tên file")
+    return match.group(1)
+
+
+def _variant_sort_key(name: str) -> tuple[int, str]:
+    match = re.search(r"(\d+)", name)
+    return (int(match.group(1)), name) if match else (10**9, name)
+
+
 def main(project_dir=None):
     if project_dir is None:
         project_dir = Path(__file__).resolve().parent.parent
 
     project_dir = Path(project_dir)
-    raw_dir = project_dir / "data" / "raw"
-    input_paths = sorted(raw_dir.glob("TEM-*_full.fasta"))
+    gb_dir = project_dir / "data" / "raw" / "gb"
+    full_genes_dir = project_dir / "data" / "raw" / "full_genes"
+    gb_paths = sorted(gb_dir.glob("*.gb"))
 
-    if not input_paths:
-        raise FileNotFoundError(f"Không tìm thấy FASTA trong {raw_dir}")
+    if not gb_paths:
+        raise FileNotFoundError(f"Không tìm thấy GenBank trong {gb_dir}")
+
+    fasta_by_stem = {p.stem: p for p in full_genes_dir.glob("*.fasta")}
+    paired_inputs = sorted(
+        ((_extract_gb_tem_name(p), p) for p in gb_paths),
+        key=lambda item: _variant_sort_key(item[0]),
+    )
 
     records = []
 
-    for path in input_paths:
-        name = path.stem.removesuffix("_full")
+    for name, gb_path in paired_inputs:
+        gb_record = SeqIO.read(gb_path, "genbank")
+        fasta_path = (
+            fasta_by_stem.get(f"{name}_full")
+            or fasta_by_stem.get(gb_record.id.replace(".", "_"))
+        )
+        if fasta_path is None:
+            raise FileNotFoundError(
+                f"{name}: không tìm thấy FASTA đầy đủ trong {full_genes_dir}"
+            )
 
-        _, sequence = read_fasta(path)
+        _, sequence = read_fasta(fasta_path)
         sequence = normalize(sequence)
-        validate(sequence)
-
-        gb_record = SeqIO.read(raw_dir / f"{name}.gb", "genbank")
+        try:
+            validate(sequence)
+        except ValueError as exc:
+            print(f"{name}: skipped - {exc}")
+            continue
 
         if sequence != str(gb_record.seq).upper():
             raise ValueError(

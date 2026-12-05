@@ -1,4 +1,5 @@
 import csv
+import re
 from pathlib import Path
 
 
@@ -64,15 +65,23 @@ def write_fasta(path, header, seq) -> None:
 
 
 
+def extract_tem_name(header: str, path: Path) -> str:
+    match = re.search(r"\b(TEM-[A-Za-z0-9-]+)\b", header)
+    if not match:
+        raise ValueError(f"{path}: không tìm thấy tên biến thể TEM- trong header")
+    return match.group(1)
+
+
 def main(project_dir: Path | None = None) -> None:
     if project_dir is None:
         project_dir = Path(__file__).resolve().parent.parent
+    project_dir = Path(project_dir)
 
-    raw_dir = project_dir / "data" / "raw"
+    raw_dir = project_dir / "data" / "raw" / "cds"
     clean_dir = project_dir / "data" / "clean"
     results_dir = project_dir / "results"
 
-    input_paths = sorted(raw_dir.glob("TEM-*_cds.fasta"))
+    input_paths = sorted(raw_dir.glob("*.fasta"))
     if not input_paths:
         raise FileNotFoundError(f"Không tìm thấy file CDS trong {raw_dir}")
 
@@ -80,11 +89,11 @@ def main(project_dir: Path | None = None) -> None:
     records = []
     stats = []
     for input_path in input_paths:
-        _, seq = read_fasta(input_path)
+        header, seq = read_fasta(input_path)
         seq = normalize(seq)
         if not seq:
             raise ValueError(f"{input_path}: sequence must not be blank")
-        name = input_path.stem.removesuffix("_cds")
+        name = extract_tem_name(header, input_path)
         error = None
         try:
             validate(seq)
