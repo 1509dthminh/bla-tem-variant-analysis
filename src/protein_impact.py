@@ -9,6 +9,7 @@ from protein_align import check_protein,load_blosum62,global_align,protein_stats
 
 CLASSES = {"aliphatic": "AGILPV", "aromatic": "FWY", "sulfur": "CM",
            "hydroxyl": "ST", "basic": "RHK", "acidic": "DE", "amide": "NQ"}
+# theo chemical (mạch bên của aa là loại nhóm hóa học nào)
 AA_TO_CLASS = {aa: name for name, aas in CLASSES.items() for aa in aas}
 ANNOT_COLS = ("blosum62", "class_change", "label", "known_site")
 
