@@ -50,7 +50,7 @@ def load_reference(path)->set:
     ref = set()
     with open(path,"r",encoding="utf-8",newline="") as f:
         for row in csv.DictReader(f):
-           ref.add((int(row["aa_position_seq"]),
+           ref.add((int(row["aa_position"]),
                      row["aa_old"].strip().upper(),
                      row["aa_new"].strip().upper()))
     return ref
