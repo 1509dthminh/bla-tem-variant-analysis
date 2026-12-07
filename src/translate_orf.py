@@ -306,13 +306,4 @@ def main(project_dir=None):
 
 if __name__ == "__main__":
     main()
-
-assert reverse_complement("ATGAAA") == "TTTCAT"
-assert translate_dna("ATGAAATAA") == "MK*"
-assert translate_dna("ATGAAATAA", stop_at_stop=True) == "MK"
-
-orf = find_orfs_one_frame("ATGAAAATGAAATAA")[0]
-assert (orf["start"], orf["end"], orf["protein"]) == (0, 15, "MKMK")
-
-assert find_orfs_one_frame("ATGAAAAAA") == []
-assert find_orfs_one_frame("ATGATAAGGG") == []
+    

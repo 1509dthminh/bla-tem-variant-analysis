@@ -1,0 +1,51 @@
+query,accession,hit_name,identity_pct,alignment_length,evalue,bit_score,query_coverage_pct
+TEM-1,AII99784.1,bla_A7120 [Broad host range vector vector pCVD004],100.0,286,0.0,591.0,100.0
+TEM-1,APX42443.1,"beta-lactamase TEM-1, partial [Acinetobacter baumannii]",100.0,285,0.0,590.0,99.65
+TEM-1,CAA48214.1,"beta-lactamase,human IgG3 hinge fusion, partial [synthetic construct]",100.0,286,0.0,590.0,100.0
+TEM-1,WP_218377321.1,TEM family class A beta-lactamase [Klebsiella pneumoniae],99.65,286,0.0,589.0,100.0
+TEM-1,QNL34027.1,Class A beta-lactamase (plasmid) [Klebsiella pneumoniae],100.0,286,0.0,588.0,100.0
+TEM-1,XP_013335878.1,"hypothetical protein, conserved [Eimeria maxima]",99.301,286,0.0,588.0,100.0
+TEM-1,WP_063864874.1,class A beta-lactamase TEM-166 [Escherichia coli],99.65,286,0.0,588.0,100.0
+TEM-1,AAO21433.1,extended-spectrum beta-lactamase/aminoglycoside modifying enzyme fusion protein [synthetic construct],99.301,286,0.0,587.0,100.0
+TEM-1,WP_073938165.1,TEM family class A beta-lactamase [Streptomyces sp. CB02400],98.951,286,0.0,587.0,100.0
+TEM-1,WP_109545059.1,class A beta-lactamase TEM-232 [Klebsiella pneumoniae],99.301,286,0.0,587.0,100.0
+TEM-2,AII99784.1,bla_A7120 [Broad host range vector vector pCVD004],99.65,286,0.0,589.0,100.0
+TEM-2,CAA48214.1,"beta-lactamase,human IgG3 hinge fusion, partial [synthetic construct]",99.65,286,0.0,588.0,100.0
+TEM-2,APX42443.1,"beta-lactamase TEM-1, partial [Acinetobacter baumannii]",99.649,285,0.0,588.0,99.65
+TEM-2,WP_218377321.1,TEM family class A beta-lactamase [Klebsiella pneumoniae],99.301,286,0.0,587.0,100.0
+TEM-2,XP_013335878.1,"hypothetical protein, conserved [Eimeria maxima]",98.951,286,0.0,587.0,100.0
+TEM-2,QNL34027.1,Class A beta-lactamase (plasmid) [Klebsiella pneumoniae],99.65,286,0.0,587.0,100.0
+TEM-2,AAO21433.1,extended-spectrum beta-lactamase/aminoglycoside modifying enzyme fusion protein [synthetic construct],98.951,286,0.0,586.0,100.0
+TEM-2,WP_063864874.1,class A beta-lactamase TEM-166 [Escherichia coli],99.301,286,0.0,586.0,100.0
+TEM-2,WP_073938165.1,TEM family class A beta-lactamase [Streptomyces sp. CB02400],98.601,286,0.0,585.0,100.0
+TEM-2,WP_109545059.1,class A beta-lactamase TEM-232 [Klebsiella pneumoniae],98.951,286,0.0,585.0,100.0
+TEM-3,WP_063864899.1,MULTISPECIES: extended-spectrum class A beta-lactamase TEM-21 [Gammaproteobacteria],99.65,286,0.0,588.0,100.0
+TEM-3,AII99784.1,bla_A7120 [Broad host range vector vector pCVD004],98.951,286,0.0,586.0,100.0
+TEM-3,APX42443.1,"beta-lactamase TEM-1, partial [Acinetobacter baumannii]",98.947,285,0.0,585.0,99.65
+TEM-3,CAA48214.1,"beta-lactamase,human IgG3 hinge fusion, partial [synthetic construct]",98.951,286,0.0,585.0,100.0
+TEM-3,WP_032489980.1,extended-spectrum class A beta-lactamase TEM-88 [Klebsiella pneumoniae],98.951,286,0.0,585.0,100.0
+TEM-3,WP_218377321.1,TEM family class A beta-lactamase [Klebsiella pneumoniae],98.601,286,0.0,584.0,100.0
+TEM-3,WP_420354203.1,class A beta-lactamase TEM-261 [Providencia stuartii],98.601,286,0.0,584.0,100.0
+TEM-3,QNL34027.1,Class A beta-lactamase (plasmid) [Klebsiella pneumoniae],98.951,286,0.0,583.0,100.0
+TEM-3,XP_013335878.1,"hypothetical protein, conserved [Eimeria maxima]",98.252,286,0.0,583.0,100.0
+TEM-3,WP_063864874.1,class A beta-lactamase TEM-166 [Escherichia coli],98.601,286,0.0,583.0,100.0
+TEM-10,AII99784.1,bla_A7120 [Broad host range vector vector pCVD004],99.301,286,0.0,588.0,100.0
+TEM-10,WP_109545059.1,class A beta-lactamase TEM-232 [Klebsiella pneumoniae],99.301,286,0.0,587.0,100.0
+TEM-10,APX42443.1,"beta-lactamase TEM-1, partial [Acinetobacter baumannii]",99.298,285,0.0,587.0,99.65
+TEM-10,CAA48214.1,"beta-lactamase,human IgG3 hinge fusion, partial [synthetic construct]",99.301,286,0.0,586.0,100.0
+TEM-10,WP_218377321.1,TEM family class A beta-lactamase [Klebsiella pneumoniae],98.951,286,0.0,585.0,100.0
+TEM-10,QNL34027.1,Class A beta-lactamase (plasmid) [Klebsiella pneumoniae],99.301,286,0.0,585.0,100.0
+TEM-10,XP_013335878.1,"hypothetical protein, conserved [Eimeria maxima]",98.601,286,0.0,584.0,100.0
+TEM-10,WP_063864874.1,class A beta-lactamase TEM-166 [Escherichia coli],98.951,286,0.0,584.0,100.0
+TEM-10,AAO21433.1,extended-spectrum beta-lactamase/aminoglycoside modifying enzyme fusion protein [synthetic construct],98.601,286,0.0,583.0,100.0
+TEM-10,WP_073938165.1,TEM family class A beta-lactamase [Streptomyces sp. CB02400],98.252,286,0.0,583.0,100.0
+TEM-52,WP_032489980.1,extended-spectrum class A beta-lactamase TEM-88 [Klebsiella pneumoniae],99.65,286,0.0,588.0,100.0
+TEM-52,WP_420354203.1,class A beta-lactamase TEM-261 [Providencia stuartii],99.301,286,0.0,587.0,100.0
+TEM-52,AII99784.1,bla_A7120 [Broad host range vector vector pCVD004],98.951,286,0.0,585.0,100.0
+TEM-52,WP_259425961.1,TEM family class A beta-lactamase [Escherichia coli],98.601,286,0.0,585.0,100.0
+TEM-52,WP_063864899.1,MULTISPECIES: extended-spectrum class A beta-lactamase TEM-21 [Gammaproteobacteria],98.951,286,0.0,584.0,100.0
+TEM-52,APX42443.1,"beta-lactamase TEM-1, partial [Acinetobacter baumannii]",98.947,285,0.0,584.0,99.65
+TEM-52,ARF41987.1,beta-lactamase TEM-1 variant [synthetic construct],98.601,286,0.0,583.0,100.0
+TEM-52,CAA48214.1,"beta-lactamase,human IgG3 hinge fusion, partial [synthetic construct]",98.951,286,0.0,583.0,100.0
+TEM-52,ARF36932.1,beta-lactamase TEM-1 variant [synthetic construct],98.601,286,0.0,583.0,100.0
+TEM-52,WP_218377321.1,TEM family class A beta-lactamase [Klebsiella pneumoniae],98.601,286,0.0,583.0,100.0
