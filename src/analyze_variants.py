@@ -83,17 +83,20 @@ def _prepare_missense(impact_df: pd.DataFrame) -> pd.DataFrame:
         return df
 
     df["codon"] = df["codon"].astype(int)
-    df["aa_old"] = df["aa_old"].astype(str).str.strip().str.upper()
-    df["aa_new"] = df["aa_new"].astype(str).str.strip().str.upper()
-    df["blosum62"] = pd.to_numeric(df["blosum62"], errors="coerce")
+    df["aa_old"] = df["aa_old"].fillna("").astype(str).str.strip().str.upper()
+    df["aa_new"] = df["aa_new"].fillna("").astype(str).str.strip().str.upper()
+    blosum_col = df["blosum62"] if "blosum62" in df.columns else pd.Series(float("nan"), index=df.index)
+    df["blosum62"] = pd.to_numeric(blosum_col, errors="coerce")
 
-    ambler_num = pd.to_numeric(df["ambler_position"], errors="coerce")
+    ambler_col = df["ambler_position"] if "ambler_position" in df.columns else pd.Series(float("nan"), index=df.index)
+    ambler_num = pd.to_numeric(ambler_col, errors="coerce")
     df["ambler"] = [
         int(val) if pd.notna(val) else seq_to_ambler(int(pos))
         for val, pos in zip(ambler_num, df["codon"])
     ]
 
-    raw_labels = df["label"].astype(str).str.strip()
+    label_col = df["label"] if "label" in df.columns else pd.Series("", index=df.index)
+    raw_labels = label_col.fillna("").astype(str).str.strip()
     df["label"] = [
         lbl if lbl else f"{old}{amb}{new}"
         for lbl, old, amb, new in zip(raw_labels, df["aa_old"], df["ambler"], df["aa_new"])
@@ -226,7 +229,7 @@ def plot_hotspot_lollipop(
 
     fig, ax = plt.subplots(figsize=(10.5, 4.8))
     if not hotspots_df.empty:
-        top_df = hotspots_df.nlargest(top_n, "n_variants")
+        top_df = hotspots_df.nlargest(top_n, "n_variants", keep="all")
         top_codons = set(top_df["codon"])
         is_top = hotspots_df["codon"].isin(top_codons)
 
@@ -321,7 +324,7 @@ def plot_freq_vs_blosum(
     valid = sub_df.dropna(subset=["blosum62"]).copy() if not sub_df.empty else pd.DataFrame()
     if not valid.empty:
         valid["x_plot"] = _spread_x_positions(valid["blosum62"], valid["n_variants"])
-        top_df = valid.nlargest(top_n, "n_variants")
+        top_df = valid.nlargest(top_n, "n_variants", keep="all")
         top_labels = set(top_df["label"])
         is_top = valid["label"].isin(top_labels)
 

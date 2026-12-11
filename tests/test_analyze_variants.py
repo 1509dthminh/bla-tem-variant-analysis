@@ -67,8 +67,8 @@ def test_build_hotspots_filters_missense_and_aggregates_metrics():
             {"variant": "TEM-239", "aa_position": "5", "ambler_position": "7", "label": "", "aa_old": "", "aa_new": "", "type": "inframe_insertion", "blosum62": "", "known_site": ""},
             {"variant": "TEM-2", "aa_position": "162", "ambler_position": "164", "label": "R164S", "aa_old": "R", "aa_new": "S", "type": "missense", "blosum62": "-1", "known_site": "R164S"},
             {"variant": "TEM-2", "aa_position": "162", "ambler_position": "164", "label": "R164S", "aa_old": "R", "aa_new": "S", "type": "missense", "blosum62": "-1", "known_site": "R164S"},
-            {"variant": "TEM-3", "aa_position": "162", "ambler_position": "164", "label": "R164H", "aa_old": "R", "aa_new": "H", "type": "missense", "blosum62": "0", "known_site": "R164H"},
-            {"variant": "TEM-4", "aa_position": "162", "ambler_position": "164", "label": "R164H", "aa_old": "R", "aa_new": "H", "type": "missense", "blosum62": "0", "known_site": "R164H"},
+            {"variant": "TEM-3", "aa_position": "162", "ambler_position": "164", "label": "R164H", "aa_old": "R", "aa_new": "H", "type": "missense", "blosum62": "2", "known_site": "R164H"},
+            {"variant": "TEM-4", "aa_position": "162", "ambler_position": "164", "label": "R164H", "aa_old": "R", "aa_new": "H", "type": "missense", "blosum62": "2", "known_site": "R164H"},
             {"variant": "TEM-5", "aa_position": "162", "ambler_position": "164", "label": "R164C", "aa_old": "R", "aa_new": "C", "type": "missense", "blosum62": "-3", "known_site": "R164C"},
             {"variant": "TEM-3", "aa_position": "102", "ambler_position": "104", "label": "E104K", "aa_old": "E", "aa_new": "K", "type": "missense", "blosum62": "1", "known_site": "E104K"},
             {"variant": "TEM-4", "aa_position": "37", "ambler_position": "39", "label": "Q39K", "aa_old": "Q", "aa_new": "K", "type": "missense", "blosum62": "1", "known_site": "Q39K"},
@@ -87,7 +87,7 @@ def test_build_hotspots_filters_missense_and_aggregates_metrics():
     assert top["frac_variants"] == pytest.approx(0.8)
     assert top["n_distinct_alts"] == 3
     assert top["alts"] == "H;C;S"
-    assert top["mean_blosum62"] == pytest.approx(-1.0)
+    assert top["mean_blosum62"] == pytest.approx(0.0)
     assert top["known_site"] == "R164H;R164C;R164S"
 
 
@@ -242,3 +242,73 @@ def test_analyze_variants_end_to_end_creates_all_four_outputs(tmp_path):
     for fig_path in (lollipop_path, blosum_path):
         assert fig_path.exists()
         assert fig_path.read_bytes()[:4] == b"\x89PNG"
+
+
+def test_build_hotspots_and_sub_freq_handle_nan_none_labels_and_nonnumeric_blosum():
+    df = pd.DataFrame(
+        [
+            {"variant": "TEM-2", "aa_position": 102, "ambler_position": None, "label": None, "aa_old": "E", "aa_new": "K", "type": "missense", "blosum62": "1", "known_site": None},
+            {"variant": "TEM-3", "aa_position": 236, "ambler_position": float("nan"), "label": float("nan"), "aa_old": "G", "aa_new": "S", "type": "missense", "blosum62": "invalid", "known_site": float("nan")},
+        ]
+    )
+    hot = build_hotspots(df, total_variants=2, reference={(102, "E", "K"), (236, "G", "S")})
+    by_codon = hot.set_index("codon")
+    assert by_codon.loc[102, "ambler"] == 104
+    assert by_codon.loc[102, "known_site"] == "E104K"
+    assert by_codon.loc[236, "ambler"] == 238
+    assert by_codon.loc[236, "known_site"] == "G238S"
+    assert pd.isna(by_codon.loc[236, "mean_blosum62"])
+
+    sub = build_substitution_freq(df)
+    assert set(sub["label"]) == {"E104K", "G238S"}
+
+
+def test_plot_hotspot_lollipop_highlights_all_tied_top_hotspots(tmp_path, monkeypatch):
+    import matplotlib.pyplot as plt
+
+    captured_axes = []
+    real_subplots = plt.subplots
+
+    def spy_subplots(*args, **kwargs):
+        fig, ax = real_subplots(*args, **kwargs)
+        captured_axes.append(ax)
+        return fig, ax
+
+    monkeypatch.setattr(plt, "subplots", spy_subplots)
+
+    hot_df = pd.DataFrame(
+        [
+            {"codon": 19, "ambler": 21, "aa_ref": "L", "n_variants": 19},
+            {"codon": 102, "ambler": 104, "aa_ref": "E", "n_variants": 53},
+            {"codon": 261, "ambler": 265, "aa_ref": "T", "n_variants": 19},
+        ]
+    )
+    out = plot_hotspot_lollipop(hot_df, tmp_path / "tied.png", top_n=2)
+    assert out.exists()
+    texts = [t.get_text() for t in captured_axes[0].texts]
+    assert "E104 (53)" in texts
+    assert "L21 (19)" in texts
+    assert "T265 (19)" in texts
+
+
+def test_analyze_variants_zero_missense_end_to_end(tmp_path):
+    results_dir = tmp_path / "results"
+    results_dir.mkdir()
+    (results_dir / "mutations_protein.csv").write_text(
+        "variant,aa_position,codon_old,codon_new,aa_old,aa_new,type,dna_position,length\n"
+        "TEM-2,6,TTT,TTC,F,F,synonymous,18,1\n",
+        encoding="utf-8",
+    )
+    (results_dir / "protein_impact.csv").write_text(
+        "variant,aa_position,ambler_position,label,aa_old,aa_new,type,blosum62,class_change,known_site\n"
+        "TEM-2,6,8,,F,F,synonymous,,,\n",
+        encoding="utf-8",
+    )
+
+    spectrum_path, hotspots_path, lollipop_path, blosum_path = analyze_variants(project_dir=tmp_path)
+    hot = pd.read_csv(hotspots_path, keep_default_na=False)
+    assert list(hot.columns) == HOTSPOT_COLUMNS
+    assert len(hot) == 0
+    assert spectrum_path.exists()
+    assert lollipop_path.read_bytes()[:4] == b"\x89PNG"
+    assert blosum_path.read_bytes()[:4] == b"\x89PNG"
