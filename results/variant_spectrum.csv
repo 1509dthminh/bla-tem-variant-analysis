@@ -1,0 +1,6 @@
+mut_type,n_changes,n_variants,fraction
+missense,588,230,0.498305
+synonymous,583,155,0.494068
+frameshift,4,2,0.00339
+inframe_deletion,4,4,0.00339
+inframe_insertion,1,1,0.000847

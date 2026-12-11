@@ -5,10 +5,13 @@ from analyze_variants import (
     HOTSPOT_COLUMNS,
     SPECTRUM_COLUMNS,
     SUBSTITUTION_COLUMNS,
+    analyze_variants,
     build_hotspots,
     build_substitution_freq,
     build_variant_spectrum,
     load_inputs,
+    plot_freq_vs_blosum,
+    plot_hotspot_lollipop,
 )
 
 
@@ -138,3 +141,104 @@ def test_build_substitution_freq_counts_distinct_variants_per_label():
     assert list(out["label"]) == ["E104K", "G238S"]
     assert list(out["n_variants"]) == [2, 1]
     assert list(out["blosum62"]) == [1.0, 0.0]
+
+
+def test_plot_functions_create_nonempty_pngs_and_handle_empty_data(tmp_path):
+    hot_df = pd.DataFrame(
+        [
+            {
+                "codon": 162,
+                "ambler": 164,
+                "aa_ref": "R",
+                "n_variants": 61,
+                "frac_variants": 0.264069,
+                "n_distinct_alts": 3,
+                "alts": "S;H;C",
+                "mean_blosum62": -0.770492,
+                "known_site": "R164S;R164H;R164C",
+            },
+            {
+                "codon": 102,
+                "ambler": 104,
+                "aa_ref": "E",
+                "n_variants": 53,
+                "frac_variants": 0.229437,
+                "n_distinct_alts": 1,
+                "alts": "K",
+                "mean_blosum62": 1.0,
+                "known_site": "E104K",
+            },
+        ]
+    )
+    sub_df = pd.DataFrame(
+        [
+            {"label": "E104K", "codon": 102, "ambler": 104, "aa_old": "E", "aa_new": "K", "blosum62": 1.0, "n_variants": 53},
+            {"label": "R164S", "codon": 162, "ambler": 164, "aa_old": "R", "aa_new": "S", "blosum62": -1.0, "n_variants": 36},
+            {"label": "R164H", "codon": 162, "ambler": 164, "aa_old": "R", "aa_new": "H", "blosum62": 0.0, "n_variants": 18},
+        ]
+    )
+
+    for label, h_data, s_data in [
+        ("populated", hot_df, sub_df),
+        ("empty", pd.DataFrame(columns=HOTSPOT_COLUMNS), pd.DataFrame(columns=SUBSTITUTION_COLUMNS)),
+    ]:
+        lol_path = plot_hotspot_lollipop(h_data, tmp_path / label / "hotspot_lollipop.png")
+        blo_path = plot_freq_vs_blosum(s_data, tmp_path / label / "freq_vs_blosum.png")
+        for fig_path in (lol_path, blo_path):
+            assert fig_path.exists()
+            data = fig_path.read_bytes()
+            assert len(data) > 0
+            assert data[:4] == b"\x89PNG"
+
+
+def test_analyze_variants_end_to_end_creates_all_four_outputs(tmp_path):
+    results_dir = tmp_path / "results"
+    results_dir.mkdir()
+    (results_dir / "mutations_protein.csv").write_text(
+        "variant,aa_position,codon_old,codon_new,aa_old,aa_new,type,dna_position,length\n"
+        "TEM-2,6,TTT,TTC,F,F,synonymous,18,1\n"
+        "TEM-2,162,CGT,AGT,R,S,missense,484,1\n"
+        "TEM-3,102,GAG,AAG,E,K,missense,304,1\n"
+        "TEM-3,162,CGT,AGT,R,S,missense,484,1\n"
+        "TEM-239,5,,,,,inframe_insertion,13,3\n",
+        encoding="utf-8",
+    )
+    (results_dir / "protein_impact.csv").write_text(
+        "variant,aa_position,ambler_position,label,aa_old,aa_new,type,blosum62,class_change,known_site\n"
+        "TEM-2,6,8,,F,F,synonymous,,,\n"
+        "TEM-2,162,164,R164S,R,S,missense,-1,basic->hydroxyl,R164S\n"
+        "TEM-3,102,104,E104K,E,K,missense,1,acidic->basic,E104K\n"
+        "TEM-3,162,164,R164S,R,S,missense,-1,basic->hydroxyl,R164S\n"
+        "TEM-239,5,7,,,,inframe_insertion,,,\n",
+        encoding="utf-8",
+    )
+    (results_dir / "reference_mutations.csv").write_text(
+        "variant,aa_position,aa_old,aa_new\n"
+        "TEM-2,162,R,S\n",
+        encoding="utf-8",
+    )
+
+    spectrum_path, hotspots_path, lollipop_path, blosum_path = analyze_variants(project_dir=tmp_path)
+
+    assert spectrum_path == results_dir / "variant_spectrum.csv"
+    assert hotspots_path == results_dir / "hotspots.csv"
+    assert lollipop_path == results_dir / "figures" / "hotspot_lollipop.png"
+    assert blosum_path == results_dir / "figures" / "freq_vs_blosum.png"
+
+    spec = pd.read_csv(spectrum_path, keep_default_na=False)
+    assert list(spec.columns) == SPECTRUM_COLUMNS
+    assert spec.loc[spec["mut_type"] == "missense", "n_changes"].item() == 3
+    assert spec.loc[spec["mut_type"] == "missense", "n_variants"].item() == 2
+    assert spec.loc[spec["mut_type"] == "missense", "fraction"].item() == pytest.approx(0.6)
+
+    hot = pd.read_csv(hotspots_path, keep_default_na=False)
+    assert list(hot.columns) == HOTSPOT_COLUMNS
+    assert list(hot["codon"]) == [162, 102]
+    assert hot.loc[hot["codon"] == 162, "frac_variants"].item() == pytest.approx(2 / 3, abs=1e-5)
+    assert hot.loc[hot["codon"] == 162, "known_site"].item() == "R164S"
+    assert hot.loc[hot["codon"] == 102, "frac_variants"].item() == pytest.approx(1 / 3, abs=1e-5)
+    assert hot.loc[hot["codon"] == 102, "known_site"].item() == ""
+
+    for fig_path in (lollipop_path, blosum_path):
+        assert fig_path.exists()
+        assert fig_path.read_bytes()[:4] == b"\x89PNG"

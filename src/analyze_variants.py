@@ -3,7 +3,8 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: F401
+import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from protein_impact import load_reference, seq_to_ambler
@@ -176,3 +177,245 @@ def build_substitution_freq(impact_df: pd.DataFrame) -> pd.DataFrame:
         .reset_index(drop=True)
     )
     return grouped[SUBSTITUTION_COLUMNS]
+
+
+def _spread_x_positions(values: pd.Series, group_keys: pd.Series) -> list[float]:
+    """Dàn nhẹ các điểm trùng tọa độ (x, y) theo trục x để không chồng lấp."""
+    df_tmp = pd.DataFrame({"x": values, "y": group_keys, "idx": range(len(values))})
+    offsets = [0.0] * len(values)
+    for _, grp in df_tmp.groupby(["x", "y"]):
+        k = len(grp)
+        if k == 1:
+            continue
+        span = min(0.32, 0.07 * (k - 1))
+        for pos, orig_idx in zip(np.linspace(-span, span, k), grp["idx"]):
+            offsets[orig_idx] = float(pos)
+    return [float(x) + dx for x, dx in zip(values, offsets)]
+
+
+def _finalize_figure(
+    fig: plt.Figure,
+    ax: plt.Axes,
+    xlabel: str,
+    ylabel: str,
+    title: str,
+    out: Path,
+    grid_axis: str = "both",
+) -> Path:
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.set_title(title)
+    ax.grid(True, axis=grid_axis, alpha=0.3)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(out, dpi=200)
+    plt.close(fig)
+    return out
+
+
+def plot_hotspot_lollipop(
+    hotspots_df: pd.DataFrame,
+    out_path: Path,
+    seq_length: int = 286,
+    top_n: int = 8,
+) -> Path:
+    """Vẽ biểu đồ lollipop số biến thể mang đột biến missense theo vị trí codon."""
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    fig, ax = plt.subplots(figsize=(10.5, 4.8))
+    if not hotspots_df.empty:
+        top_df = hotspots_df.nlargest(top_n, "n_variants")
+        top_codons = set(top_df["codon"])
+        is_top = hotspots_df["codon"].isin(top_codons)
+
+        ax.vlines(
+            hotspots_df["codon"],
+            0,
+            hotspots_df["n_variants"],
+            color="#8a9bae",
+            linewidth=1.1,
+            alpha=0.85,
+            zorder=2,
+        )
+        other_df = hotspots_df[~is_top]
+        if not other_df.empty:
+            ax.scatter(
+                other_df["codon"],
+                other_df["n_variants"],
+                color="#1f77b4",
+                s=26,
+                zorder=3,
+                label="Vị trí khác",
+            )
+        ax.scatter(
+            top_df["codon"],
+            top_df["n_variants"],
+            color="#d62728",
+            s=58,
+            zorder=4,
+            label=f"Top {len(top_df)} điểm nóng",
+        )
+
+        # Sắp theo codon để giãn nhãn các điểm nóng nằm sát nhau (ví dụ codon 236 và 237)
+        top_sorted = top_df.sort_values("codon").reset_index(drop=True)
+        prev_codon = None
+        for _, row in top_sorted.iterrows():
+            codon = int(row["codon"])
+            y_val = int(row["n_variants"])
+            dx, dy, ha = 0, 6, "center"
+            if prev_codon is not None and abs(codon - prev_codon) <= 4:
+                dx, dy, ha = 7, -3, "left"
+            ax.annotate(
+                f"{row['aa_ref']}{int(row['ambler'])} ({y_val})",
+                xy=(codon, y_val),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                ha=ha,
+                fontsize=8.5,
+                fontweight="semibold",
+                color="#9e1b1b",
+            )
+            prev_codon = codon
+
+        max_x = max(seq_length, int(hotspots_df["codon"].max()) + 4)
+        max_y = float(hotspots_df["n_variants"].max())
+        ax.set_xlim(0, max_x + 2)
+        ax.set_ylim(0, max(max_y * 1.18, 1.0))
+        ax.legend(frameon=False, loc="upper left")
+    else:
+        ax.text(
+            0.5,
+            0.5,
+            "Không có đột biến missense để vẽ",
+            ha="center",
+            va="center",
+            transform=ax.transAxes,
+            color="#666666",
+        )
+        ax.set_xlim(0, seq_length + 2)
+        ax.set_ylim(0, 1)
+
+    return _finalize_figure(
+        fig,
+        ax,
+        xlabel="Vị trí codon trên TEM-1",
+        ylabel="Số biến thể mang đột biến",
+        title="Điểm nóng đột biến missense theo vị trí codon",
+        out=out,
+        grid_axis="y",
+    )
+
+
+def plot_freq_vs_blosum(
+    sub_df: pd.DataFrame,
+    out_path: Path,
+    top_n: int = 8,
+) -> Path:
+    """Vẽ biểu đồ scatter tần suất biến thể theo điểm BLOSUM62 cho từng thay thế."""
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    fig, ax = plt.subplots(figsize=(8.0, 5.0))
+    valid = sub_df.dropna(subset=["blosum62"]).copy() if not sub_df.empty else pd.DataFrame()
+    if not valid.empty:
+        valid["x_plot"] = _spread_x_positions(valid["blosum62"], valid["n_variants"])
+        top_df = valid.nlargest(top_n, "n_variants")
+        top_labels = set(top_df["label"])
+        is_top = valid["label"].isin(top_labels)
+
+        ax.axvline(0, color="#888888", linestyle="--", linewidth=1.0, alpha=0.7, zorder=1)
+        other_df = valid[~is_top]
+        if not other_df.empty:
+            ax.scatter(
+                other_df["x_plot"],
+                other_df["n_variants"],
+                color="#1f77b4",
+                alpha=0.72,
+                s=34,
+                zorder=3,
+                label="Thay thế khác",
+            )
+        ax.scatter(
+            top_df["x_plot"],
+            top_df["n_variants"],
+            color="#d62728",
+            s=58,
+            zorder=4,
+            label=f"Top {len(top_df)} thay thế phổ biến",
+        )
+
+        top_sorted = top_df.sort_values(["blosum62", "n_variants"], ascending=[True, False])
+        for idx, (_, row) in enumerate(top_sorted.iterrows()):
+            dx = 6 if idx % 2 == 0 else -6
+            ha = "left" if dx > 0 else "right"
+            ax.annotate(
+                f"{row['label']} ({int(row['n_variants'])})",
+                xy=(row["x_plot"], row["n_variants"]),
+                xytext=(dx, 4),
+                textcoords="offset points",
+                ha=ha,
+                fontsize=8.5,
+                color="#9e1b1b",
+            )
+
+        min_x = int(np.floor(valid["blosum62"].min()))
+        max_x = int(np.ceil(valid["blosum62"].max()))
+        ax.set_xticks(range(min_x, max_x + 1))
+        ax.set_xlim(min_x - 0.7, max_x + 0.7)
+        ax.set_ylim(0, max(float(valid["n_variants"].max()) * 1.15, 1.0))
+        ax.legend(frameon=False, loc="upper left")
+    else:
+        ax.text(
+            0.5,
+            0.5,
+            "Không có dữ liệu BLOSUM62 để vẽ",
+            ha="center",
+            va="center",
+            transform=ax.transAxes,
+            color="#666666",
+        )
+
+    return _finalize_figure(
+        fig,
+        ax,
+        xlabel="Điểm BLOSUM62",
+        ylabel="Số biến thể mang thay thế",
+        title="Tần suất thay thế amino acid theo điểm BLOSUM62",
+        out=out,
+        grid_axis="both",
+    )
+
+
+def analyze_variants(project_dir: Path | None = None) -> tuple[Path, Path, Path, Path]:
+    """Chạy phân tích tổng hợp và xuất 2 bảng CSV cùng 2 biểu đồ vào results/."""
+    root = Path(__file__).resolve().parent.parent if project_dir is None else Path(project_dir)
+    results_dir = root / "results"
+    figures_dir = results_dir / "figures"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    figures_dir.mkdir(parents=True, exist_ok=True)
+
+    mutations_df, impact_df, reference = load_inputs(root)
+    total_variants = int(mutations_df["variant"].nunique()) if not mutations_df.empty else 0
+
+    spectrum_df = build_variant_spectrum(mutations_df)
+    hotspots_df = build_hotspots(impact_df, total_variants=total_variants, reference=reference)
+    sub_df = build_substitution_freq(impact_df)
+
+    spectrum_path = results_dir / "variant_spectrum.csv"
+    hotspots_path = results_dir / "hotspots.csv"
+    spectrum_df.to_csv(spectrum_path, index=False)
+    hotspots_df.to_csv(hotspots_path, index=False)
+
+    lollipop_path = plot_hotspot_lollipop(hotspots_df, figures_dir / "hotspot_lollipop.png")
+    blosum_path = plot_freq_vs_blosum(sub_df, figures_dir / "freq_vs_blosum.png")
+    return spectrum_path, hotspots_path, lollipop_path, blosum_path
+
+
+if __name__ == "__main__":
+    s_path, h_path, l_path, b_path = analyze_variants()
+    print(f"Đã lưu variant_spectrum.csv: {s_path}")
+    print(f"Đã lưu hotspots.csv: {h_path}")
+    print(f"Đã lưu hotspot_lollipop.png: {l_path}")
+    print(f"Đã lưu freq_vs_blosum.png: {b_path}")
