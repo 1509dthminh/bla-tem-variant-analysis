@@ -1,0 +1,19 @@
+metric,value,note
+n_variants,231,số biến thể so với TEM-1 (không tính TEM-1)
+n_dna_mutations,1218,số dòng trong mutations_dna.csv
+n_missense,588,số codon sai nghĩa
+mean_identity,0.990964,identity protein trung bình
+most_different_variant,TEM-194,identity thấp nhất = 0.961538
+min_identity,0.961538,
+max_identity,0.996503,
+mean_similarity,0.994627,similarity = giống hoặc BLOSUM62 > 0
+n_codon_changes,1180,số dòng trong mutations_protein.csv
+n_variants_with_indel,6,biến thể có chèn/xóa ở mức DNA
+dna_substitution,1208,
+dna_insertion,3,
+dna_deletion,7,
+codon_frameshift,4,
+codon_inframe_deletion,4,
+codon_inframe_insertion,1,
+codon_missense,588,
+codon_synonymous,583,

@@ -1,0 +1,283 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage[no-math]{fontspec}
+\usepackage{indentfirst}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, backgrounds}
+\usepackage[bookmarks=false]{hyperref}
+\usepackage{natbib}
+
+\newcommand{\blaTEM}{\textit{bla}\textsubscript{TEM}}
+\newcommand{\tem}[1]{TEM-#1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\geometry{
+  a4paper,
+  left=15mm,
+  right=15mm,
+  top=15.5mm,
+  bottom=15.5mm
+}
+\linespread{1.02}
+\setlength{\columnsep}{15pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.2pt plus 0.4pt minus 0.4pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\floatsep}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\emergencystretch=3em
+\tolerance=2000
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.60}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.60}
+
+\graphicspath{{assets/}{../assets/}{reports/latex/assets/}}
+
+\definecolor{husnavy}{RGB}{0, 51, 102}
+\definecolor{husblue}{RGB}{30, 100, 170}
+\definecolor{boxbg}{RGB}{240, 244, 250}
+\definecolor{borderblue}{RGB}{70, 130, 180}
+\definecolor{offgray}{RGB}{110, 118, 129}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\makeatletter
+\def\ps@husfancy{%
+  \def\@oddhead{\vbox to \headheight{\vss\hbox to \textwidth{\footnotesize\textbf{Nhóm AIMatic}\hfill\textit{HUS Student AI Assistant}}\vskip 2pt\hrule height 0.4pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\footnotesize\thepage\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{husfancy}
+
+\begin{document}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\setcounter{tocdepth}{2}
+
+% Trang bìa 
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\onecolumn
+\centering
+\vspace*{-1cm}
+{\fontsize{13pt}{16pt}\selectfont\textbf{ĐẠI HỌC QUỐC GIA HÀ NỘI}\\}
+{\fontsize{14pt}{18pt}\selectfont\textbf{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}\\}
+{\fontsize{13pt}{16pt}\selectfont\textbf{KHOA TOÁN - CƠ - TIN HỌC}\\}
+\vspace{0.4cm}
+\rule{0.6\textwidth}{0.8pt}
+
+\vspace{1.0cm}
+
+\vspace{1.0cm}
+
+{\fontsize{16pt}{20pt}\selectfont\textbf{BÁO CÁO ĐỒ ÁN SẢN PHẨM}\\}
+\vspace{0.25cm}
+{\fontsize{13pt}{17pt}\selectfont\textbf{HỌC PHẦN: NHẬP MÔN TIN SINH HỌC}\\}
+\vspace{0.5cm}
+{\fontsize{15pt}{21pt}\selectfont\textbf{PHÂN TÍCH TIẾN HÓA PHÂN TỬ, ẢNH HƯỞNG CỦA ĐỘT BIẾN GENE LÊN PROTEIN}\\}
+\vspace{0.35cm}
+{\fontsize{11pt}{15pt}\selectfont\textit{Cụ thể: đột biến kháng kháng sinh trên 230 biến thể gene blaTEM}\\}
+
+\vspace{1.8cm}
+\begin{minipage}{0.85\textwidth}
+\large
+\begin{tabular}{p{5.5cm}l}
+\textbf{Giảng viên hướng dẫn:} & PGS.TS Nguyễn Thị Hồng Minh \\
+\textbf{Nhóm thực hiện:} & 3 \\
+\textbf{Thành viên nhóm:} & Đinh Thị Hồng Minh --- 24001686 \\
+& Hoàng Thị Hải Hằng --- 24001667 \\
+& Trần Quang Tuấn --- 24001719 \\
+\end{tabular}
+\end{minipage}
+
+\vfill
+{\fontsize{12pt}{15pt}\selectfont\textbf{Hà Nội, Năm 2026}\\}
+\vspace*{-0.5cm}
+\end{titlepage}
+
+\clearpage
+\hypersetup{pageanchor=true}
+\onecolumn
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\twocolumn
+
+\begin{abstract}
+
+\end{abstract}
+
+\noindent\textbf{Từ khóa:} Gióng hàng, phân loại đột biến, quan hệ họ hàng
+
+\section{Giới thiệu}
+
+\subsection{Bối cảnh sinh học}
+Kháng sinh nhóm $\beta$-lactam là một trong những nhóm kháng sinh diệt khuẩn được dùng rộng rãi nhất \citep{palzkill2018}. Chúng ức chế các protein gắn penicillin (PBP), là các enzyme tạo liên kết chéo cho peptidoglycan của thành tế bào, khiến vi khuẩn không hình thành được thành tế bào hoàn chỉnh và bị tiêu diệt.
+
+Một cơ chế kháng phổ biến ở vi khuẩn Gram âm là sản xuất enzyme $\beta$-lactamase, nằm ở khoang chu chất, thủy phân vòng $\beta$-lactam và làm kháng sinh mất tác dụng. Lớp A của $\beta$-lactamase gồm nhiều họ, trong đó TEM, CTX-M và KPC được nghiên cứu nhiều \citep{palzkill2018}. Dưới áp lực chọn lọc của kháng sinh, gene mã hóa các enzyme này tích lũy đột biến điểm, mở rộng phổ cơ chất và làm các kháng sinh thế hệ mới mất tác dụng. Từ $bla{TEM-1}$, enzyme có phổ cơ chất hẹp, hơn 170 biến thể TEM đã được ghi nhận trên lâm sàng tính đến năm 2010 \citep{salverda2010}.
+
+\subsection{Bài toán}
+
+Nhóm trả lời câu hỏi: đột biến trên gene ảnh hưởng thế nào đến protein, protein của biến thể có khác nhiều so với protein của gene tham chiếu không, và các protein này có cùng họ không.
+
+\textbf{Input:} trình tự CDS của gene tham chiếu $bla{TEM-1}$ (861 nt) và tập 231 biến thể.
+
+\textbf{Output:} với mỗi biến thể có:
+\begin{enumerate}
+\item danh sách đột biến ở mức DNA (thay thế, chèn, xóa) và vị trí theo tọa độ $bla{TEM-1}$;
+\item loại của từng đột biến theo codon (đồng nghĩa, sai nghĩa, vô nghĩa, lệch khung, \dots);
+\item mức thay đổi của protein so với protein gốc (số amino acid khác, identity, điểm BLOSUM62 của từng thay thế);
+\item bằng chứng về quan hệ họ hàng giữa các protein (BLASTp, motif, ma trận identity).
+\end{enumerate}
+Các đóng góp chính của nhóm gồm:
+\begin{enumerate}
+\item cài đặt từ đầu một pipeline phân tích biến thể gene, từ dữ liệu thô đến mức tác động lên protein, trong đó thuật toán gióng hàng toàn cục (Needleman--Wunsch) được tự viết và phân tích độ phức tạp, đo thực nghiệm;
+\item kiểm thử bằng ví dụ chạy tay, bộ kiểm thử tự động và đối chiếu với các biến thể TEM-2, TEM-3, TEM-4 đã biết;
+\item so sánh hai mô hình điểm phạt khoảng trống (tuyến tính và affine) trên cùng dữ liệu;
+\item phần mở rộng: khảo sát quan hệ họ hàng của các protein bằng BLASTp, motif bảo tồn, ma trận identity và cây UPGMA.
+\end{enumerate}
+Phần 2 mô tả dữ liệu. Phần 3 trình bày các thuật toán và phương pháp. Phần 4 nêu cách cài đặt và kiểm thử. Phần 5 báo cáo kết quả, phần 6 thảo luận ý nghĩa sinh học, phần 7 nêu các giới hạn, và phần 8 kết luận.
+\section{Dữ liệu}
+
+\subsection{Nguồn}
+\label{sec:data-source}
+Trình tự nucleotide của các biến thể gene \blaTEM{} được lấy từ cơ sở dữ liệu NCBI
+\todo{ghi rõ: Reference Gene Catalog / Nucleotide; truy vấn hoặc danh sách accession; ngày tải}.
+Danh sách accession được lưu trong tệp \code{data/raw/accessions.txt}, để người đọc có thể tải lại đúng tập dữ liệu.
+Tập dữ liệu thô gồm 704 bản ghi.
+
+\subsection{Trình tự tham chiếu TEM-1}
+\label{sec:data-ref}
+Gene tham chiếu là \blaTEM{}-1 (NG_050145), với vùng mã hóa (CDS) dài 861 nt, mã hóa protein 286 amino acid.
+\tem{1} được chọn làm trình tự tham chiếu vì đây là biến thể gốc phổ biến nhất của họ enzyme này, đồng thời là tổ tiên 
+tiến hóa trực tiếp mà từ đó phần lớn các biến thể TEM khác hình thành thông qua việc tích lũy một vài đột biến điểm \citep{salverda2010}.
+Toàn bộ tọa độ đột biến trong báo cáo tính theo CDS của \tem{1} (vị trí 1--861; codon $=\lfloor (p-1)/3\rfloor+1$).
+Với protein, ngoài số thứ tự theo chuỗi, nhóm đổi sang đánh số Ambler \citep{ambler1980}
+để so với tài liệu (Mục~\ref{sec:lit}).
+
+\subsection{Làm sạch dữ liệu}
+Bước làm sạch (\code{src/fasta\_io.py}, \code{src/check\_raw.py}) áp dụng lần lượt các quy tắc ở Bảng~\ref{tab:clean};
+số chuỗi bị loại ở mỗi quy tắc được ghi lại để có thể kiểm tra.
+
+\begin{table}[H]\centering
+\caption{Các quy tắc làm sạch và số chuỗi bị loại ở từng bước.}
+\label{tab:clean}
+\begin{tabular}{cp{7.2cm}rr}
+\toprule
+Bước & Quy tắc & Bị loại & Còn lại \\
+\midrule
+0 & Dữ liệu thô & --- & \todo{N} \\
+1 & Loại chuỗi trùng hoàn toàn & \todo{n} & \todo{N} \\
+2 & Loại chuỗi chứa ký tự ngoài A, C, G, T & \todo{n} & \todo{N} \\
+3 & \todo{Quy tắc về độ dài / ATG / mã dừng (ghi đúng theo code)} & \todo{n} & \todo{N} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\todo{Nêu rõ cách xử lý bản ghi dài hơn hoặc ngắn hơn CDS của \tem{1}. Đây là chỗ cần thống nhất với phần
+dịch ORF: một số biến thể (ví dụ \tem{102}, \tem{162}) cho protein dài 297 aa thay vì 286 aa; nguyên nhân đang được kiểm tra.}
+\subsection{Thống kê tập dữ liệu}
+
+\subsection{Dữ liệu cho phần họ hàng}
+\label{sec:data-stats}
+Bảng~\ref{tab:data-stats} tóm tắt tập dữ liệu sau làm sạch và Hình~\ref{fig:len-hist} cho thấy phân bố độ dài.
+\begin{table}[H]\centering
+\caption{Thống kê dữ liệu sau làm sạch.}
+\label{tab:data-stats}
+\begin{tabular}{lrrr}
+\toprule
+ & Số lượng & Độ dài (nt) & GC (\%) \\
+\midrule
+Tham chiếu \tem{1} & 1 & 861 & 49{,}01 \\
+Biến thể & \todo{N} & \todo{min--max} & \todo{min--max} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trong đó \todo{n} biến thể có độ dài nucleotide khác 861 nt và \todo{n} biến thể có protein dài khác 286 aa.
+
+\placeholderfig{Phân bố độ dài chuỗi nucleotide của các biến thể sau làm sạch.}{Histogram độ dài (matplotlib), đặt \code{results/figures/length\_hist.png}}
+\label{fig:len-hist}
+
+
+
+\section{Kết quả}
+
+\subsection{Thời gian chạy bechmark}
+\begin{table}[h]
+\centering
+\caption{Thời gian (min của 3 lần chạy) và bộ nhớ đỉnh của gióng hàng toàn cục.}
+\begin{tabular}{llrrrrr}
+\toprule
+Loại & $n=m$ & Số ô & Thời gian (ms) & $\mu$s/ô & Bộ nhớ (KB) \\
+\midrule
+DNA     & 100 & 10\,201  & 2{,}33  & 0{,}229 & 288 \\
+DNA     & 200 & 40\,401  & 9{,}15  & 0{,}226 & 1\,137 \\
+DNA     & 400 & 160\,801 & 43{,}1  & 0{,}268 & 4\,347 \\
+DNA     & 800 & 641\,601 & 182{,}7 & 0{,}285 & 18\,244 \\
+Protein & 50  & 2\,601   & 0{,}90  & 0{,}347 & 99 \\
+Protein & 100 & 10\,201  & 2{,}51  & 0{,}246 & 363 \\
+Protein & 200 & 40\,401  & 10{,}43 & 0{,}258 & 1\,392 \\
+Protein & 286 & 82\,369  & 21{,}14 & 0{,}257 & 2\,956 \\
+Thật (TEM-1 vs TEM-3) & 861 & 743\,044 & 218{,}0 & 0{,}293 & 25\,799 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Thời gian chạy và bộ nhớ}
+\label{sec:benchmark}
+
+Bảng~\ref{tab:benchmark} và Hình~\ref{fig:runtime} trình bày thời gian và bộ nhớ đỉnh của hàm gióng hàng toàn cục trên chuỗi ngẫu nhiên (DNA: 100--800 nt; protein: 50--286 aa) và trên một cặp thật (TEM-1 và TEM-3, $861\times861$). Mỗi điểm lấy thời gian nhỏ nhất của 3 lần chạy sau một lần chạy khởi động; bộ nhớ đo riêng bằng \texttt{tracemalloc}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/runtime_vs_length.png}
+  \caption{Thời gian gióng hàng theo độ dài chuỗi (thang log--log). Đường nét đứt có độ dốc 2 tương ứng $O(n^2)$; ngôi sao là cặp thật TEM-1 và TEM-3.}
+  \label{fig:runtime}
+\end{figure}
+
+Thời gian gióng hàng tăng khoảng 4 lần khi độ dài tăng gấp đôi, với độ dốc log--log là $2{,}11$ (DNA) và $1{,}83$ (protein), phù hợp với độ phức tạp thời gian $O(mn)$. Thời gian trên mỗi ô gần như không đổi ($0{,}23$--$0{,}29\ \mu$s với DNA; $0{,}25$--$0{,}26\ \mu$s với protein khi $n\ge100$). Độ dốc protein thấp hơn 2 do điểm $n=50$ chịu chi phí cố định của mỗi lần gọi; nếu bỏ điểm này thì độ dốc là $2{,}03$. Bộ nhớ đỉnh cũng tăng theo bậc hai (khoảng 28 byte mỗi ô với DNA), nhất quán với việc lưu toàn bộ bảng điểm và bảng truy vết. Cặp thật TEM-1 và TEM-3 ($861\times861$) mất $0{,}22$ s và $25{,}8$ MB, khớp với ngoại suy từ chuỗi ngẫu nhiên. Với 230 biến thể, toàn bộ bước gióng hàng DNA mất khoảng 50 giây.
+
+
+
+
+
+\begingroup
+\footnotesize
+\let\oldbib\thebibliography
+\let\endoldbib\endthebibliography
+\renewenvironment{thebibliography}[1]{%
+  \begin{oldbib}{#1}%
+    \setlength{\itemsep}{2pt}%
+    \setlength{\parsep}{0pt}%
+}{%
+  \end{oldbib}%
+}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\endgroup
+
+\end{document}

@@ -2,7 +2,7 @@ import csv
 import pytest
 
 from run_classify import classify_real_data, write_mutations_protein_csv
-
+from Bio import SeqIO
 EXPECTED_FIELDS = [
     "variant",
     "aa_position",

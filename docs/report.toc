@@ -1,0 +1,12 @@
+\contentsline {section}{\numberline {1}Giới thiệu}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Bối cảnh sinh học}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Bài toán}{1}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Dữ liệu}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Nguồn}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Trình tự tham chiếu TEM-1}{1}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Làm sạch dữ liệu}{1}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Thống kê tập dữ liệu}{1}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Dữ liệu cho phần họ hàng}{1}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Kết quả}{1}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Thời gian chạy bechmark}{1}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Thời gian chạy và bộ nhớ}{1}{subsection.3.2}%

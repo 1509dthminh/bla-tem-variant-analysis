@@ -1,0 +1,5 @@
+# accession    name    class    note
+ACM04454.1	  SHV-1	   A	    GenBank, 286 aa, K. pneumoniae, 12/12/2026
+AKS49036.1    Ctx-m-15 A        GenBank, 106 aa, Pseudomonas aeruginosa, 12/12/2026
+AGD80396.1    OXA-48   A        GenBank, 265 aa, Escherichia coli, 12/12/2026
+AAA23441.1    AmpC     A        GenBank, 377 aa, Escherichia coli, 12/12/2026

@@ -132,7 +132,27 @@ def select_longest_orf(orfs) -> dict:
 
     return max(orfs, key=lambda orf: orf["len_nt"]) #orf dài nhất xuất hiện đầu tiên
 
+def annotated_location(gb_record):
+    cds = [f for f in gb_record.features
+           if f.type == "CDS" and "blaTEM" in f.qualifiers.get("gene", [])]
+    if len(cds) != 1:
+        raise ValueError("Need 1 CDS has gene=blaTEM")
+    loc = cds[0].location
+    return int(loc.start), int(loc.end), ("+" if loc.strand == 1 else "-")
 
+
+def trim_to_annotated_start(orf, sequence, cds_start, cds_end, cds_strand):
+    """Nếu ORF dài nhất bắt đầu ở ATG thượng nguồn (cùng khung, cùng stop với CDS annotation),
+    cắt về ATG của CDS. Trường hợp khác giữ nguyên để check_annotation báo lệch."""
+    if (orf["strand"] == "+" == cds_strand and orf["end"] == cds_end
+            and orf["start"] < cds_start and (cds_start - orf["start"]) % 3 == 0):
+        protein = translate_dna(sequence[cds_start:cds_end], stop_at_stop=True)
+        out = dict(orf)
+        out.update(start=cds_start, len_nt=cds_end - cds_start,
+                   len_aa=len(protein), protein=protein,
+                   trimmed_nt=cds_start - orf["start"])
+        return out
+    return orf
 
 def check_annotation(orf, gb_record) -> dict:
     cds_features = [
@@ -281,6 +301,12 @@ def main(project_dir=None):
             )
 
         best_orf = select_longest_orf(orfs)
+        cs, ce, cstrand = annotated_location(gb_record)
+        before = best_orf["len_aa"]
+        best_orf = trim_to_annotated_start(best_orf, sequence, cs, ce, cstrand)
+        if best_orf["len_aa"] != before:
+            print(f"{name}: ORF dài nhất bắt đầu thượng nguồn "
+                  f"(+{before - best_orf['len_aa']} aa), đã cắt về ATG của CDS annotation")
         checks = check_annotation(best_orf, gb_record)
 
         record = {"name": name, **best_orf, **checks}
