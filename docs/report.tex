@@ -10,15 +10,16 @@
 \usepackage{geometry}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, backgrounds}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
 \usepackage[bookmarks=false]{hyperref}
 \usepackage{natbib}
-
-\newcommand{\blaTEM}{\textit{bla}\textsubscript{TEM}}
-\newcommand{\tem}[1]{TEM-#1}
-\newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
 \geometry{
   a4paper,
   left=15mm,
@@ -26,6 +27,7 @@
   top=15.5mm,
   bottom=15.5mm
 }
+
 \linespread{1.02}
 \setlength{\columnsep}{15pt}
 \setlength{\parindent}{1.3em}
@@ -43,7 +45,7 @@
 \renewcommand{\dbltopfraction}{0.95}
 \renewcommand{\dblfloatpagefraction}{0.60}
 
-\graphicspath{{assets/}{../assets/}{reports/latex/assets/}}
+\graphicspath{{assets/}{../assets/}{reports/latex/assets/}{figures/}}
 
 \definecolor{husnavy}{RGB}{0, 51, 102}
 \definecolor{husblue}{RGB}{30, 100, 170}
@@ -58,9 +60,22 @@
   urlcolor=blue
 }
 
+% --- Tiện ích dùng trong báo cáo ---
+\newcommand{\todo}[1]{\textcolor{red}{[\textbf{TODO:} #1]}}
+\newcommand{\tem}[1]{\textsf{TEM-#1}}
+\newcommand{\blaTEM}{\textit{bla}\textsubscript{TEM}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\tdq}{\textcolor{red}{[?]}}
+\setlength{\tabcolsep}{3.5pt}
+\newcommand{\placeholderfig}[2]{%
+  \begin{figure}[H]\centering
+  \fbox{\parbox{0.88\columnwidth}{\centering\vspace{1.2cm}\todo{#2}\vspace{1.2cm}}}
+  \caption{#1}\end{figure}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,columns=fullflexible}
+
 \makeatletter
 \def\ps@husfancy{%
-  \def\@oddhead{\vbox to \headheight{\vss\hbox to \textwidth{\footnotesize\textbf{Nhóm AIMatic}\hfill\textit{HUS Student AI Assistant}}\vskip 2pt\hrule height 0.4pt}}%
+  \def\@oddhead{\vbox to \headheight{\vss\hbox to \textwidth{\footnotesize\textbf{Nhóm 3}\hfill\textit{Nhập môn Tin sinh học --- Phân tích biến thể blaTEM}}\vskip 2pt\hrule height 0.4pt}}%
   \let\@evenhead\@oddhead
   \def\@oddfoot{\hfil\footnotesize\thepage\hfil}%
   \let\@evenfoot\@oddfoot
@@ -69,14 +84,17 @@
 \pagestyle{husfancy}
 
 \begin{document}
+
 \renewcommand{\abstractname}{Tóm tắt}
 \renewcommand{\contentsname}{Mục lục}
 \renewcommand{\refname}{Tài liệu tham khảo}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
+\renewcommand{\algorithmicrequire}{\textbf{Đầu vào:}}
+\renewcommand{\algorithmicensure}{\textbf{Đầu ra:}}
 \setcounter{tocdepth}{2}
 
-% Trang bìa 
+% Trang bìa báo cáo đồ án sản phẩm
 \hypersetup{pageanchor=false}
 \begin{titlepage}
 \thispagestyle{empty}
@@ -107,9 +125,9 @@
 \begin{tabular}{p{5.5cm}l}
 \textbf{Giảng viên hướng dẫn:} & PGS.TS Nguyễn Thị Hồng Minh \\
 \textbf{Nhóm thực hiện:} & 3 \\
-\textbf{Thành viên nhóm:} & Đinh Thị Hồng Minh --- 24001686 \\
+\textbf{Thành viên nhóm:} & Trần Quang Tuấn --- 24001719 \\
 & Hoàng Thị Hải Hằng --- 24001667 \\
-& Trần Quang Tuấn --- 24001719 \\
+& Đinh Thị Hồng Minh --- 24001686 \\
 \end{tabular}
 \end{minipage}
 
@@ -128,84 +146,118 @@
 \twocolumn
 
 \begin{abstract}
-
+Đột biến trên gene \blaTEM{} làm thay đổi protein $\beta$-lactamase và có thể mở rộng phổ
+kháng kháng sinh. Nhóm cài đặt từ đầu một pipeline phân tích biến thể gồm: làm sạch dữ liệu NCBI,
+tìm ORF và dịch protein, gióng hàng toàn cục Needleman--Wunsch (độ phức tạp $O(mn)$, đã đo thực nghiệm),
+gọi đột biến DNA, phân loại theo codon (đồng nghĩa, sai nghĩa, vô nghĩa, lệch khung) và đánh giá tác động
+lên protein bằng BLOSUM62 và đánh số Ambler. Trên 231 biến thể so với \tem{1},
+pipeline ghi nhận 1\,218 đột biến DNA, trong đó 588 codon sai nghĩa; identity protein trung bình là
+\tdq{} \todo{cập nhật từ \code{summary.csv} sau khi sửa ORF}. Các thay đổi của \tem{2} và \tem{3} (Q39K, E104K, G238S theo đánh số Ambler) được tái hiện.
+Kiểm tra chéo giữa các tệp kết quả phát hiện một lỗi chọn điểm bắt đầu ORF ở hai biến thể (đã sửa) và một biến thể
+(\tem{125}) mà gióng hàng protein với gap tuyến tính cho kết quả khác phân loại theo codon. Phần mở rộng khảo sát quan hệ họ hàng
+bằng BLASTp, motif và ma trận identity \todo{một câu kết quả họ hàng}. Giới hạn chính: khác biệt ở mức chuỗi
+không đồng nghĩa với khác biệt chức năng.
 \end{abstract}
 
-\noindent\textbf{Từ khóa:} Gióng hàng, phân loại đột biến, quan hệ họ hàng
+\noindent\textbf{Từ khóa:} gióng hàng chuỗi, Needleman--Wunsch, đột biến gene, $\beta$-lactamase TEM, BLOSUM62, quan hệ họ hàng protein.
 
+% ======================================================================
 \section{Giới thiệu}
-
+% ======================================================================
 \subsection{Bối cảnh sinh học}
 Kháng sinh nhóm $\beta$-lactam là một trong những nhóm kháng sinh diệt khuẩn được dùng rộng rãi nhất \citep{palzkill2018}. Chúng ức chế các protein gắn penicillin (PBP), là các enzyme tạo liên kết chéo cho peptidoglycan của thành tế bào, khiến vi khuẩn không hình thành được thành tế bào hoàn chỉnh và bị tiêu diệt.
 
-Một cơ chế kháng phổ biến ở vi khuẩn Gram âm là sản xuất enzyme $\beta$-lactamase, nằm ở khoang chu chất, thủy phân vòng $\beta$-lactam và làm kháng sinh mất tác dụng. Lớp A của $\beta$-lactamase gồm nhiều họ, trong đó TEM, CTX-M và KPC được nghiên cứu nhiều \citep{palzkill2018}. Dưới áp lực chọn lọc của kháng sinh, gene mã hóa các enzyme này tích lũy đột biến điểm, mở rộng phổ cơ chất và làm các kháng sinh thế hệ mới mất tác dụng. Từ $bla{TEM-1}$, enzyme có phổ cơ chất hẹp, hơn 170 biến thể TEM đã được ghi nhận trên lâm sàng tính đến năm 2010 \citep{salverda2010}.
+Một cơ chế kháng phổ biến ở vi khuẩn Gram âm là sản xuất enzyme $\beta$-lactamase, nằm ở khoang chu chất, thủy phân vòng $\beta$-lactam và làm kháng sinh mất tác dụng. Lớp A của $\beta$-lactamase gồm nhiều họ, trong đó TEM, CTX-M và KPC được nghiên cứu nhiều \citep{palzkill2018}. Dưới áp lực chọn lọc của kháng sinh, gene mã hóa các enzyme này tích lũy đột biến điểm, mở rộng phổ cơ chất và làm các kháng sinh thế hệ mới mất tác dụng. Từ \blaTEM{}-1, enzyme có phổ cơ chất hẹp, hơn 170 biến thể TEM đã được ghi nhận trên lâm sàng tính đến năm 2010 \citep{salverda2010}.
 
 \subsection{Bài toán}
-
+\label{sec:problem}
 Nhóm trả lời câu hỏi: đột biến trên gene ảnh hưởng thế nào đến protein, protein của biến thể có khác nhiều so với protein của gene tham chiếu không, và các protein này có cùng họ không.
 
-\textbf{Input:} trình tự CDS của gene tham chiếu $bla{TEM-1}$ (861 nt) và tập 231 biến thể.
+\textbf{Input:} trình tự CDS của gene tham chiếu \blaTEM{}-1 (861 nt) và tập 231 biến thể.
 
 \textbf{Output:} với mỗi biến thể có:
-\begin{enumerate}
-\item danh sách đột biến ở mức DNA (thay thế, chèn, xóa) và vị trí theo tọa độ $bla{TEM-1}$;
+\begin{enumerate}[nosep,leftmargin=1.6em]
+\item danh sách đột biến ở mức DNA (thay thế, chèn, xóa) và vị trí theo tọa độ \blaTEM{}-1;
 \item loại của từng đột biến theo codon (đồng nghĩa, sai nghĩa, vô nghĩa, lệch khung, \dots);
 \item mức thay đổi của protein so với protein gốc (số amino acid khác, identity, điểm BLOSUM62 của từng thay thế);
 \item bằng chứng về quan hệ họ hàng giữa các protein (BLASTp, motif, ma trận identity).
 \end{enumerate}
+
+\subsection{Đóng góp và cấu trúc báo cáo}
 Các đóng góp chính của nhóm gồm:
-\begin{enumerate}
-\item cài đặt từ đầu một pipeline phân tích biến thể gene, từ dữ liệu thô đến mức tác động lên protein, trong đó thuật toán gióng hàng toàn cục (Needleman--Wunsch) được tự viết và phân tích độ phức tạp, đo thực nghiệm;
-\item kiểm thử bằng ví dụ chạy tay, bộ kiểm thử tự động và đối chiếu với các biến thể TEM-2, TEM-3, TEM-4 đã biết;
+\begin{enumerate}[nosep,leftmargin=1.6em]
+\item cài đặt từ đầu một pipeline phân tích biến thể gene, từ dữ liệu thô đến mức tác động lên protein, trong đó thuật toán gióng hàng toàn cục (Needleman--Wunsch) được tự viết, phân tích độ phức tạp và đo thực nghiệm;
+\item kiểm thử bằng ví dụ chạy tay, bộ kiểm thử tự động, kiểm tra chéo giữa các tệp kết quả và đối chiếu với các biến thể TEM-2, TEM-3, TEM-4 đã biết;
 \item so sánh hai mô hình điểm phạt khoảng trống (tuyến tính và affine) trên cùng dữ liệu;
 \item phần mở rộng: khảo sát quan hệ họ hàng của các protein bằng BLASTp, motif bảo tồn, ma trận identity và cây UPGMA.
 \end{enumerate}
-Phần 2 mô tả dữ liệu. Phần 3 trình bày các thuật toán và phương pháp. Phần 4 nêu cách cài đặt và kiểm thử. Phần 5 báo cáo kết quả, phần 6 thảo luận ý nghĩa sinh học, phần 7 nêu các giới hạn, và phần 8 kết luận.
+Mục~\ref{sec:data} mô tả dữ liệu. Mục~\ref{sec:methods} trình bày các thuật toán và phương pháp. Mục~\ref{sec:impl} nêu cách cài đặt và kiểm thử. Mục~\ref{sec:results} báo cáo kết quả, Mục~\ref{sec:discussion} thảo luận ý nghĩa sinh học, Mục~\ref{sec:limits} nêu các giới hạn, và Mục~\ref{sec:conclusion} kết luận.
+
+% ======================================================================
 \section{Dữ liệu}
-
-\subsection{Nguồn}
+\label{sec:data}
+% ======================================================================
+\subsection{Nguồn và thu thập}
 \label{sec:data-source}
-Trình tự nucleotide của các biến thể gene \blaTEM{} được lấy từ cơ sở dữ liệu NCBI
-\todo{ghi rõ: Reference Gene Catalog / Nucleotide; truy vấn hoặc danh sách accession; ngày tải}.
-Danh sách accession được lưu trong tệp \code{data/raw/accessions.txt}, để người đọc có thể tải lại đúng tập dữ liệu.
-Tập dữ liệu thô gồm 704 bản ghi.
+Trình tự nucleotide của các biến thể gene \blaTEM{} được lấy từ NCBI Reference Gene Catalog,
+lọc theo họ gene \blaTEM{}, tải ngày 04/12/2026.
+Với mỗi alen, nhóm tải bản ghi RefSeq \texttt{NG\_} đầy đủ ở hai dạng: FASTA
+(\code{data/raw/full\_genes/}) và GenBank (\code{data/raw/gb/}); vùng mã hóa (CDS) được xác định
+từ chú thích trong tệp GenBank và cắt ra ở bước làm sạch (Mục~\ref{sec:data-clean}).
+Danh sách accession và tên alen tương ứng được lưu trong tệp \code{data/raw/accessions.tsv}
+để người đọc có thể tải lại đúng tập dữ liệu.
+Tập dữ liệu thô gồm 234 bản ghi: 230 bản ghi \texttt{NG\_} (mỗi alen một accession; hai bản ghi
+\texttt{NG\_050235.2} và \texttt{NG\_050242.2} là phiên bản 2) và bốn bản ghi tham chiếu
+\tem{1}--\tem{4} (\todo{accession của bốn bản ghi này}).
 
-\subsection{Trình tự tham chiếu TEM-1}
+\subsection{Trình tự tham chiếu \tem{1}}
 \label{sec:data-ref}
-Gene tham chiếu là \blaTEM{}-1 (NG_050145), với vùng mã hóa (CDS) dài 861 nt, mã hóa protein 286 amino acid.
-\tem{1} được chọn làm trình tự tham chiếu vì đây là biến thể gốc phổ biến nhất của họ enzyme này, đồng thời là tổ tiên 
-tiến hóa trực tiếp mà từ đó phần lớn các biến thể TEM khác hình thành thông qua việc tích lũy một vài đột biến điểm \citep{salverda2010}.
-Toàn bộ tọa độ đột biến trong báo cáo tính theo CDS của \tem{1} (vị trí 1--861; codon $=\lfloor (p-1)/3\rfloor+1$).
-Với protein, ngoài số thứ tự theo chuỗi, nhóm đổi sang đánh số Ambler \citep{ambler1980}
-để so với tài liệu (Mục~\ref{sec:lit}).
+Gene tham chiếu là \blaTEM{}-1 (\texttt{NG\_050145}), với vùng mã hóa (CDS) dài 861 nt,
+mã hóa protein 286 amino acid. Nhóm chọn \tem{1} làm chuẩn vì hơn 170 biến thể TEM
+đã được ghi nhận đều bắt nguồn từ nó qua các đột biến điểm \citep{salverda2010},
+nên so với \tem{1} cho phép gọi trực tiếp các đột biến của từng biến thể.
+Toàn bộ tọa độ đột biến trong báo cáo tính theo CDS của \tem{1} (vị trí 1--861;
+codon $=\lfloor (p-1)/3\rfloor+1$). Với protein, ngoài số thứ tự theo chuỗi,
+nhóm đổi sang đánh số Ambler \citep{ambler1980} để so với tài liệu
+(Mục~\ref{sec:lit}).
 
 \subsection{Làm sạch dữ liệu}
+\label{sec:data-clean}
 Bước làm sạch (\code{src/fasta\_io.py}, \code{src/check\_raw.py}) áp dụng lần lượt các quy tắc ở Bảng~\ref{tab:clean};
 số chuỗi bị loại ở mỗi quy tắc được ghi lại để có thể kiểm tra.
 
-\begin{table}[H]\centering
+\begin{table}[H]\centering\small
 \caption{Các quy tắc làm sạch và số chuỗi bị loại ở từng bước.}
 \label{tab:clean}
-\begin{tabular}{cp{7.2cm}rr}
+\begin{tabular}{cL{3.9cm}rr}
 \toprule
 Bước & Quy tắc & Bị loại & Còn lại \\
 \midrule
-0 & Dữ liệu thô & --- & \todo{N} \\
-1 & Loại chuỗi trùng hoàn toàn & \todo{n} & \todo{N} \\
-2 & Loại chuỗi chứa ký tự ngoài A, C, G, T & \todo{n} & \todo{N} \\
-3 & \todo{Quy tắc về độ dài / ATG / mã dừng (ghi đúng theo code)} & \todo{n} & \todo{N} \\
+0 & Dữ liệu thô & --- & 234 \\
+1 & Loại chuỗi trùng hoàn toàn & \tdq & \tdq \\
+2 & Loại chuỗi chứa ký tự ngoài A, C, G, T & \tdq & \tdq \\
+3 & Độ dài, ATG, mã dừng \tdq & \tdq & \tdq \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\todo{Nêu rõ cách xử lý bản ghi dài hơn hoặc ngắn hơn CDS của \tem{1}. Đây là chỗ cần thống nhất với phần
-dịch ORF: một số biến thể (ví dụ \tem{102}, \tem{162}) cho protein dài 297 aa thay vì 286 aa; nguyên nhân đang được kiểm tra.}
-\subsection{Thống kê tập dữ liệu}
+\todo{Điền bước 1--3 từ đầu ra của \code{check\_raw.py}; ghi đúng quy tắc độ dài, ATG, mã dừng theo code. Nêu rõ cách xử lý bản ghi dài hơn hoặc ngắn hơn CDS của \tem{1}. Đối chiếu số 234 bản ghi thô với 232 trình tự trong \code{proteins.fasta} (\tem{1} và 231 biến thể).}
 
-\subsection{Dữ liệu cho phần họ hàng}
+\paragraph{Điểm bắt đầu của ORF.} Chương trình tìm ORF ở sáu khung đọc rồi chọn ORF dài nhất (\code{translate\_orf.py}),
+sau đó so với annotation CDS của bản ghi GenBank. Với hầu hết biến thể, ORF dài nhất trùng CDS. Ở \tem{102} (bản ghi 929 nt,
+CDS annotation 68--929) và \tem{162} (bản ghi 943 nt, CDS 66--927), vùng thượng nguồn chứa một codon ATG cùng khung và không có
+mã dừng, nên ORF dài nhất bắt đầu sớm hơn CDS 33 nt và protein dài 297 aa thay vì 286 aa. Lỗi này được phát hiện nhờ phép kiểm tra
+chéo (Mục~\ref{sec:crosscheck}): protein dựng lại bằng cách áp các đột biến DNA lên \tem{1} không khớp với protein trong
+\code{proteins.fasta}. Nhóm khắc phục bằng cách cắt ORF về ATG của CDS annotation khi ORF dài nhất kết thúc cùng mã dừng
+với CDS, cùng khung và bắt đầu sớm hơn; mọi trường hợp khác giữ nguyên để \code{check\_annotation} báo lệch.
+Cách này lấy annotation của NCBI làm chuẩn cho điểm bắt đầu dịch; điểm bắt đầu thực của hai biến thể này không được kiểm chứng
+thực nghiệm.
+
+\subsection{Thống kê tập dữ liệu}
 \label{sec:data-stats}
 Bảng~\ref{tab:data-stats} tóm tắt tập dữ liệu sau làm sạch và Hình~\ref{fig:len-hist} cho thấy phân bố độ dài.
-\begin{table}[H]\centering
+
+\begin{table}[H]\centering\small
 \caption{Thống kê dữ liệu sau làm sạch.}
 \label{tab:data-stats}
 \begin{tabular}{lrrr}
@@ -213,25 +265,305 @@ Bảng~\ref{tab:data-stats} tóm tắt tập dữ liệu sau làm sạch và Hì
  & Số lượng & Độ dài (nt) & GC (\%) \\
 \midrule
 Tham chiếu \tem{1} & 1 & 861 & 49{,}01 \\
-Biến thể & \todo{N} & \todo{min--max} & \todo{min--max} \\
+Biến thể & \tdq & \tdq & \tdq \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Trong đó \todo{n} biến thể có độ dài nucleotide khác 861 nt và \todo{n} biến thể có protein dài khác 286 aa.
+Cột độ dài và GC của biến thể ghi khoảng min--max. Trong đó \tdq{} biến thể có độ dài nucleotide khác 861 nt và \tdq{} biến thể có protein dài khác 286 aa \todo{điền từ \code{check\_raw.py}}.
 
-\placeholderfig{Phân bố độ dài chuỗi nucleotide của các biến thể sau làm sạch.}{Histogram độ dài (matplotlib), đặt \code{results/figures/length\_hist.png}}
+\placeholderfig{Phân bố độ dài chuỗi nucleotide của các biến thể sau làm sạch.}{Histogram độ dài, đặt \code{results/figures/length\_hist.png}}
 \label{fig:len-hist}
 
+\subsection{Dữ liệu cho phần họ hàng}
+\label{sec:data-family}
+Phần mở rộng (Mục~\ref{sec:family}) dùng thêm các protein ngoài \blaTEM{}
+(Bảng~\ref{tab:family-data}), tải từ NCBI Protein và gắn với kết quả BLASTp trên cơ sở dữ liệu \todo{nr / Swiss-Prot}
+chạy ngày \todo{dd/mm/yyyy} (kết quả thô lưu trong \code{results/blast\_raw/}).
 
+\begin{table}[H]\centering\small
+\caption{Protein họ hàng dùng cho phần so sánh họ.}
+\label{tab:family-data}
+\begin{tabular}{llcl}
+\toprule
+Protein & Accession & Lớp & Vai trò \\
+\midrule
+\tem{1} & \tdq & A & tham chiếu \\
+SHV-1 & \tdq & A & cùng lớp, khác họ \\
+CTX-M-15 & \tdq & A & cùng lớp, khác họ \\
+AmpC \tdq & \tdq & C & khác lớp \\
+OXA \tdq & \tdq & D & khác lớp \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{Kết quả}
+% ======================================================================
+\section{Phương pháp}
+\label{sec:methods}
+% ======================================================================
+\subsection{Tổng quan pipeline}
+\label{sec:pipeline}
+Hình~\ref{fig:pipeline} mô tả các bước. Dữ liệu thô được làm sạch và cắt CDS; mỗi CDS được dịch thành protein;
+DNA của từng biến thể được gióng hàng toàn cục với \tem{1} và đọc thành danh sách đột biến; mỗi đột biến được
+phân loại theo codon; protein biến thể được gióng hàng với protein \tem{1} bằng BLOSUM62 để đo mức thay đổi;
+cuối cùng các tệp kết quả được tổng hợp và kiểm tra chéo. Phần mở rộng so sánh các protein về quan hệ họ hàng.
 
-\subsection{Thời gian chạy bechmark}
-\begin{table}[h]
+\begin{figure*}[t]
 \centering
-\caption{Thời gian (min của 3 lần chạy) và bộ nhớ đỉnh của gióng hàng toàn cục.}
-\begin{tabular}{llrrrrr}
+\begin{tikzpicture}[
+  node distance=0.45cm,
+  box/.style={rectangle, rounded corners=2pt, draw=borderblue, fill=boxbg, text width=2.95cm,
+    minimum height=1.15cm, align=center, font=\scriptsize},
+  ext/.style={rectangle, rounded corners=2pt, draw=husblue, fill=blue!8, text width=2.95cm,
+    minimum height=1.15cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2mm]}, thick, color=husnavy}
+]
+\node[box] (a1) {1. Dữ liệu thô NCBI\\(234 bản ghi)};
+\node[box, right=of a1] (a2) {2. Làm sạch, cắt CDS\\\code{fasta\_io}, \code{check\_raw}};
+\node[box, right=of a2] (a3) {3. Tìm ORF, dịch protein\\\code{translate\_orf}};
+\node[box, right=of a3] (a4) {4. Gióng hàng DNA (NW)\\\code{align}};
+\node[box, right=of a4] (a5) {5. Gọi đột biến\\\code{call\_mutations}};
+\node[box, below=0.7cm of a1] (b1) {6. Phân loại theo codon\\\code{classify\_mutations}};
+\node[box, right=of b1] (b2) {7. Gióng hàng protein (BLOSUM62)\\\code{protein\_align}};
+\node[box, right=of b2] (b3) {8. Tác động lên protein\\\code{protein\_impact}};
+\node[ext, right=of b3] (b4) {9. Họ hàng: BLASTp, motif, identity, UPGMA};
+\node[box, right=of b4] (b5) {10. Tổng hợp, kiểm tra chéo\\\code{summarize\_results}};
+\foreach \x/\y in {a1/a2,a2/a3,a3/a4,a4/a5,b1/b2,b2/b3,b3/b4,b4/b5}
+  \draw[arr] (\x) -- (\y);
+\draw[arr] (a5.south) -- ++(0,-0.35) -| (b1.north);
+\end{tikzpicture}
+\caption{Pipeline phân tích từ dữ liệu thô đến kết quả. Ô xanh đậm là phần mở rộng về họ hàng.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Gióng hàng toàn cục (Needleman--Wunsch)}
+\label{sec:nw}
+Cho hai chuỗi $x=x_1\dots x_m$ và $y=y_1\dots y_n$, điểm cặp $s(a,b)$ và điểm gap $g<0$.
+Gọi $D(i,j)$ là điểm gióng hàng tốt nhất của $x_1\dots x_i$ với $y_1\dots y_j$ \citep{needleman1970}:
+\begin{align}
+D(i,0) &= i\,g,\\
+D(0,j) &= j\,g,\\
+D(i,j) &= \max\begin{cases}
+D(i-1,j-1) + s(x_i,y_j) & \text{chéo}\\
+D(i-1,j) + g & \text{lên}\\
+D(i,j-1) + g & \text{trái}
+\end{cases}
+\end{align}
+Điểm gióng hàng tối ưu là $D(m,n)$. Với DNA dùng $s(a,b)=+2$ nếu $a=b$, $-1$ nếu khác,
+và $g=-2$ (đúng giá trị mặc định của \code{align.py}). Khi nhiều hướng bằng điểm, truy vết ưu tiên chéo, rồi lên, rồi trái.
+
+\begin{algorithm}[H]
+\caption{Needleman--Wunsch (gióng hàng toàn cục)}
+\begin{algorithmic}[1]
+\Require chuỗi $x$ (dài $m$), $y$ (dài $n$), điểm $s$, gap $g$
+\Ensure điểm tối ưu và cặp chuỗi đã gióng
+\State $D(i,0)\gets i g$;\quad $D(0,j)\gets j g$
+\For{$i=1$ \textbf{to} $m$}
+  \For{$j=1$ \textbf{to} $n$}
+    \State $D(i,j)\gets \max\{D(i-1,j-1)+s(x_i,y_j),$
+    \Statex \hspace{3.4em}$D(i-1,j)+g,\ D(i,j-1)+g\}$
+  \EndFor
+\EndFor
+\State truy vết từ $(m,n)$ về $(0,0)$, ưu tiên chéo, lên, trái
+\State \Return $D(m,n)$ và hai chuỗi đã gióng
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ví dụ chạy tay.} Với $x=\text{ACGT}$, $y=\text{AGT}$ (thiếu C), điểm $+2/-1/-2$ (Bảng~\ref{tab:hand}).
+\begin{table}[H]\centering\small
+\caption{Bảng quy hoạch động của ví dụ ACGT với AGT.}
+\label{tab:hand}
+\begin{tabular}{c|rrrr}
+ & $-$ & A & G & T\\ \hline
+$-$ & 0 & $-2$ & $-4$ & $-6$\\
+A & $-2$ & 2 & 0 & $-2$\\
+C & $-4$ & 0 & 1 & $-1$\\
+G & $-6$ & $-2$ & 2 & 0\\
+T & $-8$ & $-4$ & 0 & \textbf{4}
+\end{tabular}
+\end{table}
+Truy vết từ ô cuối: (T,T) đi chéo, (G,G) đi chéo, (C,gap) đi lên, (A,A) đi chéo, cho
+\begin{center}\ttfamily x: A C G T\\ y: A - G T\end{center}
+với điểm $2-2+2+2=4$, trùng với $D(4,3)$. Ô (C,T) có hai hướng cùng điểm $-1$
+(chéo và trái), truy vết chọn chéo theo quy tắc ưu tiên. Kết quả này khớp với đầu ra của
+\code{build\_score\_matrix} và \code{global\_align} trong \code{notebooks/hand\_example.ipynb}.
+
+\paragraph{Độ phức tạp.} Bảng có $(m+1)(n+1)$ ô, mỗi ô tính trong thời gian hằng số,
+nên thời gian là $O(mn)$. Truy vết cần cả bảng nên bộ nhớ là $O(mn)$; bản thân truy vết
+mất $O(m+n)$. Thuật toán Hirschberg giảm bộ nhớ xuống $O(\min(m,n))$ nhưng không được
+cài đặt trong đồ án này. Kết quả đo thực nghiệm ở Mục~\ref{sec:benchmark}.
+
+\subsection{Gọi đột biến DNA}
+\label{sec:call}
+Từ cặp chuỗi đã gióng (cùng độ dài, không có cột gap ở cả hai chuỗi), mỗi cột được gán nhãn:
+\emph{match}, \emph{substitution} (hai ký tự khác nhau), \emph{insertion} (gap ở chuỗi tham chiếu) hoặc
+\emph{deletion} (gap ở chuỗi biến thể). Các cột chèn hoặc xóa liên tiếp được gộp thành một sự kiện.
+Quy ước tọa độ tính theo \tem{1} (1--861):
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item thay thế: vị trí của base bị đổi;
+\item xóa: vị trí base đầu tiên bị xóa, độ dài là số base bị xóa;
+\item chèn: vị trí là base tham chiếu đứng \emph{ngay trước} chỗ chèn ($0$ nếu chèn ở đầu chuỗi).
+\end{itemize}
+Gióng hàng với gap tuyến tính có thể tách một đoạn xóa thành nhiều mảnh nhỏ cách nhau bởi vài cột khớp,
+vì vậy bước gộp các chèn/xóa gần nhau (\code{merge\_nearby\_indels}) chỉ được dùng khi xét khung đọc,
+không dùng cho thống kê số sự kiện.
+
+\subsection{Phân loại đột biến theo codon}
+\label{sec:classify}
+Vị trí $p$ thuộc codon $\lceil p/3\rceil$ và là base thứ $((p-1)\bmod 3)+1$ trong codon.
+Các thay thế cùng codon được gom lại trước khi phân loại, vì amino acid do cả ba base
+quyết định. Ví dụ, ở \tem{102} hai thay thế ở vị trí 68 và 69 cùng thuộc codon 23, đổi GCT thành GTA
+(Ala$\to$Val), và được tính là một thay đổi sai nghĩa chứ không phải hai.
+Loại được gán theo thứ tự: \emph{start\_lost} (codon 1 khác ATG),
+\emph{stop\_lost} (stop thành amino acid), \emph{nonsense} (amino acid thành stop),
+\emph{synonymous} (cùng amino acid), cuối cùng \emph{missense}. Chèn hoặc xóa có độ dài chia
+hết cho 3 là \emph{inframe}, ngược lại là \emph{frameshift}.
+Kết quả được tự kiểm tra: áp lại toàn bộ đột biến lên gene tham chiếu, dịch ra
+protein và so với protein biến thể.
+
+\subsection{Đo mức thay đổi của protein}
+\label{sec:impact}
+\paragraph{Gióng hàng protein.} Protein biến thể được gióng toàn cục với protein \tem{1} bằng cùng thuật toán
+ở Mục~\ref{sec:nw}, điểm cặp lấy từ BLOSUM62 và gap tuyến tính $g=-4$.
+
+\paragraph{Identity và similarity.} Sau khi gióng hàng,
+\[
+\text{identity}=\frac{\text{số cột giống hệt}}{\text{độ dài gióng hàng}},
+\]
+còn similarity tính thêm các cột có điểm BLOSUM62 dương.
+
+\paragraph{BLOSUM62.} Ma trận BLOSUM \citep{henikoff1992} được xây từ các khối gióng hàng
+bảo tồn: gom các chuỗi giống nhau từ 62\% trở lên, đếm tần suất $p_{ab}$ của từng cặp
+amino acid đối ứng, và lấy tỉ lệ log-odds so với tần suất kỳ vọng ngẫu nhiên
+$q_a q_b$:
+\begin{equation}
+s(a,b)=\operatorname{round}\!\Big(2\log_2\frac{p_{ab}}{q_a\,q_b}\Big).
+\end{equation}
+Cặp xuất hiện nhiều hơn ngẫu nhiên có điểm dương, ít hơn có điểm âm. Ví dụ, thay Gln bằng Lys
+(Q39K) có điểm $+1$ nên được tính là thay thế tương tự, còn thay Thr bằng Met (T265M) có điểm $-1$.
+
+\paragraph{Nhóm tính chất và đánh số Ambler.} Mỗi thay thế sai nghĩa được gán nhãn đổi nhóm hóa học theo
+phân loại 7 nhóm của IMGT \citep{pommie2004} (aliphatic, aromatic, sulfur, hydroxyl, basic, acidic, amide),
+ví dụ Q39K đổi từ nhóm amide sang basic. Vị trí theo chuỗi được đổi sang số Ambler \citep{ambler1980}:
+cộng 2 với codon 1--236, cộng 3 với codon 237--249 và cộng 4 từ codon 250 (Ambler bỏ qua các số 239 và 253).
+Các vị trí xúc tác của lớp A được dùng để đánh dấu đột biến nằm ở vị trí đã biết.
+
+\subsection{Gióng hàng với gap affine (Gotoh)}
+\label{sec:affine}
+Với gap tuyến tính, gap dài $k$ tốn $k g$. Với gap affine, gap dài $k$ tốn $d+(k-1)e$
+(mở $d$, kéo dài $e$), nên một gap dài rẻ hơn nhiều gap rời. Thuật toán Gotoh
+\citep{gotoh1982} dùng ba bảng: $M$ (kết thúc bằng một cặp), $X$ (kết thúc bằng gap ở $y$),
+$Y$ (kết thúc bằng gap ở $x$):
+\begin{align}
+M(i,j) &= s(x_i,y_j)+\max\{M,X,Y\}(i-1,j-1),\\
+X(i,j) &= \max\{M(i-1,j)-d,\; X(i-1,j)-e\},\\
+Y(i,j) &= \max\{M(i,j-1)-d,\; Y(i,j-1)-e\}.
+\end{align}
+Thời gian và bộ nhớ vẫn là $O(mn)$ nhưng hằng số lớn gấp khoảng ba lần. Các tham số dùng trong thí nghiệm là
+\todo{$d$, $e$, và lý do chọn (ví dụ giá trị mặc định của BLASTp)}.
+
+\subsection{Quan hệ họ hàng của protein}
+\label{sec:method-family}
+\paragraph{BLASTp.} BLAST \citep{altschul1990} không gióng hàng đầy đủ: nó tách query
+thành các từ ngắn (3 amino acid), tìm các từ lân cận có điểm BLOSUM62 đạt ngưỡng $T$,
+tìm các từ đó trong cơ sở dữ liệu làm hạt, rồi mở rộng hai phía từ mỗi hạt. Ý nghĩa thống
+kê được đánh giá bằng E-value $E=K\,m\,n\,e^{-\lambda S}$ với $S$ là điểm thô.
+Thông số đã dùng: \todo{cơ sở dữ liệu, ngày chạy, ngưỡng}.
+
+\paragraph{Ma trận identity.} Với hai protein cùng độ dài và không có gap, identity bằng số vị trí giống nhau chia cho độ dài
+và tính được trong $O(n)$ (khoảng cách Hamming); với cặp bất kỳ cần gióng hàng $O(mn)$.
+Nhóm cài đặt cả hai cách và so sánh kết quả trên một mẫu \todo{số protein trong mẫu}.
+
+\paragraph{Motif bảo tồn và domain.} Với lớp A $\beta$-lactamase, bốn motif xúc tác được kiểm tra
+(theo số Ambler): S70-X-X-K73, S130-D-N132, E166 và K234-S235-G236.
+\todo{Kết quả CDD/BLDB và nguồn cho vai trò chức năng của các motif.}
+
+\paragraph{Cây UPGMA.} UPGMA \citep{sokal1958} gộp lần lượt hai cụm
+gần nhất, khoảng cách giữa cụm gộp và cụm khác là trung bình có trọng số:
+\[
+d(AB,C)=\frac{|A|\,d(A,C)+|B|\,d(B,C)}{|A|+|B|}.
+\]
+Khoảng cách giữa hai protein là $1-\text{identity}$. Thuật toán cần $O(k^3)$ thời gian với $k$ protein
+khi cài đặt đơn giản. \todo{Cách cài đặt cụ thể và kiểm tra bằng ví dụ 4 phần tử.}
+
+% ======================================================================
+\section{Cài đặt và kiểm thử}
+\label{sec:impl}
+% ======================================================================
+\subsection{Cấu trúc chương trình}
+Bảng~\ref{tab:modules} liệt kê các module chính, đặt trong \code{src/}; các script \code{run\_*.py}
+đọc dữ liệu, gọi module và ghi kết quả vào \code{results/}.
+
+\begin{table}[H]\centering\scriptsize
+\caption{Các module chính.}
+\label{tab:modules}
+\begin{tabular}{L{2.7cm}L{4.8cm}}
+\toprule
+Module & Chức năng\\
+\midrule
+\code{fasta\_io.py} & đọc, chuẩn hóa, kiểm tra hợp lệ, ghi FASTA\\
+\code{check\_raw.py} & thống kê dữ liệu thô\\
+\code{translate\_orf.py} & tìm ORF, dịch codon, dịch gene\\
+\code{align.py} & gióng hàng toàn cục DNA (gap tuyến tính)\\
+\code{call\_mutations.py} & đọc cặp chuỗi đã gióng thành danh sách đột biến\\
+\code{classify\_mutations.py} & phân loại theo codon, áp đột biến, kiểm tra chéo\\
+\code{protein\_align.py} & gióng hàng protein với BLOSUM62\\
+\code{protein\_impact.py} & identity, similarity, đổi nhóm, số Ambler\\
+\code{run\_alignment.py}, \code{run\_classify.py}, \code{run\_impact.py} & chạy từng giai đoạn trên toàn bộ biến thể\\
+\code{benchmark\_align.py} & đo thời gian và bộ nhớ\\
+\code{summarize\_results.py} & tổng hợp số liệu và kiểm tra chéo\\
+\code{align\_affine.py} & gióng hàng gap affine\\
+\code{identity\_matrix.py}, \code{upgma.py}, \code{check\_motifs.py} & phần mở rộng về họ hàng\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Chiến lược kiểm thử}
+\label{sec:tests}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{Kiểm thử đơn vị} cho từng hàm bằng \code{pytest}, gồm ca biên và ca tính tay
+(ví dụ ACGT với AGT ở Bảng~\ref{tab:hand}).
+\item \textbf{Bất biến} của gióng hàng: xóa gap khỏi chuỗi đã gióng phải ra chuỗi gốc; điểm tính lại từ hai chuỗi
+đã gióng phải bằng điểm trong bảng quy hoạch động.
+\item \textbf{Kiểm tra chéo trong phân loại:} áp đột biến lên gene tham chiếu, dịch, so với protein biến thể.
+\item \textbf{Kiểm tra chéo giữa các tệp kết quả} (\code{summarize\_results.py}): số dòng, tổng số codon sai nghĩa,
+và sự nhất quán giữa số vị trí khác nhau với số thay đổi sai nghĩa (Mục~\ref{sec:crosscheck}).
+\item \textbf{Dữ liệu thật:} đối chiếu kết quả của \tem{2}, \tem{3}, \tem{4} với đột biến đã công bố.
+\item \todo{Đối chiếu với nguồn độc lập (Biopython \code{PairwiseAligner}, BLASTp của NCBI).}
+\end{itemize}
+
+\begin{table}[H]\centering\scriptsize
+\caption{Các tệp kiểm thử.}
+\label{tab:tests}
+\begin{tabular}{L{3.2cm}rL{3.0cm}}
+\toprule
+Tệp & Số test & Nội dung \\
+\midrule
+\code{test\_global\_alignment.py} & \tdq & gióng hàng DNA\\
+\code{test\_classify\_mutations.py} & 75 & 53 test hàm, 22 test dữ liệu thật\\
+\code{test\_benchmark\_align.py} & 31 & sinh dữ liệu, đo đạc, hồi quy\\
+\code{test\_summarize\_results.py} & 19 & tổng hợp, ba kiểm tra chéo\\
+\code{test\_translate\_orf.py} & \tdq & ORF, dịch codon\\
+\code{test\_end\_to\_end\_toy.py} & \tdq & gene giả, 9 trường hợp\\
+\bottomrule
+\end{tabular}
+\end{table}
+\todo{Chạy \code{pytest}, ghi tổng số test và số qua; điền các ô [?] ở Bảng~\ref{tab:tests}; cập nhật bảng module theo các file thực sự đã có (\code{align\_affine.py}, \code{identity\_matrix.py}, \code{upgma.py}, \code{check\_motifs.py}).}
+
+% ======================================================================
+\section{Kết quả}
+\label{sec:results}
+% ======================================================================
+\subsection{Thời gian chạy và bộ nhớ}
+\label{sec:benchmark}
+Bảng~\ref{tab:benchmark} và Hình~\ref{fig:runtime} trình bày thời gian và bộ nhớ đỉnh của hàm gióng hàng toàn cục
+trên chuỗi ngẫu nhiên (DNA: 100--800 nt; protein: 50--286 aa) và trên một cặp thật (\tem{1} và \tem{3}, $861\times861$).
+Mỗi điểm lấy thời gian nhỏ nhất của 3 lần chạy sau một lần chạy khởi động; bộ nhớ đo riêng bằng \code{tracemalloc}.
+
+\begin{table*}[t]\centering\small
+\caption{Thời gian (nhỏ nhất của 3 lần chạy) và bộ nhớ đỉnh của gióng hàng toàn cục.}
+\label{tab:benchmark}
+\begin{tabular}{llrrrr}
 \toprule
 Loại & $n=m$ & Số ô & Thời gian (ms) & $\mu$s/ô & Bộ nhớ (KB) \\
 \midrule
@@ -243,28 +575,216 @@ Protein & 50  & 2\,601   & 0{,}90  & 0{,}347 & 99 \\
 Protein & 100 & 10\,201  & 2{,}51  & 0{,}246 & 363 \\
 Protein & 200 & 40\,401  & 10{,}43 & 0{,}258 & 1\,392 \\
 Protein & 286 & 82\,369  & 21{,}14 & 0{,}257 & 2\,956 \\
-Thật (TEM-1 vs TEM-3) & 861 & 743\,044 & 218{,}0 & 0{,}293 & 25\,799 \\
+Thật (\tem{1} và \tem{3}) & 861 & 743\,044 & 218{,}0 & 0{,}293 & 25\,799 \\
 \bottomrule
 \end{tabular}
-\end{table}
-\subsection{Thời gian chạy và bộ nhớ}
-\label{sec:benchmark}
+\end{table*}
 
-Bảng~\ref{tab:benchmark} và Hình~\ref{fig:runtime} trình bày thời gian và bộ nhớ đỉnh của hàm gióng hàng toàn cục trên chuỗi ngẫu nhiên (DNA: 100--800 nt; protein: 50--286 aa) và trên một cặp thật (TEM-1 và TEM-3, $861\times861$). Mỗi điểm lấy thời gian nhỏ nhất của 3 lần chạy sau một lần chạy khởi động; bộ nhớ đo riêng bằng \texttt{tracemalloc}.
-
-\begin{figure}[h]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/runtime_vs_length.png}
-  \caption{Thời gian gióng hàng theo độ dài chuỗi (thang log--log). Đường nét đứt có độ dốc 2 tương ứng $O(n^2)$; ngôi sao là cặp thật TEM-1 và TEM-3.}
+  \includegraphics[width=0.95\columnwidth]{runtime_vs_length.png}
+  \caption{Thời gian gióng hàng theo độ dài chuỗi (thang log--log). Đường nét đứt có độ dốc 2 tương ứng $O(n^2)$; ngôi sao là cặp thật \tem{1} và \tem{3}.}
   \label{fig:runtime}
 \end{figure}
 
-Thời gian gióng hàng tăng khoảng 4 lần khi độ dài tăng gấp đôi, với độ dốc log--log là $2{,}11$ (DNA) và $1{,}83$ (protein), phù hợp với độ phức tạp thời gian $O(mn)$. Thời gian trên mỗi ô gần như không đổi ($0{,}23$--$0{,}29\ \mu$s với DNA; $0{,}25$--$0{,}26\ \mu$s với protein khi $n\ge100$). Độ dốc protein thấp hơn 2 do điểm $n=50$ chịu chi phí cố định của mỗi lần gọi; nếu bỏ điểm này thì độ dốc là $2{,}03$. Bộ nhớ đỉnh cũng tăng theo bậc hai (khoảng 28 byte mỗi ô với DNA), nhất quán với việc lưu toàn bộ bảng điểm và bảng truy vết. Cặp thật TEM-1 và TEM-3 ($861\times861$) mất $0{,}22$ s và $25{,}8$ MB, khớp với ngoại suy từ chuỗi ngẫu nhiên. Với 230 biến thể, toàn bộ bước gióng hàng DNA mất khoảng 50 giây.
+Thời gian gióng hàng tăng khoảng 4 lần khi độ dài tăng gấp đôi, với độ dốc log--log là $2{,}11$ (DNA) và $1{,}83$ (protein), phù hợp với độ phức tạp thời gian $O(mn)$. Thời gian trên mỗi ô gần như không đổi ($0{,}23$--$0{,}29\ \mu$s với DNA; $0{,}25$--$0{,}26\ \mu$s với protein khi $n\ge100$). Độ dốc protein thấp hơn 2 do điểm $n=50$ chịu chi phí cố định của mỗi lần gọi; nếu bỏ điểm này thì độ dốc là $2{,}03$. Bộ nhớ đỉnh cũng tăng theo bậc hai (khoảng 28 byte mỗi ô với DNA), nhất quán với việc lưu toàn bộ bảng điểm và bảng truy vết. Cặp thật \tem{1} và \tem{3} ($861\times861$) mất $0{,}22$ s và $25{,}8$ MB, khớp với ngoại suy từ chuỗi ngẫu nhiên. Với 230 biến thể, toàn bộ bước gióng hàng DNA mất khoảng 50 giây.
 
+\subsection{Ba biến thể mẫu: \tem{2}, \tem{3}, \tem{4}}
+\label{sec:three}
+Với \tem{2}, \tem{3}, \tem{4} so với \tem{1}, gióng hàng DNA không có gap và chỉ tìm thấy thay thế
+(Bảng~\ref{tab:three}). Các biến thể cùng mang một số thay thế đồng nghĩa giống nhau so với trình tự tham chiếu
+(ví dụ ở codon 6, 46, 132, 158), nên số thay thế đồng nghĩa là 5 ở cả ba biến thể.
 
+\begin{table*}[t]\centering\small
+\caption{Kết quả trên ba biến thể mẫu (so với \tem{1}). Số Ambler theo quy tắc ở Mục~\ref{sec:impact}.}
+\label{tab:three}
+\begin{tabularx}{\textwidth}{lrrrYYrr}
+\toprule
+Biến thể & DNA & Đồng nghĩa & Sai nghĩa & Thay đổi (theo chuỗi) & Thay đổi (Ambler) & Identity & Similarity\\
+\midrule
+\tem{2} & 6 & 5 & 1 & Q37K & Q39K & 0{,}9965 & 1{,}0000\\
+\tem{3} & 8 & 5 & 3 & Q37K, E102K, G236S & Q39K, E104K, G238S & 0{,}9895 & 0{,}9965\\
+\tem{4} & 9 & 5 & 4 & L19F, E102K, G236S, T261M & L21F, E104K, G238S, T265M & 0{,}9860 & 0{,}9895\\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
+Identity tính bằng số cột khớp chia cho độ dài gióng hàng (286). Similarity của \tem{2} bằng $1$ vì Q$\to$K có điểm $+1$;
+ở \tem{3}, G$\to$S (điểm $0$) làm similarity thấp hơn identity một cột; ở \tem{4}, ba thay thế có điểm $\le0$
+(L$\to$F: $0$, G$\to$S: $0$, T$\to$M: $-1$) nên similarity là $283/286$.
+\todo{Dùng \code{validation.csv} để xác nhận các đột biến của \tem{2}, \tem{3}, \tem{4} khớp với tài liệu, đặc biệt \tem{4}.}
 
+\subsection{Phổ đột biến trên toàn bộ biến thể}
+\label{sec:spectrum}
+Bảng~\ref{tab:summary} tóm tắt đầu ra của \code{summarize\_results.py}. Trung bình mỗi biến thể có khoảng $5{,}3$ đột biến DNA
+và $2{,}5$ codon sai nghĩa; identity protein trung bình so với \tem{1} là \tdq{}.
 
+\begin{table}[H]\centering\small
+\caption{Số liệu tổng hợp (\code{results/summary.csv}).}
+\label{tab:summary}
+\begin{tabular}{lr}
+\toprule
+Chỉ số & Giá trị \\
+\midrule
+Số biến thể so với \tem{1} & 231\textsuperscript{a} \\
+Số đột biến DNA & 1\,218 \\
+Số codon sai nghĩa & 588 \\
+Identity protein trung bình & \tdq{} \\
+Biến thể khác \tem{1} nhiều nhất (identity thấp nhất) & \tdq{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent{\footnotesize\textsuperscript{a} \code{proteins.fasta} có 232 trình tự gồm \tem{1} và 231 biến thể (mô tả ban đầu của đề tài là 230 biến thể).
+Hai chỉ số cuối cần cập nhật từ \code{summary.csv} sau khi sửa ORF; số liệu trước khi sửa bị ảnh hưởng bởi protein 297 aa của \tem{162}.\par}
+
+Hình~\ref{fig:hotspot} cho số biến thể mang đột biến sai nghĩa tại từng codon. Tập trung rõ nhất ở chín vị trí
+(nhãn theo số Ambler): R164 (61 biến thể), E104 (53), G238 (44), M182 (37), M69 (36), E240 (33), Q39 (29), L21 (19) và T265 (19);
+phần lớn các codon còn lại chỉ có một đến vài biến thể. Bốn vị trí đầu bảng (R164, E104, G238, M182) trùng với các vị trí
+mà tài liệu về TEM gắn với mở rộng phổ kháng \citep{salverda2010}; mối liên hệ với từng vị trí trong Bảng~2 của bài này sẽ
+được đối chiếu ở Mục~\ref{sec:lit}.
+Số biến thể tại một vị trí có thể lớn hơn số biến thể mang một thay thế cụ thể: tại R164 có 61 biến thể nhưng R164S chỉ có 36
+(Hình~\ref{fig:blosum}), nghĩa là vị trí này nhận nhiều amino acid khác nhau; tương tự tại M69 (36 biến thể, trong đó M69L có 19) và G238 (44 và 40).
+Ngược lại, tại E104, Q39 và T265, số biến thể của vị trí bằng số biến thể của thay thế đứng đầu (53, 29 và 19), tức là tại đó
+gần như chỉ có một thay thế duy nhất (E104K, Q39K, T265M).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{hotspot_lollipop.png}
+  \caption{Số biến thể mang đột biến sai nghĩa tại từng codon (biểu đồ que). Trục hoành là vị trí trong trình tự TEM-1
+  (Met là 1); nhãn các điểm nóng dùng số Ambler (lớn hơn vị trí trình tự 2 đơn vị ở đoạn đầu, ví dụ E104 ứng với codon 102).
+  Chín vị trí nhiều biến thể nhất được tô đỏ; số trong ngoặc là số biến thể.}
+  \label{fig:hotspot}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\columnwidth]{freq_vs_blosum.png}
+  \caption{Mỗi điểm là một thay thế amino acid khác nhau: trục hoành là điểm BLOSUM62, trục tung là số biến thể mang thay thế đó.
+  Tám thay thế phổ biến nhất được tô đỏ và ghi nhãn theo số Ambler; số trong ngoặc là số biến thể.}
+  \label{fig:blosum}
+\end{figure}
+
+Hình~\ref{fig:blosum} cho thấy các thay thế phổ biến không nằm ở hai cực của thang BLOSUM62. Tám thay thế nhiều nhất
+(E104K 53, G238S 40, R164S 36, M182T 35, E240K 30, Q39K 29, T265M 19, M69L 19) có điểm từ $-1$ đến $+2$: E104K, E240K và Q39K ở $+1$,
+G238S ở $0$, R164S, M182T và T265M ở $-1$, M69L ở $+2$. Các thay thế có điểm rất âm ($\le -2$) tồn tại nhiều nhưng mỗi thay thế chỉ có
+rất ít biến thể (nhiều nhất khoảng bảy). Phần lớn thay thế, ở mọi mức điểm, chỉ xuất hiện ở một hoặc hai biến thể (dải điểm xanh sát trục hoành).
+Điều này nhất quán với việc các thay thế được giữ lại trong các biến thể được mô tả thường là những thay đổi vừa phải, nhưng
+chưa đủ để kết luận về cơ chế: mẫu biến thể không độc lập (Mục~\ref{sec:discussion}), điểm BLOSUM62 đo mức bảo tồn trong các họ protein nói chung
+chứ không đo ảnh hưởng lên hoạt tính, và chỉ có tám điểm được gắn nhãn.
+\todo{Bảng \code{hotspots.csv} (codon, Ambler, aa gốc, số biến thể, tỉ lệ, số amino acid khác nhau, điểm BLOSUM62 trung bình, vị trí đã biết) và tỉ lệ đồng nghĩa : sai nghĩa.}
+
+\subsection{So sánh gap tuyến tính và gap affine}
+\label{sec:gapcompare}
+\paragraph{Một ví dụ thật: \tem{125}.} Ở codon 162 và 163, \tem{125} đổi R$\to$S và W$\to$R, tức đoạn \texttt{RW}
+thành \texttt{SR}. Với BLOSUM62 và gap tuyến tính $-4$, hai cách gióng hàng có điểm:
+\begin{center}\ttfamily
+R W \quad\quad\ - R W\\ S R \quad\quad\ S R -
+\end{center}
+Cách thứ nhất (không gap) có điểm $(-1)+(-3)=-4$; cách thứ hai (hai gap) có điểm $(-4)+5+(-4)=-3$ vì
+ghép được R với R. Thuật toán chọn cách thứ hai, nên gióng hàng protein ghi 3 mismatch và 2 gap trong khi
+phân loại theo codon ghi 5 thay đổi sai nghĩa. Với gap affine, hai gap rời tốn gấp nhiều lần
+một gap, nên cách thứ nhất sẽ được chọn. Ví dụ này cho thấy mô hình gap ảnh hưởng đến cách đếm số amino acid khác nhau.
+\todo{Bảng so sánh hai mô hình trên các biến thể có gap, từ \code{gap\_model\_comparison.csv}.}
+
+\subsection{Quan hệ họ hàng}
+\label{sec:family}
+Kết quả BLASTp (cơ sở dữ liệu \todo{nr}) với \tem{1}: mười hit đầu đều có identity từ $98{,}95\%$ đến $100\%$ và E-value bằng $0{,}0$,
+gồm cả các bản ghi plasmid, vector biểu hiện và protein dung hợp nhân tạo. Điều này cho thấy cơ sở dữ liệu bão hòa bởi họ TEM
+nên BLASTp một mình không phân biệt được ranh giới họ (E-value $0{,}0$ không mang thêm thông tin).
+\todo{Bổ sung: truy vấn SHV-1, CTX-M-15, AmpC, OXA; bảng motif; ma trận identity; cây UPGMA; so sánh ba nguồn bằng chứng (\code{family\_evidence.csv}).}
+
+\subsection{Đối chiếu với tài liệu}
+\label{sec:lit}
+\todo{Bảng top 10--15 vị trí đột biến thường gặp so với Bảng 2 của \citet{salverda2010}, từ \code{compare\_literature.md};
+nêu rõ vị trí chưa tìm thấy trong tài liệu.}
+
+\subsection{Đột biến mô phỏng}
+\label{sec:sim}
+\todo{Bảng: loại đột biến mô phỏng, số ca, tỉ lệ được phát hiện và phân loại đúng (\code{sim\_results.csv}). So sánh bằng chuỗi dựng lại,
+không so vị trí chính xác của chèn/xóa.}
+
+\subsection{Kiểm tra chéo giữa các tệp kết quả}
+\label{sec:crosscheck}
+\code{summarize\_results.py} chạy ba phép kiểm tra trên kết quả thật (Bảng~\ref{tab:crosscheck}).
+
+\begin{table}[H]\centering\small
+\caption{Kết quả ba phép kiểm tra chéo.}
+\label{tab:crosscheck}
+\begin{tabular}{L{4.2cm}L{1.5cm}r}
+\toprule
+Phép kiểm tra & Kết quả & Ghi chú \\
+\midrule
+1. Số dòng \code{protein\_compare} bằng số biến thể trong \code{proteins.fasta} & đạt & 231 \\
+2. Tổng \code{n\_missense} bằng số dòng missense & đạt & 588 \\
+3. Biến thể chỉ có thay thế: số mismatch bằng số missense, không gap & không đạt & 1 trong 225 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ở phép 3, 224 trong 225 biến thể được kiểm tra đạt yêu cầu và 6 biến thể có chèn, xóa hoặc đột biến vô nghĩa bị loại.
+Biến thể không đạt là:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \tem{125}: nguyên nhân là hai gap thay hai mismatch như ở Mục~\ref{sec:gapcompare}; đây là hệ quả của gap tuyến tính,
+không phải lỗi chương trình;
+\end{itemize}
+Trước khi sửa ORF, phép kiểm tra này còn cho \tem{102} và \tem{162} không đạt (protein 297 aa, 11 gap trong khi
+\code{mutations\_dna.csv} chỉ có thay thế), và đây chính là dấu hiệu dẫn đến việc phát hiện lỗi chọn điểm bắt đầu ORF
+(Mục~\ref{sec:data-clean}). Sau khi sửa và chạy lại toàn bộ pipeline, hai biến thể này đạt phép kiểm tra.
+Phép kiểm tra không được nới điều kiện để biến thể đạt; \tem{125} được giữ nguyên là ngoại lệ có giải thích.
+
+% ======================================================================
+\section{Thảo luận}
+\label{sec:discussion}
+% ======================================================================
+\paragraph{Ý nghĩa sinh học.} Các thay thế Q39K, E104K và G238S trong \tem{3} là những thay đổi được biết là liên quan đến
+mở rộng phổ kháng \citep{salverda2010,palzkill2018}; pipeline phát hiện đúng chúng và đánh số đúng theo Ambler.
+Q39K có điểm BLOSUM62 dương ($+1$) và chuyển amino acid từ nhóm amide sang nhóm tích điện dương, nhưng điểm BLOSUM62 chỉ phản ánh
+mức bảo tồn trong các họ protein nói chung, không cho biết ảnh hưởng đến hoạt tính.
+
+\paragraph{Tần suất không phải bằng chứng chọn lọc.} Nhiều biến thể mang cùng một số thay thế đồng nghĩa
+(codon 6, 132, 158 xuất hiện ở \tem{2}, \tem{125}, \tem{162}...). Điều này cho thấy các biến thể không độc lập mà cùng
+chia sẻ tổ tiên, nên một thay thế xuất hiện ở nhiều biến thể chưa chứng tỏ nó được chọn lọc dương nhiều lần.
+\citet{salverda2010} cũng lưu ý Q39K phổ biến nhưng hiệu ứng riêng nhỏ. Để kết luận về chọn lọc cần đếm số lần đột biến
+xuất hiện \emph{độc lập} trên cây phát sinh loài (ví dụ bằng parsimony), việc này nằm ngoài phạm vi đồ án.
+
+\paragraph{So sánh các cách làm.} (i) Hamming và gióng hàng cho identity: giống nhau khi hai protein cùng độ dài và không gap,
+nhưng Hamming nhanh hơn ($O(n)$ so với $O(mn)$), còn gióng hàng cần thiết khi có chèn hoặc xóa.
+(ii) Gap tuyến tính và affine: ví dụ \tem{125} (Mục~\ref{sec:gapcompare}) cho thấy gap tuyến tính có thể thay hai thay thế gần nhau
+bằng hai gap, làm số amino acid khác nhau bị đếm thấp hơn. \todo{Bổ sung nhận xét từ kết quả so sánh gap tổng thể.}
+\todo{Thảo luận bằng chứng họ hàng: BLASTp, motif và ma trận identity có nhất quán không.}
+
+% ======================================================================
+\section{Giới hạn}
+\label{sec:limits}
+% ======================================================================
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Thay đổi ở mức chuỗi (BLOSUM62, nhóm tính chất) không suy ra được thay đổi chức năng.
+\item BLASTp một mình không xác định họ; cần thêm bằng chứng về domain và motif.
+\item Gióng hàng protein dùng gap tuyến tính nên có thể gộp các thay thế gần nhau thành gap (Mục~\ref{sec:gapcompare}).
+\item Chỉ cài đặt gióng hàng toàn cục; không dùng gióng hàng cục bộ \citep{smith1981}.
+\item Tần suất đột biến trong tập biến thể bị ảnh hưởng bởi cách thu thập mẫu và quan hệ tiến hóa
+giữa các biến thể.
+\item Bộ nhớ $O(mn)$ đủ cho gene khoảng 1 kb nhưng không mở rộng được cho chuỗi dài hơn nhiều.
+\item Điểm bắt đầu dịch của mọi biến thể lấy theo annotation CDS của NCBI; ORF dài nhất một mình có thể chọn nhầm ATG thượng nguồn
+(\tem{102}, \tem{162}), nên bước ORF chỉ đáng tin khi có đối chiếu với annotation.
+\item Các phép kiểm tra chéo chỉ phát hiện sự không nhất quán giữa các tệp kết quả, không kiểm chứng tính đúng của dữ liệu nguồn.
+\end{itemize}
+
+% ======================================================================
+\section{Kết luận và hướng phát triển}
+\label{sec:conclusion}
+% ======================================================================
+Nhóm đã cài đặt một pipeline từ dữ liệu thô đến tác động lên protein cho các biến thể \blaTEM{}. Gióng hàng toàn cục
+Needleman--Wunsch có thời gian thực nghiệm tỉ lệ với $mn$ (độ dốc log--log $2{,}11$ với DNA). Trên 231 biến thể,
+pipeline ghi nhận 1\,218 đột biến DNA và 588 codon sai nghĩa; identity protein trung bình là \tdq{}. Các đột biến đã biết của
+\tem{2} và \tem{3} được tái hiện, và kiểm tra chéo giữa các tệp kết quả phát hiện được những trường hợp cần xem xét lại.
+\todo{Một hai câu về kết quả họ hàng và so sánh gap.}
+
+Hướng phát triển: khoảng cách Grantham \citep{grantham1974} và các trục tính chất khác của IMGT,
+gióng hàng cục bộ (Smith--Waterman), đếm đột biến độc lập bằng parsimony, và thuật toán Hirschberg để giảm bộ nhớ.
+
+% ======================================================================
 \begingroup
 \footnotesize
 \let\oldbib\thebibliography
@@ -279,5 +799,38 @@ Thời gian gióng hàng tăng khoảng 4 lần khi độ dài tăng gấp đôi
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \endgroup
+
+\appendix
+\section{Phân công công việc}
+\begin{table}[H]\centering\small
+\begin{tabular}{lL{6.2cm}}
+\toprule
+Thành viên & Công việc\\
+\midrule
+A & \todo{Lõi thuật toán: gióng hàng, gọi đột biến, phân loại, protein, benchmark, tổng hợp}\\
+B & \todo{ORF, BLASTp, ma trận identity, UPGMA, motif}\\
+C & \todo{Kiểm tra tham chiếu, phân tích 230 biến thể, đối chiếu tài liệu, báo cáo, slide}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sử dụng công cụ AI}
+\todo{Nhóm xác nhận và chỉnh lại cho đúng thực tế. Bản nháp: nhóm dùng trợ lý AI (Claude) để giải thích thuật toán, rà soát code,
+sinh bộ kiểm thử (\code{test\_classify\_mutations.py}, \code{test\_benchmark\_align.py}, \code{test\_summarize\_results.py}),
+dựng khung báo cáo LaTeX và sơ đồ pipeline. Mã gióng hàng, gọi đột biến và phân loại do nhóm tự viết; mọi mã và số liệu do AI hỗ trợ
+đều được nhóm chạy lại và kiểm tra bằng dữ liệu thật.}
+
+\section{Hướng dẫn chạy lại}
+\begin{lstlisting}
+pip install -r requirements.txt
+python src/translate_orf.py
+python src/run_alignment.py
+python src/run_classify.py
+python src/run_impact.py
+python src/summarize_results.py
+python src/benchmark_align.py
+pytest tests/
+\end{lstlisting}
+\todo{Cập nhật đúng tên script, thứ tự, và các bước họ hàng (BLASTp thủ công, identity, UPGMA).}
 
 \end{document}
