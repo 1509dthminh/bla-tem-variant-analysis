@@ -137,25 +137,37 @@ def test_generate_mutations_dna_numeric_sort_and_skips_invalid_bases(tmp_path):
 def test_generate_reference_mutations_csv(tmp_path):
     from main import generate_reference_mutations_csv
 
-    results_dir = tmp_path / "results"
-    results_dir.mkdir(parents=True)
-    (results_dir / "mutations_protein.csv").write_text(
-        "variant,aa_position,codon_old,codon_new,aa_old,aa_new,type,dna_position,length\n"
-        "TEM-2,6,TTT,TTC,F,F,synonymous,18,1\n"
-        "TEM-2,37,CAG,AAG,Q,K,missense,109,1\n"
-        "TEM-123,245,,,,,inframe_deletion,733,3\n",
+    gb_dir = tmp_path / "data" / "raw" / "gb"
+    gb_dir.mkdir(parents=True)
+    (gb_dir / "TEM-1.gb").write_text(
+        'FEATURES             Location/Qualifiers\n'
+        '     CDS             1..18\n'
+        '                     /translation="MSIQHF"\n',
+        encoding="utf-8",
+    )
+    (gb_dir / "NG_050234.1_TEM-2.gb").write_text(
+        'FEATURES             Location/Qualifiers\n'
+        '     CDS             1..18\n'
+        '                     /translation="MSIKHF"\n',
+        encoding="utf-8",
+    )
+    (gb_dir / "NG_050239.1_TEM-239.gb").write_text(
+        'FEATURES             Location/Qualifiers\n'
+        '     CDS             1..21\n'
+        '                     /translation="MSIQYYF"\n',
         encoding="utf-8",
     )
 
     out_path = generate_reference_mutations_csv(project_dir=tmp_path)
 
-    assert out_path == results_dir / "reference_mutations.csv"
+    assert out_path == tmp_path / "results" / "reference_mutations.csv"
     with out_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         assert reader.fieldnames == ["variant", "aa_position", "aa_old", "aa_new"]
         saved = list(reader)
 
     assert saved == [
-        {"variant": "TEM-2", "aa_position": "37", "aa_old": "Q", "aa_new": "K"}
+        {"variant": "TEM-2", "aa_position": "4", "aa_old": "Q", "aa_new": "K"},
+        {"variant": "TEM-239", "aa_position": "5", "aa_old": "H", "aa_new": "YY"},
     ]
 
