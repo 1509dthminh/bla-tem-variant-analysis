@@ -1,7 +1,7 @@
 import random
 import sys
 from pathlib import Path
-
+import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from global_alignment import global_align, remove_gaps
 from call_mutations import call_mutations, label_columns, validate_alignment

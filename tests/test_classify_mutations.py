@@ -1,7 +1,7 @@
 import random
 import sys
 from pathlib import Path
-
+import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from classify_mutations import (
     load_mutations_csv, codon_of, get_codon, group_by_codon,
