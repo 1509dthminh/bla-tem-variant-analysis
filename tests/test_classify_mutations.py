@@ -42,7 +42,7 @@ def test_load_mutations_csv(tmp_path):
     (1, 1), (2, 1), (3, 1), (4, 2), (9, 3), (10, 4), (12, 4), (13, 5), (27, 9), (37, 13), (39, 13),
 ])
 def test_codon_of(pos, expected):
-    assert codon_of(pos) == expected
+    assert codon_of(pos)[0] == expected
 
 @pytest.mark.parametrize("pos", [0, -1, -5])
 def test_codon_of_invalid(pos):
