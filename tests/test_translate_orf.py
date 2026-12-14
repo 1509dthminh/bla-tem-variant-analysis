@@ -1,8 +1,9 @@
 import csv
+import sys
 from pathlib import Path
 from Bio import SeqIO
 import pytest
-
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from translate_orf import (
     check_annotation,
     find_orfs,
