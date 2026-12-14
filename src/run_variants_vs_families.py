@@ -1,4 +1,4 @@
-# identity của mỗi biến thể so với TEM-1 và với từng protein họ khác
+# identity của 231 biến thể với TEM-1 và với từng protein của đại diện họ khác
 import argparse
 import csv
 import sys
