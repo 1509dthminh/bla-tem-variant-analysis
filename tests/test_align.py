@@ -5,7 +5,12 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from global_alignment import (alignment_score, build_score_matrix, check_invariants,
                    global_align, remove_gaps)
-
+def count_gaps(ax, ay):
+    """Tổng số ký tự gap ('-') trong cả hai hàng gióng hàng."""
+    return ax.count("-") + ay.count("-")
+def count_mismatches(ax, ay):
+    """Số cột có hai ký tự thật (không gap) nhưng khác nhau."""
+    return sum(1 for x, y in zip(ax, ay) if x != "-" and y != "-" and x != y)
 def rand_dna(rnd, n):
     return "".join(rnd.choice("ACGT") for _ in range(n))
 
@@ -76,7 +81,7 @@ def test_tie_break_diag_first():
     assert score == 0
     assert ax == "AAAA"
     assert ay == "--AA"
-
+@pytest.mark.parametrize("k", [0, 1, 2, 5, 10, 30])
 def test_known_substitutions_recovered(k):
     rnd = random.Random(100 + k)
     ref = rand_dna(rnd, 300)

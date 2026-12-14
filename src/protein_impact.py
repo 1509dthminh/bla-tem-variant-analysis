@@ -45,12 +45,15 @@ def mutation_label(aa_old:str,pos:int,aa_new:str)->str:
     # nhãn theo hệ số Ambler
     return f"{aa_old}{seq_to_ambler(pos)}{aa_new}"
 
-def load_reference(path)->set:
-    # input: reference_mutations.csv
+def load_reference(path) -> set:
+    # input: reference_mutations.csv; cột vị trí là aa_position_seq (cũ: aa_position)
     ref = set()
-    with open(path,"r",encoding="utf-8",newline="") as f:
+    with open(path, "r", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
-           ref.add((int(row["aa_position"]),
+            pos = row.get("aa_position_seq") or row.get("aa_position")
+            if pos is None or not str(pos).strip():
+                raise KeyError("reference_mutations.csv cần cột aa_position_seq (hoặc aa_position)")
+            ref.add((int(pos),
                      row["aa_old"].strip().upper(),
                      row["aa_new"].strip().upper()))
     return ref

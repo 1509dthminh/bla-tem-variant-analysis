@@ -37,18 +37,24 @@ def test_load_mutations_csv(tmp_path):
     assert m["position"] == 5 and isinstance(m["position"], int)
     assert m["length"] == 2 and isinstance(m["length"], int)
     assert m["alt"] == "" and m["type"] == "deletion"
-
 #==codon of/get codon
+@pytest.mark.parametrize("pos,expected", [
+    (1, 1), (2, 1), (3, 1), (4, 2), (9, 3), (10, 4), (12, 4), (13, 5), (27, 9), (37, 13), (39, 13),
+])
 def test_codon_of(pos, expected):
     assert codon_of(pos) == expected
+
+@pytest.mark.parametrize("pos", [0, -1, -5])
 def test_codon_of_invalid(pos):
     with pytest.raises(ValueError):
         codon_of(pos)
+
 def test_get_codon():
     assert get_codon(CDS, 1) == "ATG"
     assert get_codon(CDS, 4) == "GAG"
     assert get_codon(CDS, 13) == "TAA"
 
+@pytest.mark.parametrize("k", [0, -1, 14, 100])      # CDS có đúng 13 codon
 def test_get_codon_out_of_range(k):
     with pytest.raises(ValueError):
         get_codon(CDS, k)
