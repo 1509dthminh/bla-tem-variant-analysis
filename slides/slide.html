@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Phân tích biến thể gene blaTEM và tác động lên protein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0F766E;
+    --teal-dark: #0B5852;
+    --teal-bg: #F0FDFA;
+    --teal-border: #9FE0DA;
+    --slate: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --card-bg: #F8FAFC;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    --red-border: #F5B5B5;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --amber-border: #F5D487;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: 1280px 720px; margin: 0; }
+  html, body {
+    width: 1280px;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+    color: var(--slate);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    padding: 40px 76px 52px 76px;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .title {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--slate);
+    line-height: 1.16;
+    margin-bottom: 24px;
+  }
+  .title.tight { margin-bottom: 6px; font-size: 38px; }
+  .subtitle-lead {
+    font-size: 20px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .footer {
+    position: absolute;
+    left: 76px;
+    right: 76px;
+    bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .footer .pnum strong { color: var(--slate); font-weight: 700; }
+  .card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+  }
+  .card.teal { background: var(--teal-bg); border-color: var(--teal-border); }
+  .card.red { background: var(--red-bg); border-color: var(--red-border); }
+  .card.amber { background: var(--amber-bg); border-color: var(--amber-border); }
+  .card.white { background: #FFFFFF; border-color: var(--border); }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #FFFFFF;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .badge.red { color: var(--red); }
+  .badge.amber { color: var(--amber); }
+  .mono { font-family: 'Roboto Mono', Consolas, monospace; }
+
+  /* Question box style (? <câu hỏi>) */
+  .q-list {
+    margin-top: auto;
+    background: #F8FAFC;
+    border: 1.5px dashed #94A3B8;
+    border-left: 5px solid var(--teal);
+    border-radius: 10px;
+    padding: 11px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .q-item {
+    font-size: 17.5px;
+    line-height: 1.35;
+    color: var(--slate);
+    font-weight: 500;
+  }
+  .q-item .qm {
+    color: var(--teal);
+    font-weight: 900;
+    margin-right: 6px;
+  }
+
+  /* Tables */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 19px;
+  }
+  table.clean th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--slate);
+    padding: 9px 10px;
+    border-top: 2px solid var(--slate);
+    border-bottom: 1.5px solid var(--slate);
+  }
+  table.clean td {
+    padding: 9px 10px;
+  }
+  table.clean tbody tr:last-child td {
+    border-bottom: 2px solid var(--slate);
+  }
+
+  /* BLOSUM62 heatmap matrix on Slide 8 */
+  table.blosum {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+    font-family: 'Roboto Mono', Consolas, monospace;
+    font-size: 16px;
+    text-align: center;
+  }
+  table.blosum th {
+    font-weight: 700;
+    color: var(--slate);
+    padding: 5px 4px;
+    font-size: 16px;
+  }
+  table.blosum td {
+    padding: 7px 4px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .b-diag { background: #CBD5E1; color: #0F172A; }
+  .b-pos  { background: #CCFBF1; color: #0F766E; border: 1.5px solid #14B8A6; }
+  .b-zero { background: #F1F5F9; color: #475569; border: 1.5px solid #CBD5E1; }
+  .b-neg  { background: #FEE2E2; color: #B91C1C; }
+  .b-hit  { outline: 2.5px solid #0F172A; outline-offset: -1px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: TITLE ==================== -->
+<section class="slide" style="justify-content: center; padding-left: 136px;">
+  <div style="position:absolute; left:80px; top:105px; bottom:105px; width:11px; background:var(--teal);"></div>
+  <div class="kicker" style="font-size:18px; margin-bottom:14px;">NHẬP MÔN TIN SINH HỌC · MAT3390</div>
+  <h1 style="font-size:56px; font-weight:800; line-height:1.15; margin-bottom:22px;">
+    Phân tích biến thể gene <i>bla</i><sub>TEM</sub><br>và tác động lên protein
+  </h1>
+  <p style="font-size:27px; color:var(--muted); margin-bottom:58px;">
+    Gióng hàng trình tự, phân loại đột biến và quan hệ họ hàng
+  </p>
+  <p style="font-size:23px; line-height:1.5; margin-bottom:18px;">
+    <strong>Nhóm 3</strong> &nbsp;—&nbsp; Đinh Thị Hồng Minh (24001686) · Hoàng Thị Hải Hằng (24001667)<br>
+    · Trần Quang Tuấn (24001719)
+  </p>
+  <p style="font-size:22px; color:var(--muted); line-height:1.45;">
+    Trường ĐH Khoa học Tự nhiên, ĐHQGHN · GVHD: PGS.TS Nguyễn Thị Hồng Minh<br>· Hà Nội, 2026
+  </p>
+</section>
+
+<!-- ==================== SLIDE 2 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 1 · ĐẶT VẤN ĐỀ</div>
+  <h2 class="title" style="margin-bottom:56px;">Vì sao vi khuẩn kháng được kháng sinh?</h2>
+
+  <div style="display:flex; align-items:center; gap:16px; margin-bottom:48px;">
+    <div class="card" style="flex:1; height:215px;">
+      <span class="badge">01</span>
+      <div style="font-size:26px; font-weight:700; margin-bottom:12px;">Gene <i>bla</i><sub>TEM</sub></div>
+      <div style="font-size:21px; color:var(--muted); line-height:1.45;">Phổ biến nhất trong nhóm <i>β</i>-lactamase lớp A.</div>
+    </div>
+    <div style="font-size:32px; color:var(--teal); font-weight:700;">→</div>
+    <div class="card" style="flex:1; height:215px;">
+      <span class="badge">02</span>
+      <div style="font-size:26px; font-weight:700; margin-bottom:12px;">Enzyme bảo vệ</div>
+      <div style="font-size:21px; color:var(--muted); line-height:1.45;">Thủy phân vòng <i>β</i>-lactam, vô hiệu hóa thuốc.</div>
+    </div>
+    <div style="font-size:32px; color:var(--teal); font-weight:700;">→</div>
+    <div class="card red" style="flex:1; height:215px;">
+      <span class="badge red">03</span>
+      <div style="font-size:26px; font-weight:700; color:var(--red); margin-bottom:12px;">Tiến hóa mở phổ</div>
+      <div style="font-size:21px; color:var(--slate); line-height:1.45;">Từ TEM-1 sinh ra hơn 200 biến thể kháng rộng.</div>
+    </div>
+  </div>
+
+  <div class="card teal" style="margin:0 24px; padding:22px 30px; font-size:23px; line-height:1.48;">
+    Chỉ vài thay đổi nhỏ trên <strong>gene</strong> có thể viết lại hình hài <strong>enzyme</strong> — mở đường cho vi khuẩn kháng thuốc thế hệ mới.
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>2</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 3 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 1 · ĐẶT VẤN ĐỀ</div>
+  <h2 class="title" style="margin-bottom:44px;">Tập dữ liệu biến thể <i>bla</i><sub>TEM</sub> từ NCBI</h2>
+
+  <div style="display:grid; grid-template-columns: 420px 1fr; gap:36px; align-items:stretch;">
+    <div style="display:flex; flex-direction:column; gap:24px;">
+      <div class="card teal" style="flex:1;">
+        <div style="font-size:66px; font-weight:800; color:var(--teal); line-height:1.05; margin-bottom:10px;">231</div>
+        <div style="font-size:22px; line-height:1.4;">biến thể <i>bla</i><sub>TEM</sub> thu thập từ NCBI Reference Gene Catalog</div>
+      </div>
+      <div class="card" style="flex:1;">
+        <div style="font-size:48px; font-weight:800; line-height:1.15; margin-bottom:10px;">861 nt <span style="color:var(--muted);">·</span> 286 aa</div>
+        <div style="font-size:21px; color:var(--muted); line-height:1.4;">chuỗi CDS và protein chuẩn của TEM-1</div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div style="font-size:24px; font-weight:700; margin-bottom:18px;">Quy trình lọc giữ lại 232 chuỗi sạch</div>
+        <table class="clean">
+          <thead>
+            <tr><th>Bước lọc</th><th style="text-align:right;">Bị loại</th><th style="text-align:right;">Còn lại</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Bản ghi thô từ NCBI</td><td style="text-align:right;">—</td><td style="text-align:right;">234</td></tr>
+            <tr><td>Loại chuỗi trùng hoàn toàn</td><td style="text-align:right;">0</td><td style="text-align:right;">234</td></tr>
+            <tr><td>Loại ký tự ngoài A, C, G, T</td><td style="text-align:right; color:var(--red); font-weight:700;">2</td><td style="text-align:right;">232</td></tr>
+            <tr><td>Kiểm tra độ dài, ATG, mã dừng</td><td style="text-align:right;">0</td><td style="text-align:right; color:var(--teal); font-weight:700;">232</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:19px; color:var(--muted); margin-top:18px;">
+        Độ dài CDS biến thể <strong style="color:var(--muted);">858–864 nt</strong> · Hàm lượng GC <strong style="color:var(--muted);">48,66–50,17%</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>3</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 4 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 1 · ĐẶT VẤN ĐỀ</div>
+  <h2 class="title" style="margin-bottom:34px;">Các câu hỏi trọng tâm của bài toán</h2>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; flex:1; margin-bottom:24px;">
+    <div class="card">
+      <span class="badge">01 · MỨC DNA</span>
+      <div style="font-size:25px; font-weight:700; line-height:1.32; margin-bottom:12px;">Biến thể khác TEM-1 ở đâu và theo kiểu nào?</div>
+      <div style="font-size:20px; color:var(--muted);">Thay thế, chèn hay xóa nucleotide?</div>
+    </div>
+    <div class="card">
+      <span class="badge">02 · MỨC CODON</span>
+      <div style="font-size:25px; font-weight:700; line-height:1.32; margin-bottom:12px;">Đột biến làm đổi bộ ba mã hóa ra sao?</div>
+      <div style="font-size:20px; color:var(--muted);">Đồng nghĩa, sai nghĩa hay lệch khung đọc?</div>
+    </div>
+    <div class="card">
+      <span class="badge">03 · MỨC PROTEIN</span>
+      <div style="font-size:25px; font-weight:700; line-height:1.32; margin-bottom:12px;">Chuỗi protein cuối cùng thay đổi bao nhiêu?</div>
+      <div style="font-size:20px; color:var(--muted);">Đo bằng identity, BLOSUM62 và số Ambler.</div>
+    </div>
+    <div class="card amber">
+      <span class="badge amber">04 · QUAN HỆ HỌ HÀNG</span>
+      <div style="font-size:25px; font-weight:700; line-height:1.32; margin-bottom:12px;">Chúng có còn nằm chung họ TEM?</div>
+      <div style="font-size:20px; color:var(--muted);">Đối chiếu BLASTp, motif xúc tác và cây UPGMA.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>4</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 5 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 1 · ĐẶT VẤN ĐỀ</div>
+  <h2 class="title" style="margin-bottom:28px;">Pipeline tổng quan của bài toán</h2>
+
+  <div style="display:flex; align-items:stretch; gap:12px; margin-bottom:26px;">
+    <div class="card teal" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; height:315px;">
+      <div>
+        <span class="badge">01 · Q1</span>
+        <div style="font-size:23px; font-weight:700; line-height:1.3; margin-bottom:12px;">Soi từng vị trí DNA</div>
+        <div style="font-size:19px; color:var(--muted); line-height:1.42;">Tìm biến thể khác TEM-1 ở đâu, đổi hay mất chữ.</div>
+      </div>
+      <div style="font-size:17px; font-weight:700; color:var(--teal);">Needleman–Wunsch</div>
+    </div>
+    <div style="align-self:center; font-size:26px; color:var(--teal); font-weight:700;">→</div>
+    <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; height:315px;">
+      <div>
+        <span class="badge">02 · Q2</span>
+        <div style="font-size:23px; font-weight:700; line-height:1.3; margin-bottom:12px;">Đọc tác động codon</div>
+        <div style="font-size:19px; color:var(--muted); line-height:1.42;">Biết biến đổi nào âm thầm hay đổi amino acid.</div>
+      </div>
+      <div style="font-size:17px; font-weight:700; color:var(--slate);">ORF 6 khung · Codon</div>
+    </div>
+    <div style="align-self:center; font-size:26px; color:var(--teal); font-weight:700;">→</div>
+    <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; height:315px;">
+      <div>
+        <span class="badge">03 · Q3</span>
+        <div style="font-size:23px; font-weight:700; line-height:1.3; margin-bottom:12px;">Đo biến đổi protein</div>
+        <div style="font-size:19px; color:var(--muted); line-height:1.42;">Tính độ lệch bản gốc và khoanh vùng điểm nóng.</div>
+      </div>
+      <div style="font-size:17px; font-weight:700; color:var(--slate);">BLOSUM62 · Ambler</div>
+    </div>
+    <div style="align-self:center; font-size:26px; color:var(--teal); font-weight:700;">→</div>
+    <div class="card amber" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; height:315px;">
+      <div>
+        <span class="badge amber">04 · Q4</span>
+        <div style="font-size:23px; font-weight:700; line-height:1.3; margin-bottom:12px;">Định vị họ hàng</div>
+        <div style="font-size:19px; color:var(--muted); line-height:1.42;">Xem còn chung họ TEM hay tách sang lớp khác.</div>
+      </div>
+      <div style="font-size:17px; font-weight:700; color:var(--amber);">BLASTp · UPGMA</div>
+    </div>
+  </div>
+
+  <div class="card red" style="padding:18px 26px; font-size:21px; line-height:1.45;">
+    <span class="badge red" style="margin-bottom:0; margin-right:10px;">BẢO CHỨNG KẾT QUẢ</span>
+    Kiểm tra chéo nội bộ, mô phỏng đột biến, <strong>Gotoh Affine</strong> và đối chiếu tài liệu.
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>5</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 6 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 2 · PHÂN TÍCH BIẾN THỂ</div>
+  <h2 class="title" style="margin-bottom:54px;">Đột biến DNA chủ yếu là thay thế</h2>
+
+  <div style="display:grid; grid-template-columns:360px 1fr; gap:48px; align-items:center;">
+    <div class="card teal" style="padding:30px 28px;">
+      <div style="font-size:70px; font-weight:800; color:var(--teal); line-height:1.05; margin-bottom:14px;">1.218</div>
+      <div style="font-size:23px; line-height:1.38; margin-bottom:20px;">đột biến DNA trên 231 biến thể</div>
+      <div style="font-size:19px; color:var(--muted);">Trung bình ≈ <strong>5,3</strong> mỗi biến thể</div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:30px;">
+      <div>
+        <div style="display:flex; justify-content:space-between; font-size:23px; font-weight:700; margin-bottom:10px;">
+          <span>Thay thế nucleotide</span>
+          <span><span style="color:var(--teal);">1.208</span> <span style="color:var(--muted); font-weight:400;">(99,2%)</span></span>
+        </div>
+        <div style="height:34px; background:#F1F5F9; border-radius:9px; overflow:hidden;">
+          <div style="width:99.2%; height:100%; background:var(--teal); border-radius:9px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; font-size:23px; font-weight:700; margin-bottom:10px;">
+          <span>Xóa nucleotide</span>
+          <span><span style="color:var(--red);">7</span> <span style="color:var(--muted); font-weight:400;">(0,6%)</span></span>
+        </div>
+        <div style="height:34px; background:#F1F5F9; border-radius:9px; overflow:hidden;">
+          <div style="width:2.2%; height:100%; background:var(--red); border-radius:9px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; font-size:23px; font-weight:700; margin-bottom:10px;">
+          <span>Chèn nucleotide</span>
+          <span><span style="color:var(--amber);">3</span> <span style="color:var(--muted); font-weight:400;">(0,2%)</span></span>
+        </div>
+        <div style="height:34px; background:#F1F5F9; border-radius:9px; overflow:hidden;">
+          <div style="width:1.1%; height:100%; background:var(--amber); border-radius:9px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>6</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 7 (UPDATED) ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 2 · PHÂN TÍCH BIẾN THỂ</div>
+  <h2 class="title" style="margin-bottom:14px;">Tác động của đột biến ở mức codon</h2>
+
+  <div style="font-size:23px; color:var(--muted); margin-bottom:16px;">
+    Trong tổng số <strong style="font-size:30px; color:var(--slate);">1.180</strong> thay đổi codon ghi nhận được:
+  </div>
+
+  <div style="display:flex; gap:4px; height:48px; margin-bottom:22px;">
+    <div style="flex:49.8; background:var(--red); color:#FFF; font-size:20px; font-weight:700; border-radius:8px 0 0 8px; display:flex; align-items:center; justify-content:center;">
+      Sai nghĩa · 49,8%
+    </div>
+    <div style="flex:49.4; background:var(--teal); color:#FFF; font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center;">
+      Đồng nghĩa · 49,4%
+    </div>
+    <div style="flex:1.6; background:var(--amber); border-radius:0 8px 8px 0;"></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; margin-bottom:18px;">
+    <div class="card red" style="padding:18px 22px;">
+      <div style="font-size:48px; font-weight:800; color:var(--red); line-height:1.05; margin-bottom:6px;">588</div>
+      <div style="font-size:22px; font-weight:700; margin-bottom:6px;">Sai nghĩa</div>
+      <div style="font-size:18px; color:var(--muted);">Làm đổi sang amino acid khác</div>
+    </div>
+    <div class="card teal" style="padding:18px 22px;">
+      <div style="font-size:48px; font-weight:800; color:var(--teal); line-height:1.05; margin-bottom:6px;">583</div>
+      <div style="font-size:22px; font-weight:700; margin-bottom:6px;">Đồng nghĩa</div>
+      <div style="font-size:18px; color:var(--muted);">Giữ nguyên amino acid cũ</div>
+    </div>
+    <div class="card amber" style="padding:18px 22px;">
+      <div style="font-size:48px; font-weight:800; color:var(--amber); line-height:1.05; margin-bottom:6px;">9</div>
+      <div style="font-size:22px; font-weight:700; margin-bottom:6px;">Chèn / Xóa</div>
+      <div style="font-size:18px; color:var(--muted);">4 lệch khung · 4 xóa · 1 chèn</div>
+    </div>
+  </div>
+
+  <div class="q-list" style="margin-bottom:14px;">
+    <div class="q-item"><span class="qm">?</span> Tại sao đột biến trên codon lại ít hơn đột biến trên gene?</div>
+    <div class="q-item"><span class="qm">?</span> Đột biến sai nghĩa chiếm gần 50% thì protein có bị ảnh hưởng gần 50% không?</div>
+    <div class="q-item"><span class="qm">?</span> Đột biến đồng nghĩa và vô nghĩa có tác động hay có ý nghĩa gì không?</div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>7</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 8 (UPDATED) ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 2 · PHÂN TÍCH BIẾN THỂ</div>
+  <h2 class="title tight">Mức ảnh hưởng của đột biến trên protein</h2>
+  <div class="subtitle-lead">Protein của biến thể giống hay khác như thế nào so với protein tham chiếu TEM-1?</div>
+
+  <div style="display:grid; grid-template-columns: 1.15fr 0.85fr; gap:24px; align-items:stretch; margin-bottom:14px;">
+    <!-- LEFT: Protein alignment, Identity vs Similarity + TEM-3 Example -->
+    <div class="card" style="padding:18px 22px; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:20px; font-weight:700;">1. Gióng hàng toàn cục &amp; đo tương đồng</span>
+          <span class="mono" style="font-size:14px; color:var(--teal); background:var(--teal-bg); padding:3px 9px; border-radius:5px; font-weight:700;">NW · BLOSUM62 · gap = -4</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+          <div style="background:#FFF; border:1.5px solid var(--border); border-radius:9px; padding:9px 12px;">
+            <div style="font-size:16px; font-weight:700; color:var(--slate);">Identity (Độ giống hệt)</div>
+            <div class="mono" style="font-size:14px; color:var(--teal); margin-top:3px;">= số cột khớp (|) / L</div>
+            <div style="font-size:13.5px; color:var(--muted); margin-top:2px;">Hai amino acid trùng nhau</div>
+          </div>
+          <div style="background:var(--teal-bg); border:1.5px solid var(--teal-border); border-radius:9px; padding:9px 12px;">
+            <div style="font-size:16px; font-weight:700; color:var(--teal-dark);">Similarity (Cần BLOSUM62)</div>
+            <div class="mono" style="font-size:14px; color:var(--teal-dark); margin-top:3px;">= (khớp + cột &gt; 0) / L</div>
+            <div style="font-size:13.5px; color:var(--muted); margin-top:2px;">Cộng thêm thay thế điểm <strong>&gt; 0</strong> (+)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alignment Example: TEM-1 vs TEM-3 -->
+      <div style="background:#FFFFFF; border:1.5px solid var(--border); border-radius:10px; padding:12px 15px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:15px; font-weight:700; margin-bottom:6px; white-space:nowrap;">
+          <span>Ví dụ gióng hàng: TEM-1 vs TEM-3 (286 aa)</span>
+          <span style="color:var(--muted); font-weight:500; font-size:14px;">3 vị trí đổi AA (Ambler 39, 104, 238)</span>
+        </div>
+        <pre class="mono" style="font-size:14.5px; line-height:1.45; color:var(--slate); background:#F8FAFC; padding:8px 10px; border-radius:7px; border:1px solid #E2E8F0;">Vị trí       37(39)         102(104)        236(238)
+TEM-1    ...AED<strong style="color:#0F766E;">Q</strong>LGA...   ...DLV<strong style="color:#0F766E;">E</strong>YSP...   ...SGA<strong style="color:#DC2626;">G</strong>ERG...
+            |||<strong style="color:#0F766E;">+</strong>|||         |||<strong style="color:#0F766E;">+</strong>|||         |||<strong style="color:#DC2626;">.</strong>|||
+TEM-3    ...AED<strong style="color:#0F766E;">K</strong>LGA...   ...DLV<strong style="color:#0F766E;">K</strong>YSP...   ...SGA<strong style="color:#DC2626;">S</strong>ERG...
+BLOSUM62    <strong style="color:#0F766E;">+1 (&gt;0)</strong>         <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong style="color:#64748B;">0 (≤0)</strong></pre>
+        <div style="display:flex; justify-content:space-between; font-size:15px; margin-top:8px; color:var(--slate);">
+          <span><strong>Identity:</strong> 283/286 = <strong>98,95%</strong></span>
+          <span><strong>Similarity:</strong> (283 + <strong style="color:var(--teal);">2</strong>)/286 = <strong style="color:var(--teal);">99,65%</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: BLOSUM62 Visual Matrix -->
+    <div class="card" style="padding:18px 20px; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div style="font-size:20px; font-weight:700; margin-bottom:4px;">2. Trích ma trận điểm BLOSUM62</div>
+        <div style="font-size:14.5px; color:var(--muted); margin-bottom:10px;">
+          Điểm tiến hóa quyết định cặp đổi AA nào được tính là tương đồng:
+        </div>
+        <table class="blosum">
+          <thead>
+            <tr><th>AA</th><th>Q</th><th>E</th><th>K</th><th>R</th><th>G</th><th>S</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Q</th><td class="b-diag">+5</td><td class="b-pos">+2</td><td class="b-pos b-hit">+1</td><td class="b-pos">+1</td><td class="b-neg">-2</td><td class="b-zero">0</td></tr>
+            <tr><th>E</th><td class="b-pos">+2</td><td class="b-diag">+5</td><td class="b-pos b-hit">+1</td><td class="b-zero">0</td><td class="b-neg">-2</td><td class="b-zero">0</td></tr>
+            <tr><th>K</th><td class="b-pos">+1</td><td class="b-pos">+1</td><td class="b-diag">+5</td><td class="b-pos">+2</td><td class="b-neg">-2</td><td class="b-zero">0</td></tr>
+            <tr><th>R</th><td class="b-pos">+1</td><td class="b-zero">0</td><td class="b-pos">+2</td><td class="b-diag">+5</td><td class="b-neg">-2</td><td class="b-neg b-hit">-1</td></tr>
+            <tr><th>G</th><td class="b-neg">-2</td><td class="b-neg">-2</td><td class="b-neg">-2</td><td class="b-neg">-2</td><td class="b-diag">+6</td><td class="b-zero b-hit">0</td></tr>
+            <tr><th>S</th><td class="b-zero">0</td><td class="b-zero">0</td><td class="b-zero">0</td><td class="b-neg">-1</td><td class="b-zero">0</td><td class="b-diag">+4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:14px; line-height:1.45; color:var(--slate); margin-top:8px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
+          <span><span style="display:inline-block;width:11px;height:11px;background:#CCFBF1;border:1.5px solid #14B8A6;border-radius:3px;"></span> <strong>&gt; 0:</strong> bảo thủ (+ Similarity)</span>
+          <span><span style="display:inline-block;width:11px;height:11px;background:#F1F5F9;border:1.5px solid #CBD5E1;border-radius:3px;"></span> <strong>0</strong> / <span style="display:inline-block;width:11px;height:11px;background:#FEE2E2;border-radius:3px;"></span> <strong>&lt; 0:</strong> khác biệt</span>
+        </div>
+        <div style="color:var(--muted);">Ô viền đậm: <strong>Q→K (+1)</strong>, <strong>E→K (+1)</strong>, <strong>G→S (0)</strong>, <strong>R→S (-1)</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secondary compact stats footer bar -->
+  <div class="card teal" style="padding:10px 20px; display:flex; justify-content:space-between; align-items:center; font-size:16.5px;">
+    <span><strong>Tổng hợp 231 biến thể:</strong> Identity TB <strong style="color:var(--teal);">99,10%</strong> · Similarity TB <strong style="color:var(--teal);">99,46%</strong></span>
+    <span style="color:var(--muted);">Gần nhất: <strong style="color:var(--slate);">99,65%</strong> (khác 1 aa) · Xa nhất: <strong style="color:var(--red);">96,15%</strong> ở TEM-194 (khác 11/286 aa)</span>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>8</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 9 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 2 · PHÂN TÍCH BIẾN THỂ</div>
+  <h2 class="title" style="margin-bottom:26px;">Ví dụ thực tế trên biến thể TEM-3</h2>
+
+  <div style="padding:0 18px; margin-bottom:12px;">
+    <table class="clean" style="font-size:20px;">
+      <thead>
+        <tr>
+          <th>Ambler (chuỗi)</th><th>Đổi AA</th><th>Codon</th><th>BLOSUM62</th><th>Nhóm hóa học</th><th>Vai trò theo tài liệu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>39</strong> (37)</td><td>Q → K</td><td>CAG → AAG</td>
+          <td style="color:var(--teal); font-weight:700;">+1</td><td>Amide → Base</td><td>Phổ biến, hiệu ứng nhỏ</td>
+        </tr>
+        <tr>
+          <td><strong>104</strong> (102)</td>
+          <td style="color:var(--red); font-weight:700;">E → K</td><td>GAG → AAG</td>
+          <td style="color:var(--teal); font-weight:700;">+1</td><td>Axit → Base</td>
+          <td style="color:var(--red); font-weight:700;">Mở rộng phổ kháng</td>
+        </tr>
+        <tr>
+          <td><strong>238</strong> (236)</td>
+          <td style="color:var(--red); font-weight:700;">G → S</td><td>GGT → AGT</td>
+          <td style="font-weight:700;">0</td><td>Aliphatic → Hydroxyl</td>
+          <td style="color:var(--red); font-weight:700;">Mở rộng phổ kháng</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="text-align:center; font-size:17px; color:var(--muted); margin-top:12px;">
+      Số trước là vị trí chuẩn Ambler của lớp A; số trong ngoặc là vị trí thực trên chuỗi TEM-1.
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px; padding:22px 32px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:44px;">
+      <span style="font-size:21px; font-weight:700;">Phân bố điểm BLOSUM62 của các thay thế phổ biến</span>
+      <span style="font-size:18px; color:var(--muted);">Không tập trung ở vùng cực âm (≤ −2)</span>
+    </div>
+    <div style="position:relative; height:64px; margin:0 36px;">
+      <div style="position:absolute; top:22px; left:0; right:0; height:5px; background:#E2E8F0; border-radius:3px;"></div>
+      <div style="position:absolute; top:21px; left:33.33%; width:50%; height:7px; background:var(--teal); border-radius:4px;"></div>
+      <!-- Ticks -3 to +3 -->
+      <div style="position:absolute; left:0%; top:14px; transform:translateX(-50%); text-align:center;">
+        <div style="width:2px; height:20px; background:#64748B; margin:0 auto 8px;"></div><span style="color:var(--muted); font-size:17px;">-3</span>
+      </div>
+      <div style="position:absolute; left:16.67%; top:14px; transform:translateX(-50%); text-align:center;">
+        <div style="width:2px; height:20px; background:#64748B; margin:0 auto 8px;"></div><span style="color:var(--muted); font-size:17px;">-2</span>
+      </div>
+      <div style="position:absolute; left:33.33%; top:14px; transform:translateX(-50%); text-align:center;">
+        <div style="position:absolute; bottom:46px; left:50%; transform:translateX(-50%); white-space:nowrap; font-weight:700; color:var(--red); font-size:18px;">R164S, M182T</div>
+        <div style="width:18px; height:18px; border-radius:50%; background:var(--red); margin:1px auto 9px;"></div><span style="color:var(--muted); font-size:17px;">-1</span>
+      </div>
+      <div style="position:absolute; left:50%; top:14px; transform:translateX(-50%); text-align:center;">
+        <div style="position:absolute; bottom:46px; left:50%; transform:translateX(-50%); white-space:nowrap; font-weight:700; color:var(--red); font-size:18px;">G238S</div>
+        <div style="width:18px; height:18px; border-radius:50%; background:var(--red); margin:1px auto 9px;"></div><span style="color:var(--muted); font-size:17px;">0</span>
+      </div>
+      <div style="position:absolute; left:66.67%; top:14px; transform:translateX(-50%); text-align:center;">
+        <div style="position:absolute; bottom:46px; left:50%; transform:translateX(-50%); white-space:nowrap; font-weight:700; color:var(--teal); font-size:18px;">E104K, Q39K</div>
+        <div style="width:18px; height:18px; border-radius:50%; background:var(--teal); margin:1px auto 9px;"></div><span style="color:var(--muted); font-size:17px;">+1</span>
+      </div>
+      <div style="position:absolute; left:83.33%; top:14px; transform:translateX(-50%); text-align:center;">
+        <div style="position:absolute; bottom:46px; left:50%; transform:translateX(-50%); white-space:nowrap; font-weight:700; color:var(--teal); font-size:18px;">M69L</div>
+        <div style="width:18px; height:18px; border-radius:50%; background:var(--teal); margin:1px auto 9px;"></div><span style="color:var(--muted); font-size:17px;">+2</span>
+      </div>
+      <div style="position:absolute; left:100%; top:14px; transform:translateX(-50%); text-align:center;">
+        <div style="width:2px; height:20px; background:#64748B; margin:0 auto 8px;"></div><span style="color:var(--muted); font-size:17px;">+3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>9</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 10 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 2 · PHÂN TÍCH BIẾN THỂ</div>
+  <h2 class="title" style="margin-bottom:10px;">Đột biến tập trung tại một số điểm nóng</h2>
+
+  <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+    <img src="../results/figures/hotspot_lollipop.png" alt="Hotspot Lollipop" style="max-height:465px; max-width:100%; object-fit:contain;">
+  </div>
+
+  <div style="text-align:center; font-size:20px; color:var(--muted); margin-bottom:14px;">
+    <strong style="color:var(--red);">R164 (26%) · E104 (23%) · G238 (19%)</strong> gắn với mở rộng phổ kháng; tần suất cao còn do chia sẻ tổ tiên chung.
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>10</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 11 (UPDATED) ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 2 · PHÂN TÍCH BIẾN THỂ</div>
+  <h2 class="title" style="margin-bottom:24px;">Tổng kết 3 câu hỏi đầu: Từ DNA đến protein</h2>
+
+  <div style="display:flex; flex-direction:column; justify-content:center; flex:1; margin:0 20px 18px 20px;">
+    <!-- 1. DNA -->
+    <div style="display:grid; grid-template-columns:255px 1fr; align-items:center; gap:28px; padding:22px 0; border-bottom:1.5px solid var(--border);">
+      <div>
+        <span class="badge" style="background:var(--teal-bg); margin-bottom:6px;">01 · MỨC DNA</span>
+        <div style="font-size:46px; font-weight:800; color:var(--teal); line-height:1.05;">99,2%</div>
+      </div>
+      <div style="font-size:23px; line-height:1.45;">
+        <strong>Hầu hết đột biến là thay thế điểm (mismatch)</strong> — chiếm 1.208 / 1.218 biến đổi trên gene; chèn và xóa nucleotide rất hiếm (10 ca).
+      </div>
+    </div>
+
+    <!-- 2. CODON -->
+    <div style="display:grid; grid-template-columns:255px 1fr; align-items:center; gap:28px; padding:22px 0; border-bottom:1.5px solid var(--border);">
+      <div>
+        <span class="badge" style="background:var(--teal-bg); margin-bottom:6px;">02 · MỨC CODON</span>
+        <div style="font-size:46px; font-weight:800; color:var(--teal); line-height:1.05;">≈ 50 : 50</div>
+      </div>
+      <div style="font-size:23px; line-height:1.45;">
+        <strong>Tỉ lệ sai nghĩa và đồng nghĩa gần như 50 : 50</strong> — ghi nhận 588 codon sai nghĩa (49,8%) và 583 codon đồng nghĩa (49,4%).
+      </div>
+    </div>
+
+    <!-- 3. PROTEIN -->
+    <div style="display:grid; grid-template-columns:255px 1fr; align-items:center; gap:28px; padding:22px 0;">
+      <div>
+        <span class="badge red" style="background:var(--red-bg); margin-bottom:6px;">03 · MỨC PROTEIN</span>
+        <div style="font-size:44px; font-weight:800; color:var(--red); line-height:1.05;">4 điểm nóng</div>
+      </div>
+      <div style="font-size:22.5px; line-height:1.45;">
+        <strong>Protein gần như giống tham chiếu TEM-1</strong> (99,10%), chỉ khác vài amino acid; nổi bật <strong>R164, E104, G238, M182</strong> thường xuyên đột biến và tác động lớn đến phổ kháng thuốc.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>11</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 12 (UPDATED) ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 3 · HỌ HÀNG &amp; KIỂM CHỨNG</div>
+  <h2 class="title" style="margin-bottom:26px;">Các biến thể có còn thuộc họ TEM?</h2>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-bottom:20px;">
+    <div class="card teal" style="padding:24px 28px;">
+      <span class="badge">ĐỐI CHIẾU NỘI BỘ</span>
+      <div style="font-size:48px; font-weight:800; color:var(--teal); line-height:1.15; margin-bottom:12px;">96,15% – 99,65%</div>
+      <div style="font-size:21px; line-height:1.42;">Khoảng tương đồng của toàn bộ 231 biến thể khi gióng với TEM-1.</div>
+    </div>
+    <div class="card teal" style="padding:24px 28px;">
+      <span class="badge">TÌM KIẾM BLASTp</span>
+      <div style="font-size:48px; font-weight:800; color:var(--teal); line-height:1.15; margin-bottom:12px;">50 / 50 hit</div>
+      <div style="font-size:21px; line-height:1.42;">Trên 5 đại diện (TEM-1, 2, 3, 10, 52), mọi hit đều có <strong>E-value = 0.0</strong>, identity <strong>98,25–100%</strong>.</div>
+    </div>
+  </div>
+
+  <div class="card amber" style="margin:0 16px 18px 16px; padding:18px 26px; font-size:21px; line-height:1.45;">
+    Cơ sở dữ liệu bị “bão hòa” bởi các trình tự TEM — muốn thấy rõ ranh giới họ, phải bước ra so sánh với những họ <i>β</i>-lactamase khác.
+  </div>
+
+  <div class="q-list" style="margin:0 16px 14px 16px;">
+    <div class="q-item"><span class="qm">?</span> Tại sao chỉ lấy 5 đại diện mà không lấy toàn bộ 231 biến thể?</div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>12</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 13 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 3 · HỌ HÀNG &amp; KIỂM CHỨNG</div>
+  <h2 class="title" style="margin-bottom:36px;">Khoảng cách giữa TEM-1 và các họ khác</h2>
+
+  <div style="padding:0 28px; flex:1;">
+    <div style="display:grid; grid-template-columns:170px 110px 1fr 110px 150px; align-items:center; gap:18px; padding:12px 10px; border-bottom:1.5px solid var(--border); font-size:21px; font-weight:700; color:var(--muted);">
+      <div>Enzyme</div><div>Lớp</div><div>Độ giống so với TEM-1</div><div style="text-align:right;"></div><div>Motif lớp A</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:170px 110px 1fr 110px 150px; align-items:center; gap:18px; padding:18px 10px; font-size:23px;">
+      <div style="font-weight:700;">SHV-1</div>
+      <div><span class="badge" style="background:var(--teal-bg); margin:0;">Lớp A</span></div>
+      <div style="height:34px; background:#F8FAFC; border-radius:8px; overflow:hidden;"><div style="width:64.9%; height:100%; background:var(--teal); border-radius:8px;"></div></div>
+      <div style="text-align:right; font-weight:700; color:var(--teal);">64,9%</div>
+      <div style="font-weight:700; color:var(--teal);">Đủ 4/4</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:170px 110px 1fr 110px 150px; align-items:center; gap:18px; padding:18px 10px; font-size:23px;">
+      <div style="font-weight:700;">CTX-M-15</div>
+      <div><span class="badge" style="background:var(--teal-bg); margin:0;">Lớp A</span></div>
+      <div style="height:34px; background:#F8FAFC; border-radius:8px; overflow:hidden;"><div style="width:37.8%; height:100%; background:#4B9892; border-radius:8px;"></div></div>
+      <div style="text-align:right; font-weight:700;">37,8%</div>
+      <div style="font-weight:700; color:var(--teal);">Đủ 4/4</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:170px 110px 1fr 110px 150px; align-items:center; gap:18px; padding:18px 10px; font-size:23px;">
+      <div style="font-weight:700;">AmpC</div>
+      <div><span class="badge red" style="background:var(--red-bg); margin:0;">Lớp C</span></div>
+      <div style="height:34px; background:#F8FAFC; border-radius:8px; overflow:hidden;"><div style="width:23.9%; height:100%; background:#E35151; border-radius:8px;"></div></div>
+      <div style="text-align:right; font-weight:700; color:var(--red);">23,9%</div>
+      <div style="color:var(--red);">Không đủ</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:170px 110px 1fr 110px 150px; align-items:center; gap:18px; padding:18px 10px; font-size:23px;">
+      <div style="font-weight:700;">OXA-48</div>
+      <div><span class="badge red" style="background:var(--red-bg); margin:0;">Lớp D</span></div>
+      <div style="height:34px; background:#F8FAFC; border-radius:8px; overflow:hidden;"><div style="width:22.6%; height:100%; background:var(--red); border-radius:8px;"></div></div>
+      <div style="text-align:right; font-weight:700; color:var(--red);">22,6%</div>
+      <div style="color:var(--red);">Không đủ</div>
+    </div>
+
+    <div style="text-align:center; font-size:20px; color:var(--muted); margin-top:24px;">
+      4 motif xúc tác lớp A kiểm tra theo số Ambler: <strong style="color:var(--slate);">S70XXK · S130DN · E166 · K234S/TG</strong>.
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>13</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 14 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 3 · HỌ HÀNG &amp; KIỂM CHỨNG</div>
+  <h2 class="title" style="margin-bottom:10px;">Cây phân cụm UPGMA giữa các họ enzyme</h2>
+
+  <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+    <div style="height:455px; width:1000px; overflow:hidden; display:flex; align-items:flex-end; justify-content:center;">
+      <img src="../results/figures/family_tree.png" alt="UPGMA Family Tree" style="width:1000px; height:500px; object-fit:cover; object-position:center bottom;">
+    </div>
+  </div>
+
+  <div style="text-align:center; font-size:19.5px; color:var(--muted); margin-bottom:14px;">
+    <strong style="color:var(--slate);">TEM-1 ghép cặp gần nhất với SHV-1</strong>, tách dần qua CTX-M-15, AmpC, OXA-48 (giả định tốc độ tiến hóa đều).
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>14</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 15 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 3 · HỌ HÀNG &amp; KIỂM CHỨNG</div>
+  <h2 class="title" style="margin-bottom:22px;">Kiểm chứng độ tin cậy của pipeline</h2>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:22px;">
+    <div class="card teal" style="padding:20px 26px;">
+      <div style="font-size:46px; font-weight:800; color:var(--teal); line-height:1.1; margin-bottom:8px;">1.759 / 1.760</div>
+      <div style="font-size:21px; font-weight:700; margin-bottom:6px;">Ca đột biến mô phỏng đúng đáp án</div>
+      <div style="font-size:18px; color:var(--muted);">1.500/1.500 ca thay thế khớp tuyệt đối</div>
+    </div>
+    <div class="card" style="padding:20px 26px;">
+      <div style="font-size:46px; font-weight:800; line-height:1.1; margin-bottom:8px;">225 / 226</div>
+      <div style="font-size:21px; font-weight:700; margin-bottom:6px;">Đồng nhất giữa gap tuyến tính &amp; affine</div>
+      <div style="font-size:18px; color:var(--muted);">Chỉ duy nhất TEM-125 đổi cách gióng hàng</div>
+    </div>
+    <div class="card" style="padding:20px 26px;">
+      <div style="font-size:46px; font-weight:800; line-height:1.1; margin-bottom:8px;">585 / 599 <span style="font-size:25px; color:var(--teal);">(97,7%)</span></div>
+      <div style="font-size:21px; font-weight:700; margin-bottom:6px;">Khớp tệp đối chiếu <span class="mono">validation.csv</span></div>
+      <div style="font-size:18px; color:var(--muted);">Mọi thay thế đơn khớp; lệch ở 6 ca chèn/xóa</div>
+    </div>
+    <div class="card teal" style="padding:20px 26px;">
+      <div style="font-size:46px; font-weight:800; color:var(--teal); line-height:1.1; margin-bottom:8px;">257 / 257</div>
+      <div style="font-size:21px; font-weight:700; margin-bottom:6px;">Kiểm thử đơn vị tự động vượt qua</div>
+      <div style="font-size:18px; color:var(--muted);">0 lỗi trên toàn bộ 8 bộ kiểm thử chức năng</div>
+    </div>
+  </div>
+
+  <div class="card amber" style="padding:18px 26px; font-size:20px; line-height:1.45;">
+    <span class="badge amber" style="margin-bottom:0; margin-right:10px;">PHÁT HIỆN TỪ KIỂM TRA CHÉO</span>
+    Bắt được lỗi quy tắc “ORF dài nhất” chọn nhầm ATG thượng nguồn ở <strong>TEM-102, TEM-162</strong> (297 aa thay vì 286 aa) và hiệu chỉnh chuẩn theo vùng CDS.
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>15</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 16 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 3 · HỌ HÀNG &amp; KIỂM CHỨNG</div>
+  <h2 class="title" style="margin-bottom:26px;">Khác biệt giữa gap tuyến tính và affine</h2>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px;">
+    <div>
+      <span class="badge amber" style="background:var(--amber-bg); font-size:16px;">CA MÔ PHỎNG · <span class="mono">frameshift_086</span></span>
+      <div style="font-size:19px; color:var(--muted); margin-bottom:16px;">Đáp án cấy vào là chèn 1 khối GTAA (4 nt) tại base 463.</div>
+
+      <div class="card red" style="padding:18px 22px; margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <strong style="font-size:20px; color:var(--red);">Gap tuyến tính</strong>
+          <span style="font-size:18px; color:var(--red);">tách +1 nt &amp; +3 nt</span>
+        </div>
+        <pre class="mono" style="font-size:18.5px; line-height:1.38;">TEM-1     CAT<span style="color:var(--red); font-weight:700;">-</span>GGGGG<span style="color:var(--red); font-weight:700;">---</span>ATCAT
+          ||| |||||   |||||
+Biến thể  CAT<span style="color:var(--red); font-weight:700;">G</span>GGGGG<span style="color:var(--red); font-weight:700;">TAA</span>ATCAT</pre>
+      </div>
+
+      <div class="card teal" style="padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <strong style="font-size:20px; color:var(--teal);">Gap affine</strong>
+          <span style="font-size:18px; color:var(--teal);">gộp đúng 1 khối +4 nt</span>
+        </div>
+        <pre class="mono" style="font-size:18.5px; line-height:1.38;">TEM-1     CATGGGGG<span style="color:var(--teal); font-weight:700;">----</span>ATCAT
+          ||||||||    |||||
+Biến thể  CATGGGGG<span style="color:var(--teal); font-weight:700;">GTAA</span>ATCAT</pre>
+      </div>
+    </div>
+
+    <div>
+      <span class="badge red" style="background:var(--red-bg); font-size:16px;">CA THỰC TẾ · TEM-125 (R162S, W163R)</span>
+      <div style="font-size:19px; color:var(--muted); margin-bottom:16px;">DNA chỉ có thay thế, hoàn toàn không thêm bớt base.</div>
+
+      <div class="card red" style="padding:18px 22px; margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <strong style="font-size:20px; color:var(--red);">Gap tuyến tính</strong>
+          <span style="font-size:18px; color:var(--red);">2 gap ảo (điểm -3 &gt; -4)</span>
+        </div>
+        <pre class="mono" style="font-size:18.5px; line-height:1.38;">TEM-1     TRLD<span style="color:var(--red); font-weight:700;">-</span>RW<span style="color:var(--slate);">EPEL</span>
+          |||| | ||||
+TEM-125   TRLD<span style="color:var(--red); font-weight:700;">S</span>R<span style="color:var(--red); font-weight:700;">-</span>EPEL</pre>
+      </div>
+
+      <div class="card teal" style="padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <strong style="font-size:20px; color:var(--teal);">Gap affine</strong>
+          <span style="font-size:18px; color:var(--teal);">0 gap · đúng với DNA</span>
+        </div>
+        <pre class="mono" style="font-size:18.5px; line-height:1.38;">TEM-1     TRLD<span style="color:var(--teal); font-weight:700;">RW</span>EPEL
+          ||||..||||
+TEM-125   TRLD<span style="color:var(--teal); font-weight:700;">SR</span>EPEL</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>16</strong> / 17</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 17 ==================== -->
+<section class="slide">
+  <div class="kicker">PHẦN 3 · HỌ HÀNG &amp; KIỂM CHỨNG</div>
+  <h2 class="title" style="margin-bottom:24px;">Kết luận chính và giới hạn nghiên cứu</h2>
+
+  <div style="margin:0 24px 22px 24px;">
+    <div style="display:grid; grid-template-columns:80px 1fr; align-items:center; padding:16px 0; border-bottom:1.5px solid var(--border);">
+      <div style="font-size:40px; font-weight:800; color:var(--teal);">01</div>
+      <div style="font-size:23px; line-height:1.4;">231 biến thể giữ trung bình <strong>99,10%</strong> giống TEM-1; thay thế dồn tại vài điểm nóng.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:80px 1fr; align-items:center; padding:16px 0; border-bottom:1.5px solid var(--border);">
+      <div style="font-size:40px; font-weight:800; color:var(--teal);">02</div>
+      <div style="font-size:23px; line-height:1.4;">Vẫn thuộc họ TEM; khoảng cách tới <strong>SHV-1, CTX-M-15, AmpC, OXA-48</strong> khớp lớp Ambler.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:80px 1fr; align-items:center; padding:16px 0;">
+      <div style="font-size:40px; font-weight:800; color:var(--teal);">03</div>
+      <div style="font-size:23px; line-height:1.4;">Pipeline đúng <strong>1.759/1.760</strong> ca mô phỏng; kiểm tra chéo phát hiện lỗi ORF và ca TEM-125.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin:0 16px 18px 16px; padding:18px 26px;">
+    <span class="badge amber" style="background:var(--amber-bg); margin-bottom:8px;">GIỚI HẠN NGHIÊN CỨU</span>
+    <div style="font-size:19.5px; color:var(--muted); line-height:1.48;">
+      Điểm BLOSUM62 và độ tương đồng trình tự chỉ phản ánh mức bảo tồn, không chứng minh thay đổi chức năng hay quan hệ tiến hóa trực tiếp; đề tài chưa có thực nghiệm đo kháng kháng sinh.
+    </div>
+  </div>
+
+  <div style="text-align:right; font-size:22px; font-weight:700; color:var(--teal); margin-right:16px;">
+    Cảm ơn thầy cô và các bạn đã lắng nghe!
+  </div>
+
+  <div class="footer">
+    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
+    <span class="pnum"><strong>17</strong> / 17</span>
+  </div>
+</section>
+
+</body>
+</html>
