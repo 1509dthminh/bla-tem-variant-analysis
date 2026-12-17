@@ -1,0 +1,699 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[no-math]{fontspec}
+\usepackage[sfdefault]{roboto}
+\usepackage{roboto-mono}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\graphicspath{{results/figures/}{../results/figures/}{slides/assets/}{assets/}{figures/}{./}}
+
+% ---------------- Light Minimalist Palette (matched to slide.html) ----------------
+\definecolor{bgwhite}{RGB}{255, 255, 255}
+\definecolor{cardbg}{RGB}{248, 250, 252}
+\definecolor{borderlight}{RGB}{226, 232, 240}
+\definecolor{ink}{RGB}{15, 23, 42}
+\definecolor{muted}{RGB}{100, 116, 139}
+\definecolor{teal}{RGB}{15, 118, 110}
+\definecolor{tealdark}{RGB}{11, 88, 82}
+\definecolor{tealbg}{RGB}{240, 253, 250}
+\definecolor{tealborder}{RGB}{159, 224, 218}
+\definecolor{coral}{RGB}{220, 38, 38}
+\definecolor{coralbg}{RGB}{254, 242, 242}
+\definecolor{coralborder}{RGB}{245, 181, 181}
+\definecolor{amber}{RGB}{217, 119, 6}
+\definecolor{amberbg}{RGB}{255, 251, 235}
+\definecolor{amberborder}{RGB}{245, 212, 135}
+
+\setbeamercolor{background canvas}{bg=bgwhite}
+\setbeamercolor{normal text}{fg=ink, bg=bgwhite}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink, bg=bgwhite}
+\setbeamercolor{alerted text}{fg=coral}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\textcolor{teal}{\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{muted}{--}}
+
+\setbeamersize{text margin left=10mm, text margin right=10mm}
+
+% Clean editorial header: crisp eyebrow + bold single-line punchy title
+\newcommand{\eyebrow}[1]{{\fontsize{7.5pt}{9pt}\selectfont\bfseries\color{teal}#1}}
+\setbeamerfont{frametitle}{size=\fontsize{17pt}{20pt}\selectfont, series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \vspace*{2.8mm}%
+  \begin{minipage}{\textwidth}
+    \usebeamerfont{frametitle}\color{ink}\insertframetitle
+  \end{minipage}%
+  \vspace*{2mm}%
+}
+
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{%
+    \hspace{10mm}\color{muted}\fontsize{7.5pt}{9pt}\selectfont Nhóm 3 · Phân tích biến thể \textit{bla}\textsubscript{TEM}%
+    \hfill%
+    \textbf{\color{ink}\insertframenumber}\color{muted}\,/\,\inserttotalframenumber\hspace{10mm}%
+  }\vskip2.5mm%
+}
+
+% ---------------- Compact Reusable Helpers ----------------
+\newcommand{\tem}[1]{\textsf{TEM-#1}}
+\newcommand{\bla}{\textit{bla}\textsubscript{TEM}}
+\newcommand{\code}[1]{\texttt{#1}}
+\renewcommand{\arraystretch}{1.18}
+
+% Minimal card: #1=bg, #2=border, #3=width, #4=content (never nest tikz inside \kpicard)
+\newcommand{\kpicard}[4]{%
+  \tikz\node[rectangle, rounded corners=4pt, fill=#1, draw=#2, line width=0.65pt,
+    text width=#3, inner sep=7.5pt, align=left] {#4};%
+}
+
+% Safe pill tag using \colorbox
+\newcommand{\pill}[3]{%
+  {\setlength{\fboxsep}{2.2pt}\colorbox{#1}{\textcolor{#2}{\fontsize{7pt}{8.5pt}\selectfont\bfseries\,#3\,}}}%
+}
+
+% Dashed left-accent question box (.q-list)
+\newcommand{\qbox}[2]{%
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=4pt, fill=cardbg, draw=muted!60, dashed, line width=0.6pt,
+      text width=#1, inner sep=5.5pt, inner xsep=9pt, align=left] (qb) {#2};
+    \draw[teal, line width=1.8pt] ([xshift=0.9pt, yshift=-2.5pt]qb.north west) -- ([xshift=0.9pt, yshift=2.5pt]qb.south west);
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% ================================================================ 1. COVER
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[teal] ([xshift=10mm, yshift=-14mm]current page.north west)
+      rectangle ([xshift=11.4mm, yshift=14mm]current page.south west);
+  \end{tikzpicture}
+  \hspace*{6mm}\begin{minipage}{0.9\textwidth}
+    \eyebrow{NHẬP MÔN TIN SINH HỌC · MAT3390}\\[4mm]
+    {\fontsize{23pt}{28pt}\selectfont\bfseries\color{ink}
+      Phân tích biến thể gene \bla{}\\
+      và tác động lên protein}\\[3.5mm]
+    {\fontsize{12pt}{16pt}\selectfont\color{muted}
+      Gióng hàng trình tự, phân loại đột biến và quan hệ họ hàng}\\[10mm]
+    {\fontsize{10pt}{14pt}\selectfont\color{ink}
+      {\color{muted}GVHD: PGS.TS Nguyễn Thị Hồng Minh}\\[2.2mm]
+      \textbf{Gr03} \quad---\quad
+      Đinh Thị Hồng Minh (24001686) · Hoàng Thị Hải Hằng (24001667) · Trần Quang Tuấn (24001719)\\[2.2mm]
+      {\color{muted}Hà Nội, 2026}}
+  \end{minipage}
+\end{frame}
+
+% ================================================================ 2. BIOLOGICAL PROBLEM
+\begin{frame}{\eyebrow{PHẦN 1 · ĐẶT VẤN ĐỀ}\\[0.5mm]
+  Vì sao vi khuẩn kháng được kháng sinh?}
+  \vspace{3mm}
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=5.5mm,
+    stepbox/.style={rectangle, rounded corners=5pt, fill=cardbg, draw=borderlight, line width=0.7pt,
+      text width=3.65cm, minimum height=2.4cm, inner sep=8pt, align=left},
+    arr/.style={-{Stealth[length=2.5mm]}, line width=1.2pt, color=teal}
+  ]
+    \node[stepbox] (s1) {
+      \pill{white}{teal}{01}\\[2.5mm]
+      {\normalsize\bfseries\color{ink}Gene \bla{}}\\[1.2mm]
+      {\footnotesize\color{muted}Phổ biến nhất trong nhóm $\beta$-lactamase lớp A.}
+    };
+    \node[stepbox, right=of s1] (s2) {
+      \pill{white}{teal}{02}\\[2.5mm]
+      {\normalsize\bfseries\color{ink}Enzyme bảo vệ}\\[1.2mm]
+      {\footnotesize\color{muted}Thủy phân vòng $\beta$-lactam, vô hiệu hóa thuốc.}
+    };
+    \node[stepbox, fill=coralbg, draw=coralborder, right=of s2] (s3) {
+      \pill{white}{coral}{03}\\[2.5mm]
+      {\normalsize\bfseries\color{coral}Tiến hóa mở phổ}\\[1.2mm]
+      {\footnotesize\color{ink}Từ \tem{1} sinh ra hơn 200 biến thể kháng rộng.}
+    };
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{3mm}
+  \begin{center}
+    \kpicard{tealbg}{tealborder}{12.6cm}{
+      \centering\small\color{ink}
+      Chỉ vài thay đổi nhỏ trên \textbf{gene} có thể viết lại hình hài \textbf{enzyme} — mở đường cho vi khuẩn kháng thuốc thế hệ mới.
+    }
+  \end{center}
+\end{frame}
+
+% ================================================================ 3. DATASET
+\begin{frame}{\eyebrow{PHẦN 1 · ĐẶT VẤN ĐỀ}\\[0.5mm]
+  Tập dữ liệu biến thể \bla{} từ NCBI}
+  \vspace{2mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.39\textwidth}
+      \kpicard{tealbg}{tealborder}{4.8cm}{
+        {\fontsize{28pt}{30pt}\selectfont\bfseries\color{teal}231}\\[1mm]
+        {\small\color{ink}biến thể \bla{} thu thập từ NCBI Reference Gene Catalog}
+      }\\[3mm]
+      \kpicard{cardbg}{borderlight}{4.8cm}{
+        {\fontsize{21pt}{24pt}\selectfont\bfseries\color{ink}861 nt \textcolor{muted}{·} 286 aa}\\[1mm]
+        {\small\color{muted}chuỗi CDS và protein chuẩn của \tem{1}}
+      }
+    \end{column}
+    \begin{column}{0.57\textwidth}
+      \kpicard{cardbg}{borderlight}{7.2cm}{
+        {\small\bfseries\color{ink}Quy trình lọc giữ lại 232 chuỗi sạch}\\[2.5mm]
+        \footnotesize
+        \begin{tabular}{@{}p{4.3cm}rr@{}}
+          \toprule
+          Bước lọc & Bị loại & Còn lại \\
+          \midrule
+          Bản ghi thô từ NCBI & --- & 234 \\
+          Loại chuỗi trùng hoàn toàn & 0 & 234 \\
+          Loại ký tự ngoài A, C, G, T & \textcolor{coral}{\textbf{2}} & 232 \\
+          Kiểm tra độ dài, ATG, mã dừng & 0 & \textcolor{teal}{\textbf{232}} \\
+          \bottomrule
+        \end{tabular}\\[3mm]
+        {\footnotesize\color{muted}Độ dài CDS biến thể \textbf{858--864 nt} · Hàm lượng GC \textbf{48,66--50,17\%}}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================ 4. RESEARCH QUESTIONS
+\begin{frame}{\eyebrow{PHẦN 1 · ĐẶT VẤN ĐỀ}\\[0.5mm]
+  Các câu hỏi trọng tâm của bài toán}
+  \vspace{3mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \kpicard{cardbg}{borderlight}{5.95cm}{
+        \pill{white}{teal}{01 · MỨC DNA}\\[2mm]
+        {\normalsize\bfseries\color{ink}Biến thể khác \tem{1} ở đâu và theo kiểu nào?}\\[1mm]
+        {\footnotesize\color{muted}Thay thế, chèn hay xóa nucleotide?}
+      }\\[3mm]
+      \kpicard{cardbg}{borderlight}{5.95cm}{
+        \pill{white}{teal}{03 · MỨC PROTEIN}\\[2mm]
+        {\normalsize\bfseries\color{ink}Chuỗi protein cuối cùng thay đổi bao nhiêu?}\\[1mm]
+        {\footnotesize\color{muted}Đo bằng identity, BLOSUM62 và số Ambler.}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \kpicard{cardbg}{borderlight}{5.95cm}{
+        \pill{white}{teal}{02 · MỨC CODON}\\[2mm]
+        {\normalsize\bfseries\color{ink}Đột biến làm đổi bộ ba mã hóa ra sao?}\\[1mm]
+        {\footnotesize\color{muted}Đồng nghĩa, sai nghĩa hay lệch khung đọc?}
+      }\\[3mm]
+      \kpicard{amberbg}{amberborder}{5.95cm}{
+        \pill{white}{amber}{04 · QUAN HỆ HỌ HÀNG}\\[2mm]
+        {\normalsize\bfseries\color{ink}Chúng có còn nằm chung họ \textsf{TEM}?}\\[1mm]
+        {\footnotesize\color{muted}Đối chiếu BLASTp, motif xúc tác và cây UPGMA.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================ 5. PIPELINE
+\begin{frame}{\eyebrow{PHẦN 1 · ĐẶT VẤN ĐỀ}\\[0.5mm]
+  Pipeline tổng quan của bài toán}
+  \vspace{2mm}
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=4.2mm,
+    pbox/.style={rectangle, rounded corners=5pt, fill=cardbg, draw=borderlight, line width=0.65pt,
+      text width=2.58cm, minimum height=3.45cm, inner sep=6.5pt, align=left},
+    arr/.style={-{Stealth[length=2.2mm]}, line width=1.1pt, color=teal}
+  ]
+    \node[pbox, fill=tealbg, draw=tealborder] (s1) {
+      \pill{white}{teal}{01 · Q1}\\[2mm]
+      {\small\bfseries\color{ink}Soi từng vị trí\\DNA}\\[1.2mm]
+      {\footnotesize\color{muted}Tìm biến thể khác \tem{1} ở đâu, đổi hay mất chữ.}\\[2mm]
+      {\scriptsize\bfseries\color{teal}Needleman--Wunsch}
+    };
+    \node[pbox, right=of s1] (s2) {
+      \pill{white}{teal}{02 · Q2}\\[2mm]
+      {\small\bfseries\color{ink}Đọc tác động\\codon}\\[1.2mm]
+      {\footnotesize\color{muted}Biết biến đổi nào âm thầm hay đổi amino acid.}\\[2mm]
+      {\scriptsize\bfseries\color{ink}ORF 6 khung · Codon}
+    };
+    \node[pbox, right=of s2] (s3) {
+      \pill{white}{teal}{03 · Q3}\\[2mm]
+      {\small\bfseries\color{ink}Đo biến đổi\\protein}\\[1.2mm]
+      {\footnotesize\color{muted}Tính độ lệch bản gốc và khoanh vùng điểm nóng.}\\[2mm]
+      {\scriptsize\bfseries\color{ink}BLOSUM62 · Ambler}
+    };
+    \node[pbox, fill=amberbg, draw=amberborder, right=of s3] (s4) {
+      \pill{white}{amber}{04 · Q4}\\[2mm]
+      {\small\bfseries\color{ink}Định vị\\họ hàng}\\[1.2mm]
+      {\footnotesize\color{muted}Xem còn chung họ TEM hay tách sang lớp khác.}\\[2mm]
+      {\scriptsize\bfseries\color{amber}BLASTp · UPGMA}
+    };
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{2.5mm}
+  \begin{center}
+  \kpicard{coralbg}{coralborder}{13.1cm}{
+    \pill{white}{coral}{BẢO CHỨNG KẾT QUẢ} \enspace{\small\color{ink}Kiểm tra chéo nội bộ, mô phỏng đột biến, \textbf{Gotoh Affine} và đối chiếu tài liệu.}
+  }
+  \end{center}
+\end{frame}
+
+% ================================================================ 6. DNA MUTATIONS
+\begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
+  Đột biến DNA chủ yếu là thay thế}
+  \vspace{3mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \kpicard{tealbg}{tealborder}{3.9cm}{
+        {\fontsize{32pt}{34pt}\selectfont\bfseries\color{teal}1.218}\\[2mm]
+        {\small\color{ink}đột biến DNA trên 231 biến thể}\\[2mm]
+        {\footnotesize\color{muted}Trung bình \textbf{$\approx$ 5,3} mỗi biến thể}
+      }
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \vspace{1mm}
+      \begin{tikzpicture}[xscale=1]
+        \node[anchor=west, font=\normalsize\bfseries, text=ink] at (0, 3.55) {Thay thế nucleotide};
+        \node[anchor=east, font=\normalsize\bfseries, text=teal] at (8.7, 3.55) {1.208 \textcolor{muted}{(99,2\%)}};
+        \fill[cardbg, rounded corners=3pt] (0, 2.80) rectangle (8.7, 3.28);
+        \fill[teal, rounded corners=3pt] (0, 2.80) rectangle (8.63, 3.28);
+
+        \node[anchor=west, font=\normalsize\bfseries, text=ink] at (0, 2.10) {Xóa nucleotide};
+        \node[anchor=east, font=\normalsize\bfseries, text=coral] at (8.7, 2.10) {7 \textcolor{muted}{(0,6\%)}};
+        \fill[cardbg, rounded corners=3pt] (0, 1.35) rectangle (8.7, 1.83);
+        \fill[coral, rounded corners=2pt] (0, 1.35) rectangle (0.20, 1.83);
+
+        \node[anchor=west, font=\normalsize\bfseries, text=ink] at (0, 0.65) {Chèn nucleotide};
+        \node[anchor=east, font=\normalsize\bfseries, text=amber] at (8.7, 0.65) {3 \textcolor{muted}{(0,2\%)}};
+        \fill[cardbg, rounded corners=3pt] (0, -0.10) rectangle (8.7, 0.38);
+        \fill[amber, rounded corners=2pt] (0, -0.10) rectangle (0.14, 0.38);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================ 7. CODON LEVEL (UPDATED)
+\begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
+  Tác động của đột biến ở mức codon}
+  \vspace{0.5mm}
+  {\small\color{muted}Trong tổng số }\textbf{\large\color{ink}1.180}\ {\small\color{muted}thay đổi codon ghi nhận được:}
+  \vspace{2mm}
+  \begin{center}
+  \begin{tikzpicture}
+    \fill[coral, rounded corners=3pt] (0, 0) rectangle (6.72, 0.72);
+    \fill[teal] (6.75, 0) rectangle (13.34, 0.72);
+    \fill[amber, rounded corners=2pt] (13.37, 0) rectangle (13.60, 0.72);
+    \node[white, font=\small\bfseries] at (3.36, 0.36) {Sai nghĩa · 49,8\%};
+    \node[white, font=\small\bfseries] at (10.04, 0.36) {Đồng nghĩa · 49,4\%};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{1.5mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \kpicard{coralbg}{coralborder}{3.75cm}{
+        {\fontsize{21pt}{23pt}\selectfont\bfseries\color{coral}588}\\[0.5mm]
+        {\small\bfseries\color{ink}Sai nghĩa}\\[0.5mm]
+        {\scriptsize\color{muted}Làm đổi sang amino acid khác}
+      }
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \kpicard{tealbg}{tealborder}{3.75cm}{
+        {\fontsize{21pt}{23pt}\selectfont\bfseries\color{teal}583}\\[0.5mm]
+        {\small\bfseries\color{ink}Đồng nghĩa}\\[0.5mm]
+        {\scriptsize\color{muted}Giữ nguyên amino acid cũ}
+      }
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \kpicard{amberbg}{amberborder}{3.75cm}{
+        {\fontsize{21pt}{23pt}\selectfont\bfseries\color{amber}9}\\[0.5mm]
+        {\small\bfseries\color{ink}Chèn / Xóa}\\[0.5mm]
+        {\scriptsize\color{muted}4 lệch khung · 4 xóa · 1 chèn}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{2mm}
+  \begin{center}
+  \qbox{13.0cm}{%
+    \footnotesize\color{ink}
+    \textcolor{teal}{\textbf{?}} Tại sao đột biến trên codon lại ít hơn đột biến trên gene?\\[0.8mm]
+    \textcolor{teal}{\textbf{?}} Đột biến sai nghĩa chiếm gần 50\% thì protein có bị ảnh hưởng gần 50\% không?\\[0.8mm]
+    \textcolor{teal}{\textbf{?}} Đột biến đồng nghĩa và vô nghĩa có tác động hay có ý nghĩa gì không?%
+  }
+  \end{center}
+\end{frame}
+
+% ================================================================ 8. PROTEIN SIMILARITY & ALIGNMENT
+\begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
+  Đo tương đồng: Identity và Similarity}
+  \vspace{-1.5mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \kpicard{cardbg}{borderlight}{5.95cm}{
+        \pill{white}{ink}{IDENTITY · ĐỘ GIỐNG HỆT}\\[1.5mm]
+        {\normalsize\bfseries\color{ink}\code{= số cột khớp (|) / L}}\\[0.8mm]
+        {\footnotesize\color{muted}Chỉ tính các vị trí hai amino acid trùng khớp hoàn toàn.}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \kpicard{tealbg}{tealborder}{5.95cm}{
+        \pill{white}{teal}{SIMILARITY · CẦN BLOSUM62}\\[1.5mm]
+        {\normalsize\bfseries\color{tealdark}\code{= (khớp + cột > 0) / L}}\\[0.8mm]
+        {\footnotesize\color{ink}Cộng thêm thay thế bảo thủ có điểm BLOSUM62 \textbf{> 0} (+).}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{2mm}
+  {\centering
+  \kpicard{cardbg}{borderlight}{13.1cm}{
+    {\small\bfseries\color{ink}Ví dụ gióng hàng toàn cục: \tem{1} vs \tem{3} (286 aa)} \hfill \pill{white}{teal}{NW · BLOSUM62 · gap = -4}\\[1.5mm]
+    {\footnotesize\ttfamily\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.05}
+    \begin{tabular}{@{}l@{\hspace{5mm}}c@{\hspace{7mm}}c@{\hspace{7mm}}c@{}}
+      {\color{muted}Vị trí} & 37(39) & 102(104) & 236(238) \\
+      \tem{1} & ...AED\textcolor{teal}{\textbf{Q}}LGA... & ...DLV\textcolor{teal}{\textbf{E}}YSP... & ...SGA\textcolor{coral}{\textbf{G}}ERG... \\
+      & |||\textcolor{teal}{\textbf{+}}||| & |||\textcolor{teal}{\textbf{+}}||| & |||\textcolor{coral}{\textbf{.}}||| \\
+      \tem{3} & ...AED\textcolor{teal}{\textbf{K}}LGA... & ...DLV\textcolor{teal}{\textbf{K}}YSP... & ...SGA\textcolor{coral}{\textbf{S}}ERG... \\
+      {\color{muted}BLOSUM62} & \textcolor{teal}{\textbf{+1 (>0)}} & \textcolor{teal}{\textbf{+1 (>0)}} & \textcolor{muted}{\textbf{0 ($\le$0)}} \\
+    \end{tabular}}\\[1.5mm]
+    {\footnotesize\color{ink}\textbf{Identity:} 283/286 = \textbf{98,95\%} \quad·\quad \textbf{Similarity:} (283 + \textcolor{teal}{\textbf{2}})/286 = \textcolor{teal}{\textbf{99,65\%}} \hfill {\color{muted}3 điểm đổi (Ambler 39, 104, 238)}}
+  }\par}
+\end{frame}
+
+% ================================================================ 9. BLOSUM62 MATRIX & CONSERVATION SUMMARY
+\begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
+  Ma trận BLOSUM62 và mức bảo tồn}
+  \vspace{-3.2mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=0.90\linewidth]{BLOSUM62.png}\\[1.5mm]
+      {\scriptsize\color{muted}Hình: Ma trận điểm BLOSUM62 (Nguồn: LabXchange, Harvard University).}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \kpicard{tealbg}{tealborder}{4.45cm}{
+        \pill{white}{teal}{TỔNG HỢP 231 BIẾN THỂ}\\[1.8mm]
+        {\fontsize{23pt}{25pt}\selectfont\bfseries\color{teal}99,10\%} {\footnotesize\color{muted}Identity TB}\\[1.2mm]
+        {\footnotesize\color{ink}Similarity TB đạt \textbf{\color{teal}99,46\%}\\
+        Gần nhất: \textbf{99,65\%} (1 aa)\\
+        Xa nhất: \textcolor{coral}{\textbf{96,15\%}} (\tem{194}, 11/286 aa)}
+      }\\[2.5mm]
+      \kpicard{cardbg}{borderlight}{4.45cm}{
+        \pill{white}{teal}{ĐỌC MA TRẬN BLOSUM62}\\[1.8mm]
+        {\footnotesize\color{ink}\textbf{> 0:} bảo thủ (+ Similarity)\\
+        \textbf{$\le$ 0:} khác biệt tính chất lý hóa}\\[1mm]
+        {\scriptsize\color{muted}\tem{3}: \textbf{Q$\to$K (+1)}, \textbf{E$\to$K (+1)}, \textbf{G$\to$S (0)}}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================ 9. TEM-3 CASE STUDY
+\begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
+  Ví dụ thực tế trên biến thể \tem{3}}
+  \vspace{0.5mm}
+  \begin{center}
+  \footnotesize\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    Ambler (chuỗi) & Đổi AA & Codon & BLOSUM62 & Nhóm hóa học & Vai trò theo tài liệu \\
+    \midrule
+    \textbf{39} (37) & \code{Q} $\to$ \code{K} & \code{CAG} $\to$ \code{AAG} & \textcolor{teal}{\textbf{+1}} & Amide $\to$ Base & Phổ biến, hiệu ứng nhỏ \\
+    \textbf{104} (102) & \textcolor{coral}{\textbf{\code{E} $\to$ \code{K}}} & \code{GAG} $\to$ \code{AAG} & \textcolor{teal}{\textbf{+1}} & Axit $\to$ Base & \textcolor{coral}{\textbf{Mở rộng phổ kháng}} \\
+    \textbf{238} (236) & \textcolor{coral}{\textbf{\code{G} $\to$ \code{S}}} & \code{GGT} $\to$ \code{AGT} & \textbf{0} & Aliphatic $\to$ Hydroxyl & \textcolor{coral}{\textbf{Mở rộng phổ kháng}} \\
+    \bottomrule
+  \end{tabular}\\[1mm]
+  {\scriptsize\color{muted}Số trước là vị trí chuẩn Ambler của lớp A; số trong ngoặc là vị trí thực trên chuỗi \tem{1}.}
+  \end{center}
+  \vspace{1.5mm}
+  \begin{center}
+  \kpicard{cardbg}{borderlight}{13.1cm}{
+    {\footnotesize\bfseries\color{ink}Phân bố điểm BLOSUM62 của các thay thế phổ biến} \hfill {\scriptsize\color{muted}Không tập trung ở vùng cực âm ($\le -2$)}\\[2mm]
+    \begin{tikzpicture}
+      % Axis -3 to +3 over 11.4cm (1 unit = 1.9cm, center 0 at 5.7)
+      \draw[borderlight, line width=2pt] (0, 0) -- (11.4, 0);
+      \fill[tealbg] (3.5, -0.15) rectangle (9.8, 0.15);
+      \draw[teal, line width=2.2pt] (3.8, 0) -- (9.5, 0);
+      \foreach \x/\lbl in {0/-3, 1.9/-2, 3.8/-1, 5.7/0, 7.6/+1, 9.5/+2, 11.4/+3} {
+        \draw[muted, thick] (\x, -0.1) -- (\x, 0.1);
+        \node[below=1.5mm, font=\scriptsize\color{muted}] at (\x, 0) {\lbl};
+      }
+      \fill[coral] (3.8, 0) circle (3.5pt);
+      \fill[coral] (5.7, 0) circle (3.5pt);
+      \fill[teal] (7.6, 0) circle (3.5pt);
+      \fill[teal] (9.5, 0) circle (3.5pt);
+      \node[above=1.5mm, font=\scriptsize\bfseries, text=coral] at (3.8, 0) {R164S, M182T};
+      \node[above=1.5mm, font=\scriptsize\bfseries, text=coral] at (5.7, 0) {G238S};
+      \node[above=1.5mm, font=\scriptsize\bfseries, text=teal] at (7.6, 0) {E104K, Q39K};
+      \node[above=1.5mm, font=\scriptsize\bfseries, text=teal] at (9.5, 0) {M69L};
+    \end{tikzpicture}
+  }
+  \end{center}
+\end{frame}
+
+% ================================================================ 10. HOTSPOTS
+\begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
+  Đột biến tập trung tại một số điểm nóng}
+  \vspace{-2.5mm}
+  \begin{center}
+    \includegraphics[width=12.6cm]{hotspot_lollipop.png}\\[0.5mm]
+    {\scriptsize\color{muted}\textcolor{coral}{\textbf{R164 (26\%) · E104 (23\%) · G238 (19\%)}} gắn với mở rộng phổ kháng; tần suất cao còn do chia sẻ tổ tiên chung.}
+  \end{center}
+\end{frame}
+
+% ================================================================ 11. WRAP-UP PART 2 (UPDATED)
+\begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
+  Tổng kết 3 câu hỏi đầu: Từ DNA đến protein}
+  \vspace{2mm}
+  \begin{center}
+  \begin{tikzpicture}
+    \node[anchor=north west, align=left] at (0, 4.15) {\pill{tealbg}{teal}{01 · MỨC DNA}};
+    \node[anchor=north west, font=\fontsize{22pt}{24pt}\selectfont\bfseries, text=teal] at (0, 3.60) {99,2\%};
+    \node[anchor=north west, text width=8.6cm, font=\small, text=ink] at (4.4, 4.05)
+      {\textbf{Hầu hết đột biến là thay thế điểm (mismatch)} --- chiếm 1.208 / 1.218 biến đổi trên gene; chèn và xóa nucleotide rất hiếm (10 ca).};
+    \draw[borderlight, line width=0.7pt] (0, 2.75) -- (13.0, 2.75);
+
+    \node[anchor=north west, align=left] at (0, 2.50) {\pill{tealbg}{teal}{02 · MỨC CODON}};
+    \node[anchor=north west, font=\fontsize{21pt}{23pt}\selectfont\bfseries, text=teal] at (0, 1.95) {$\approx$ 50 : 50};
+    \node[anchor=north west, text width=8.6cm, font=\small, text=ink] at (4.4, 2.40)
+      {\textbf{Tỉ lệ sai nghĩa và đồng nghĩa gần như 50 : 50} --- ghi nhận 588 codon sai nghĩa (49,8\%) và 583 codon đồng nghĩa (49,4\%).};
+    \draw[borderlight, line width=0.7pt] (0, 1.10) -- (13.0, 1.10);
+
+    \node[anchor=north west, align=left] at (0, 0.85) {\pill{coralbg}{coral}{03 · MỨC PROTEIN}};
+    \node[anchor=north west, font=\fontsize{19pt}{21pt}\selectfont\bfseries, text=coral] at (0, 0.30) {4 điểm nóng};
+    \node[anchor=north west, text width=8.6cm, font=\small, text=ink] at (4.4, 0.75)
+      {\textbf{Protein gần như giống tham chiếu \tem{1}} (99,10\%), chỉ khác vài amino acid; nổi bật \textbf{R164, E104, G238, M182} thường xuyên đột biến và tác động lớn đến phổ kháng thuốc.};
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ================================================================ 12. STILL TEM FAMILY? (UPDATED)
+\begin{frame}{\eyebrow{PHẦN 3 · HỌ HÀNG \& KIỂM CHỨNG}\\[0.5mm]
+  Các biến thể có còn thuộc họ TEM?}
+  \vspace{1.5mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \kpicard{tealbg}{tealborder}{5.95cm}{
+        \pill{white}{teal}{ĐỐI CHIẾU NỘI BỘ}\\[2mm]
+        {\fontsize{19pt}{22pt}\selectfont\bfseries\color{teal}96,15\% -- 99,65\%}\\[1.5mm]
+        {\small\color{ink}Khoảng tương đồng của toàn bộ 231 biến thể khi gióng với \tem{1}.}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \kpicard{tealbg}{tealborder}{5.95cm}{
+        \pill{white}{teal}{TÌM KIẾM BLASTp}\\[2mm]
+        {\fontsize{19pt}{22pt}\selectfont\bfseries\color{teal}50 / 50 hit}\\[1.5mm]
+        {\small\color{ink}Trên 5 đại diện (\tem{1,2,3,10,52}), mọi hit đều có \textbf{E-value = 0.0}, identity \textbf{98,25--100\%}.}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{2.5mm}
+  \begin{center}
+  \kpicard{amberbg}{amberborder}{12.6cm}{
+    \centering\small\color{ink}
+    Cơ sở dữ liệu bị ``bão hòa'' bởi các trình tự TEM — muốn thấy rõ ranh giới họ, phải bước ra so sánh với những họ $\beta$-lactamase khác.
+  }\\[2.5mm]
+  \qbox{12.6cm}{%
+    \footnotesize\color{ink}\textcolor{teal}{\textbf{?}} Tại sao chỉ lấy 5 đại diện mà không lấy toàn bộ 231 biến thể?%
+  }
+  \end{center}
+\end{frame}
+
+% ================================================================ 13. OTHER FAMILIES
+\begin{frame}{\eyebrow{PHẦN 3 · HỌ HÀNG \& KIỂM CHỨNG}\\[0.5mm]
+  Khoảng cách giữa \tem{1} và các họ khác}
+  \vspace{1.5mm}
+  \begin{center}
+  \begin{tikzpicture}
+    % Headers
+    \node[anchor=west, font=\small\bfseries, text=muted] at (0, 3.9) {Enzyme};
+    \node[anchor=west, font=\small\bfseries, text=muted] at (2.1, 3.9) {Lớp};
+    \node[anchor=west, font=\small\bfseries, text=muted] at (3.6, 3.9) {Độ giống so với TEM-1};
+    \node[anchor=west, font=\small\bfseries, text=muted] at (11.1, 3.9) {Motif lớp A};
+    \draw[borderlight, line width=0.8pt] (0, 3.6) -- (13.3, 3.6);
+
+    % Row 1: SHV-1 64.9%
+    \node[anchor=west, font=\normalsize\bfseries, text=ink] at (0, 3.0) {SHV-1};
+    \node[anchor=west] at (2.1, 3.0) {\pill{tealbg}{teal}{Lớp A}};
+    \fill[cardbg, rounded corners=3pt] (3.6, 2.76) rectangle (9.6, 3.24);
+    \fill[teal, rounded corners=3pt] (3.6, 2.76) rectangle (7.49, 3.24);
+    \node[anchor=west, font=\normalsize\bfseries, text=teal] at (9.8, 3.0) {64,9\%};
+    \node[anchor=west, font=\small\bfseries, text=teal] at (11.1, 3.0) {Đủ 4/4};
+
+    % Row 2: CTX-M-15 37.8%
+    \node[anchor=west, font=\normalsize\bfseries, text=ink] at (0, 2.05) {CTX-M-15};
+    \node[anchor=west] at (2.1, 2.05) {\pill{tealbg}{teal}{Lớp A}};
+    \fill[cardbg, rounded corners=3pt] (3.6, 1.81) rectangle (9.6, 2.29);
+    \fill[teal!75, rounded corners=3pt] (3.6, 1.81) rectangle (5.87, 2.29);
+    \node[anchor=west, font=\normalsize\bfseries, text=ink] at (9.8, 2.05) {37,8\%};
+    \node[anchor=west, font=\small\bfseries, text=teal] at (11.1, 2.05) {Đủ 4/4};
+
+    % Row 3: AmpC 23.9%
+    \node[anchor=west, font=\normalsize\bfseries, text=ink] at (0, 1.1) {AmpC};
+    \node[anchor=west] at (2.1, 1.1) {\pill{coralbg}{coral}{Lớp C}};
+    \fill[cardbg, rounded corners=3pt] (3.6, 0.86) rectangle (9.6, 1.34);
+    \fill[coral!80, rounded corners=3pt] (3.6, 0.86) rectangle (5.03, 1.34);
+    \node[anchor=west, font=\normalsize\bfseries, text=coral] at (9.8, 1.1) {23,9\%};
+    \node[anchor=west, font=\small\color{coral}] at (11.1, 1.1) {Không đủ};
+
+    % Row 4: OXA-48 22.6%
+    \node[anchor=west, font=\normalsize\bfseries, text=ink] at (0, 0.15) {OXA-48};
+    \node[anchor=west] at (2.1, 0.15) {\pill{coralbg}{coral}{Lớp D}};
+    \fill[cardbg, rounded corners=3pt] (3.6, -0.09) rectangle (9.6, 0.39);
+    \fill[coral, rounded corners=3pt] (3.6, -0.09) rectangle (4.96, 0.39);
+    \node[anchor=west, font=\normalsize\bfseries, text=coral] at (9.8, 0.15) {22,6\%};
+    \node[anchor=west, font=\small\color{coral}] at (11.1, 0.15) {Không đủ};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{1.5mm}
+  {\centering\footnotesize\color{muted}4 motif xúc tác lớp A kiểm tra theo số Ambler: \textbf{\color{ink}\code{S70XXK} · \code{S130DN} · \code{E166} · \code{K234S/TG}}.\par}
+\end{frame}
+
+% ================================================================ 14. UPGMA TREE
+\begin{frame}{\eyebrow{PHẦN 3 · HỌ HÀNG \& KIỂM CHỨNG}\\[0.5mm]
+  Cây phân cụm UPGMA giữa các họ enzyme}
+  \vspace{-3mm}
+  \begin{center}
+    \includegraphics[width=12.6cm, trim=0 0 0 26, clip]{family_tree.png}\\[0.5mm]
+    {\scriptsize\color{muted}\textbf{\color{ink}TEM-1 ghép cặp gần nhất với SHV-1}, tách dần qua CTX-M-15, AmpC, OXA-48 (giả định tốc độ tiến hóa đều).}
+  \end{center}
+\end{frame}
+
+% ================================================================ 15. VERIFICATION
+\begin{frame}{\eyebrow{PHẦN 3 · HỌ HÀNG \& KIỂM CHỨNG}\\[0.5mm]
+  Kiểm chứng độ tin cậy của pipeline}
+  \vspace{-1mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \kpicard{tealbg}{tealborder}{5.95cm}{
+        {\fontsize{20pt}{22pt}\selectfont\bfseries\color{teal}1.759 / 1.760}\\[0.6mm]
+        {\small\bfseries\color{ink}Ca đột biến mô phỏng đúng đáp án}\\[0.4mm]
+        {\scriptsize\color{muted}1.500/1.500 ca thay thế khớp tuyệt đối}
+      }\\[1.6mm]
+      \kpicard{cardbg}{borderlight}{5.95cm}{
+        {\fontsize{20pt}{22pt}\selectfont\bfseries\color{ink}585 / 599 \small\color{teal}(97,7\%)}\\[0.6mm]
+        {\small\bfseries\color{ink}Khớp tệp đối chiếu \code{validation.csv}}\\[0.4mm]
+        {\scriptsize\color{muted}Mọi thay thế đơn khớp; lệch ở 6 ca chèn/xóa}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \kpicard{cardbg}{borderlight}{5.95cm}{
+        {\fontsize{20pt}{22pt}\selectfont\bfseries\color{ink}225 / 226}\\[0.6mm]
+        {\small\bfseries\color{ink}Đồng nhất giữa gap tuyến tính \& affine}\\[0.4mm]
+        {\scriptsize\color{muted}Chỉ duy nhất \tem{125} đổi cách gióng hàng}
+      }\\[1.6mm]
+      \kpicard{tealbg}{tealborder}{5.95cm}{
+        {\fontsize{20pt}{22pt}\selectfont\bfseries\color{teal}257 / 257}\\[0.6mm]
+        {\small\bfseries\color{ink}Kiểm thử đơn vị tự động vượt qua}\\[0.4mm]
+        {\scriptsize\color{muted}0 lỗi trên toàn bộ 8 bộ kiểm thử chức năng}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{1.6mm}
+  \begin{center}
+  \kpicard{amberbg}{amberborder}{13.1cm}{
+    \pill{white}{amber}{PHÁT HIỆN TỪ KIỂM TRA CHÉO} \enspace{\footnotesize\color{ink}Bắt được lỗi quy tắc ``ORF dài nhất'' chọn nhầm \code{ATG} thượng nguồn ở \textbf{\tem{102}, \tem{162}} (297 aa thay vì 286 aa) và hiệu chỉnh chuẩn theo vùng CDS.}
+  }
+  \end{center}
+\end{frame}
+
+% ================================================================ 16. TWO EDGE CASES
+\begin{frame}{\eyebrow{PHẦN 3 · HỌ HÀNG \& KIỂM CHỨNG}\\[0.5mm]
+  Khác biệt giữa gap tuyến tính và affine}
+  \vspace{1mm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \pill{amberbg}{amber}{CA MÔ PHỎNG · \code{frameshift\_086}}\\[1mm]
+      {\scriptsize\color{muted}Đáp án cấy vào là chèn 1 khối \code{GTAA} (4 nt) tại base 463.}\\[2mm]
+      \kpicard{coralbg}{coralborder}{6.0cm}{
+        {\footnotesize\bfseries\color{coral}Gap tuyến tính} \hfill {\scriptsize\color{coral}tách +1 nt \& +3 nt}\\[1.2mm]
+        {\scriptsize\ttfamily
+          \makebox[1.45cm][l]{TEM-1}CAT\textcolor{coral}{-}GGGGG\textcolor{coral}{---}ATCAT\\
+          \makebox[1.45cm][l]{}|||\phantom{A}|||||\phantom{AAA}|||||\\
+          \makebox[1.45cm][l]{Biến thể}CAT\textcolor{coral}{G}GGGGG\textcolor{coral}{TAA}ATCAT
+        }
+      }\\[1.8mm]
+      \kpicard{tealbg}{tealborder}{6.0cm}{
+        {\footnotesize\bfseries\color{teal}Gap affine} \hfill {\scriptsize\color{teal}gộp đúng 1 khối +4 nt}\\[1.2mm]
+        {\scriptsize\ttfamily
+          \makebox[1.45cm][l]{TEM-1}CATGGGGG\textcolor{teal}{----}ATCAT\\
+          \makebox[1.45cm][l]{}||||||||\phantom{AAAA}|||||\\
+          \makebox[1.45cm][l]{Biến thể}CATGGGGG\textcolor{teal}{GTAA}ATCAT
+        }
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \pill{coralbg}{coral}{CA THỰC TẾ · \tem{125} (R162S, W163R)}\\[1mm]
+      {\scriptsize\color{muted}DNA chỉ có thay thế, hoàn toàn không thêm bớt base.}\\[2mm]
+      \kpicard{coralbg}{coralborder}{6.0cm}{
+        {\footnotesize\bfseries\color{coral}Gap tuyến tính} \hfill {\scriptsize\color{coral}2 gap ảo (điểm -3 > -4)}\\[1.2mm]
+        {\scriptsize\ttfamily
+          \makebox[1.35cm][l]{TEM-1}TRLD\textcolor{coral}{-}RWEPEL\\
+          \makebox[1.35cm][l]{}||||\phantom{A}|\phantom{A}||||\\
+          \makebox[1.35cm][l]{TEM-125}TRLDSR\textcolor{coral}{-}EPEL
+        }
+      }\\[1.8mm]
+      \kpicard{tealbg}{tealborder}{6.0cm}{
+        {\footnotesize\bfseries\color{teal}Gap affine} \hfill {\scriptsize\color{teal}0 gap · đúng với DNA}\\[1.2mm]
+        {\scriptsize\ttfamily
+          \makebox[1.35cm][l]{TEM-1}TRLD\textcolor{teal}{RW}EPEL\\
+          \makebox[1.35cm][l]{}||||..||||\\
+          \makebox[1.35cm][l]{TEM-125}TRLD\textcolor{teal}{SR}EPEL
+        }
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================ 17. CONCLUSION & LIMITS
+\begin{frame}{\eyebrow{PHẦN 3 · HỌ HÀNG \& KIỂM CHỨNG}\\[0.5mm]
+  Kết luận chính và giới hạn nghiên cứu}
+  \vspace{2mm}
+  \begin{center}
+  \begin{tikzpicture}
+    \node[anchor=west, font=\fontsize{18pt}{20pt}\selectfont\bfseries, text=teal] at (0, 3.05) {01};
+    \node[anchor=west, text width=11.8cm, font=\normalsize, text=ink] at (1.1, 3.05)
+      {231 biến thể giữ trung bình \textbf{99,10\%} giống \tem{1}; thay thế dồn tại vài điểm nóng.};
+    \draw[borderlight, line width=0.65pt] (0, 2.50) -- (13.1, 2.50);
+
+    \node[anchor=west, font=\fontsize{18pt}{20pt}\selectfont\bfseries, text=teal] at (0, 1.95) {02};
+    \node[anchor=west, text width=11.8cm, font=\normalsize, text=ink] at (1.1, 1.95)
+      {Vẫn thuộc họ TEM; khoảng cách tới \textbf{SHV-1, CTX-M-15, AmpC, OXA-48} khớp lớp Ambler.};
+    \draw[borderlight, line width=0.65pt] (0, 1.40) -- (13.1, 1.40);
+
+    \node[anchor=west, font=\fontsize{18pt}{20pt}\selectfont\bfseries, text=teal] at (0, 0.85) {03};
+    \node[anchor=west, text width=11.8cm, font=\normalsize, text=ink] at (1.1, 0.85)
+      {Pipeline đúng \textbf{1.759/1.760} ca mô phỏng; kiểm tra chéo phát hiện lỗi ORF và ca \tem{125}.};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{2mm}
+  \kpicard{cardbg}{borderlight}{13.1cm}{
+    \pill{amberbg}{amber}{GIỚI HẠN NGHIÊN CỨU}\\[1mm]
+    {\footnotesize\color{muted}Điểm BLOSUM62 và độ tương đồng trình tự chỉ phản ánh mức bảo tồn, không chứng minh thay đổi chức năng hay quan hệ tiến hóa trực tiếp; đề tài chưa có thực nghiệm đo kháng kháng sinh.}
+  }\\[1.5mm]
+  {\flushright\small\bfseries\color{teal}Cảm ơn thầy cô và các bạn đã lắng nghe!\par}
+\end{frame}
+
+\end{document}
