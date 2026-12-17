@@ -22,6 +22,8 @@
 \definecolor{tealdark}{RGB}{11, 88, 82}
 \definecolor{tealbg}{RGB}{240, 253, 250}
 \definecolor{tealborder}{RGB}{159, 224, 218}
+\definecolor{dpgray}{RGB}{241, 245, 249}
+\definecolor{dpteal}{RGB}{224, 245, 240}
 \definecolor{coral}{RGB}{220, 38, 38}
 \definecolor{coralbg}{RGB}{254, 242, 242}
 \definecolor{coralborder}{RGB}{245, 181, 181}
@@ -83,6 +85,12 @@
       text width=#1, inner sep=5.5pt, inner xsep=9pt, align=left] (qb) {#2};
     \draw[teal, line width=1.8pt] ([xshift=0.9pt, yshift=-2.5pt]qb.north west) -- ([xshift=0.9pt, yshift=2.5pt]qb.south west);
   \end{tikzpicture}%
+}
+
+% Compact card helper (Slide 8 bottom bar)
+\newcommand{\compactcard}[5]{%
+  \tikz\node[rectangle, rounded corners=4pt, fill=#1, draw=#2, line width=0.65pt,
+    text width=#3, inner sep=#4, align=left] {#5};%
 }
 
 \begin{document}
@@ -346,68 +354,135 @@
   \end{center}
 \end{frame}
 
-% ================================================================ 8. PROTEIN SIMILARITY & ALIGNMENT
+% ================================================================ 8. PROTEIN LEVEL (MERGED)
 \begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
-  Đo tương đồng: Identity và Similarity}
-  \vspace{-1.5mm}
+  Mức ảnh hưởng của đột biến trên protein}
+  \vspace{-4.8mm}
+  {\scriptsize\color{muted}Protein của biến thể giống hay khác như thế nào so với protein tham chiếu \tem{1}?}\\[0.4mm]
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \kpicard{cardbg}{borderlight}{5.95cm}{
-        \pill{white}{ink}{IDENTITY · ĐỘ GIỐNG HỆT}\\[1.5mm]
-        {\normalsize\bfseries\color{ink}\code{= số cột khớp (|) / L}}\\[0.8mm]
-        {\footnotesize\color{muted}Chỉ tính các vị trí hai amino acid trùng khớp hoàn toàn.}
-      }
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \kpicard{tealbg}{tealborder}{5.95cm}{
-        \pill{white}{teal}{SIMILARITY · CẦN BLOSUM62}\\[1.5mm]
-        {\normalsize\bfseries\color{tealdark}\code{= (khớp + cột > 0) / L}}\\[0.8mm]
-        {\footnotesize\color{ink}Cộng thêm thay thế bảo thủ có điểm BLOSUM62 \textbf{> 0} (+).}
-      }
-    \end{column}
-  \end{columns}
-  \vspace{2mm}
-  {\centering
-  \kpicard{cardbg}{borderlight}{13.1cm}{
-    {\small\bfseries\color{ink}Ví dụ gióng hàng toàn cục: \tem{1} vs \tem{3} (286 aa)} \hfill \pill{white}{teal}{NW · BLOSUM62 · gap = -4}\\[1.5mm]
-    {\footnotesize\ttfamily\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.05}
-    \begin{tabular}{@{}l@{\hspace{5mm}}c@{\hspace{7mm}}c@{\hspace{7mm}}c@{}}
-      {\color{muted}Vị trí} & 37(39) & 102(104) & 236(238) \\
-      \tem{1} & ...AED\textcolor{teal}{\textbf{Q}}LGA... & ...DLV\textcolor{teal}{\textbf{E}}YSP... & ...SGA\textcolor{coral}{\textbf{G}}ERG... \\
-      & |||\textcolor{teal}{\textbf{+}}||| & |||\textcolor{teal}{\textbf{+}}||| & |||\textcolor{coral}{\textbf{.}}||| \\
-      \tem{3} & ...AED\textcolor{teal}{\textbf{K}}LGA... & ...DLV\textcolor{teal}{\textbf{K}}YSP... & ...SGA\textcolor{coral}{\textbf{S}}ERG... \\
-      {\color{muted}BLOSUM62} & \textcolor{teal}{\textbf{+1 (>0)}} & \textcolor{teal}{\textbf{+1 (>0)}} & \textcolor{muted}{\textbf{0 ($\le$0)}} \\
-    \end{tabular}}\\[1.5mm]
-    {\footnotesize\color{ink}\textbf{Identity:} 283/286 = \textbf{98,95\%} \quad·\quad \textbf{Similarity:} (283 + \textcolor{teal}{\textbf{2}})/286 = \textcolor{teal}{\textbf{99,65\%}} \hfill {\color{muted}3 điểm đổi (Ambler 39, 104, 238)}}
-  }\par}
-\end{frame}
+    \begin{column}{0.535\textwidth}
+      \begin{tikzpicture}[
+        dpbase/.style={rectangle, rounded corners=2.2pt, minimum width=6.6mm, minimum height=4.4mm,
+          inner sep=0pt, font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, anchor=center},
+        dpneg/.style={dpbase, fill=coralbg, draw=coralborder, line width=0.45pt, text=coral},
+        dpneu/.style={dpbase, fill=dpgray, draw=borderlight, line width=0.45pt, text=ink},
+        dptl/.style={dpbase, fill=dpteal, draw=tealborder, line width=0.45pt, text=tealdark},
+        dppath/.style={line width=0.85pt, draw=ink, text=ink}
+      ]
+        % Outer left card
+        \draw[rounded corners=4pt, fill=cardbg, draw=borderlight, line width=0.65pt] (0, 0) rectangle (7.42, -5.50);
+        \node[anchor=west, font=\fontsize{6.1pt}{7.2pt}\selectfont\bfseries, text=ink] at (0.20, -0.28)
+          {1. Gióng hàng protein \& \code{matrix\_score}};
+        \node[anchor=east, font=\fontsize{4.8pt}{5.8pt}\selectfont\ttfamily, text=teal] at (7.22, -0.28)
+          {NW · BLOSUM62 · gap=-4};
 
-% ================================================================ 9. BLOSUM62 MATRIX & CONSERVATION SUMMARY
-\begin{frame}{\eyebrow{PHẦN 2 · PHÂN TÍCH BIẾN THỂ}\\[0.5mm]
-  Ma trận BLOSUM62 và mức bảo tồn}
-  \vspace{-3.2mm}
-  \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.60\textwidth}
-      \centering
-      \includegraphics[width=0.90\linewidth]{BLOSUM62.png}\\[1.5mm]
-      {\scriptsize\color{muted}Hình: Ma trận điểm BLOSUM62 (Nguồn: LabXchange, Harvard University).}
+        % Top two mini-cards
+        \draw[rounded corners=3pt, fill=white, draw=borderlight, line width=0.55pt] (0.22, -0.50) rectangle (3.64, -1.72);
+        \node[anchor=north west, text width=3.20cm, inner sep=0pt, align=left] at (0.33, -0.60) {%
+          {\fontsize{5.5pt}{6.4pt}\selectfont\bfseries\color{ink}So với gióng hàng DNA}\\[0.5mm]
+          {\fontsize{5.0pt}{6.1pt}\selectfont\color{muted}DNA dùng khớp +2 / lệch -1; protein tra \code{D[a][b]} từ BLOSUM62.}%
+        };
+
+        \draw[rounded corners=3pt, fill=tealbg, draw=tealborder, line width=0.55pt] (3.78, -0.50) rectangle (7.20, -1.72);
+        \node[anchor=north west, text width=3.20cm, inner sep=0pt, align=left] at (3.89, -0.60) {%
+          {\fontsize{5.5pt}{6.4pt}\selectfont\bfseries\color{tealdark}Identity \& Similarity}\\[0.6mm]
+          {\fontsize{5.0pt}{6.2pt}\selectfont\ttfamily\color{tealdark}Id = khớp/L\\Sim = (khớp + D>0)/L}%
+        };
+
+        % White example card
+        \draw[rounded corners=3.5pt, fill=white, draw=borderlight, line width=0.55pt] (0.22, -1.84) rectangle (7.20, -5.32);
+        \node[anchor=west, font=\fontsize{4.85pt}{5.8pt}\selectfont\bfseries, text=ink] at (0.34, -2.04)
+          {Ví dụ \code{matrix\_score}: EDQL (\tem{1}) vs EDKL (\tem{3})};
+        \node[anchor=east, font=\fontsize{4.85pt}{5.8pt}\selectfont\bfseries, text=teal] at (7.08, -2.04)
+          {Q$\to$K (+1) · điểm = 16};
+
+        % Column headers (--, E, D, K, L)
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=ink] at (1.08, -2.42) {--};
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=ink] at (1.82, -2.42) {E};
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=ink] at (2.56, -2.42) {D};
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=teal] at (3.30, -2.42) {K};
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=ink] at (4.04, -2.42) {L};
+
+        % Row headers (--, E, D, Q, L)
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=ink] at (0.56, -2.84) {--};
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=ink] at (0.56, -3.38) {E};
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=ink] at (0.56, -3.92) {D};
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=teal] at (0.56, -4.46) {Q};
+        \node[font=\fontsize{5.9pt}{6pt}\selectfont\ttfamily\bfseries, text=ink] at (0.56, -5.00) {L};
+
+        % Row 0 (--)
+        \node[dpneu, dppath] at (1.08, -2.84) {0};
+        \node[dpneg] at (1.82, -2.84) {-4};
+        \node[dpneg] at (2.56, -2.84) {-8};
+        \node[dpneg] at (3.30, -2.84) {-12};
+        \node[dpneg] at (4.04, -2.84) {-16};
+
+        % Row 1 (E)
+        \node[dpneg] at (1.08, -3.38) {-4};
+        \node[dptl, dppath] at (1.82, -3.38) {5};
+        \node[dpneu] at (2.56, -3.38) {1};
+        \node[dpneg] at (3.30, -3.38) {-3};
+        \node[dpneg] at (4.04, -3.38) {-7};
+
+        % Row 2 (D)
+        \node[dpneg] at (1.08, -3.92) {-8};
+        \node[dpneu] at (1.82, -3.92) {1};
+        \node[dptl, dppath] at (2.56, -3.92) {11};
+        \node[dptl] at (3.30, -3.92) {7};
+        \node[dpneu] at (4.04, -3.92) {3};
+
+        % Row 3 (Q)
+        \node[dpneg] at (1.08, -4.46) {-12};
+        \node[dpneg] at (1.82, -4.46) {-3};
+        \node[dptl] at (2.56, -4.46) {7};
+        \node[dptl, dppath] at (3.30, -4.46) {12};
+        \node[dptl] at (4.04, -4.46) {8};
+
+        % Row 4 (L)
+        \node[dpneg] at (1.08, -5.00) {-16};
+        \node[dpneg] at (1.82, -5.00) {-7};
+        \node[dpneu] at (2.56, -5.00) {3};
+        \node[dptl] at (3.30, -5.00) {8};
+        \node[dptl, dppath] at (4.04, -5.00) {16};
+
+        % Right compact alignment callout
+        \node[rectangle, rounded corners=3pt, fill=cardbg, draw=borderlight, line width=0.55pt,
+          text width=2.20cm, inner sep=4.5pt, align=left] at (5.84, -3.90) {%
+          {\fontsize{5.8pt}{6.8pt}\selectfont\ttfamily\bfseries
+            ED\textcolor{teal}{Q}L\\
+            ||\textcolor{teal}{+}|\\
+            ED\textcolor{teal}{K}L%
+          }\\[1.2mm]
+          {\fontsize{5.1pt}{6.1pt}\selectfont\color{ink}Ô (Q,K): 11 + 1 = \textbf{12} (DNA sẽ bị trừ -1).}\\[1.2mm]
+          {\fontsize{5.1pt}{6.1pt}\selectfont\bfseries\color{teal}Id: 75\% · Sim: 100\%}%
+        };
+      \end{tikzpicture}
     \end{column}
-    \begin{column}{0.37\textwidth}
-      \kpicard{tealbg}{tealborder}{4.45cm}{
-        \pill{white}{teal}{TỔNG HỢP 231 BIẾN THỂ}\\[1.8mm]
-        {\fontsize{23pt}{25pt}\selectfont\bfseries\color{teal}99,10\%} {\footnotesize\color{muted}Identity TB}\\[1.2mm]
-        {\footnotesize\color{ink}Similarity TB đạt \textbf{\color{teal}99,46\%}\\
-        Gần nhất: \textbf{99,65\%} (1 aa)\\
-        Xa nhất: \textcolor{coral}{\textbf{96,15\%}} (\tem{194}, 11/286 aa)}
-      }\\[2.5mm]
-      \kpicard{cardbg}{borderlight}{4.45cm}{
-        \pill{white}{teal}{ĐỌC MA TRẬN BLOSUM62}\\[1.8mm]
-        {\footnotesize\color{ink}\textbf{> 0:} bảo thủ (+ Similarity)\\
-        \textbf{$\le$ 0:} khác biệt tính chất lý hóa}\\[1mm]
-        {\scriptsize\color{muted}\tem{3}: \textbf{Q$\to$K (+1)}, \textbf{E$\to$K (+1)}, \textbf{G$\to$S (0)}}
-      }
+    \begin{column}{0.445\textwidth}
+      \begin{tikzpicture}
+        % Outer right card (exact same height 5.50cm)
+        \draw[rounded corners=4pt, fill=cardbg, draw=borderlight, line width=0.65pt] (0, 0) rectangle (6.22, -5.50);
+        \node[anchor=west, font=\fontsize{6.6pt}{7.6pt}\selectfont\bfseries, text=ink] at (0.20, -0.30)
+          {2. Ma trận điểm BLOSUM62};
+        \node[anchor=west, font=\fontsize{5.2pt}{6pt}\selectfont, text=muted] at (0.20, -0.56)
+          {Điểm thay thế tiến hóa giữa 20 amino acid (> 0 là bảo thủ):};
+
+        % White image frame
+        \draw[rounded corners=3.5pt, fill=white, draw=borderlight, line width=0.55pt] (0.22, -0.78) rectangle (6.00, -5.06);
+        \node[inner sep=0pt] at (3.11, -2.92)
+          {\includegraphics[width=5.56cm, height=4.04cm, keepaspectratio]{BLOSUM62.png}};
+
+        % Source attribution
+        \node[anchor=center, font=\fontsize{5.3pt}{6pt}\selectfont, text=muted] at (3.11, -5.28)
+          {Nguồn: \textbf{LabXchange} (Harvard University)};
+      \end{tikzpicture}
     \end{column}
   \end{columns}
+  \vspace{0.8mm}
+  {\centering
+  \compactcard{tealbg}{tealborder}{13.65cm}{3.2pt}{%
+    {\fontsize{5.6pt}{6.6pt}\selectfont\color{ink}\textbf{Tổng hợp 231 biến thể:} Identity TB \textcolor{teal}{\textbf{99,10\%}} · Similarity TB \textcolor{teal}{\textbf{99,46\%}} \hfill {\color{muted}Gần nhất: \textbf{\color{ink}99,65\%} (1 aa) · Xa nhất: \textcolor{coral}{\textbf{96,15\%}} ở \tem{194} (11/286 aa)}}%
+  }\par}
 \end{frame}
 
 % ================================================================ 9. TEM-3 CASE STUDY

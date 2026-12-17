@@ -174,6 +174,13 @@
   .b-zero { background: #F1F5F9; color: #475569; border: 1.5px solid #CBD5E1; }
   .b-neg  { background: #FEE2E2; color: #B91C1C; }
   .b-hit  { outline: 2.5px solid #0F172A; outline-offset: -1px; }
+  table.dpgrid { border-collapse: separate; border-spacing: 5px; font-family: 'Roboto Mono', Consolas, monospace; font-size: 15px; text-align: center; }
+  table.dpgrid th { font-weight: 700; color: var(--slate); padding: 2px 4px; }
+  table.dpgrid td { width: 42px; height: 32px; border-radius: 6px; font-weight: 700; }
+  .dp-neg { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .dp-neu { background: #F1F5F9; color: var(--slate); border: 1px solid var(--border); }
+  .dp-tl  { background: #E0F5F0; color: var(--teal-dark); border: 1px solid var(--teal-border); }
+  .dp-path { outline: 2px solid var(--slate); outline-offset: -1px; color: var(--slate); }
 </style>
 </head>
 <body>
@@ -231,7 +238,7 @@
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>2</strong> / 18</span>
+    <span class="pnum"><strong>2</strong> / 17</span>
   </div>
 </section>
 
@@ -275,7 +282,7 @@
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>3</strong> / 18</span>
+    <span class="pnum"><strong>3</strong> / 17</span>
   </div>
 </section>
 
@@ -309,7 +316,7 @@
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>4</strong> / 18</span>
+    <span class="pnum"><strong>4</strong> / 17</span>
   </div>
 </section>
 
@@ -363,7 +370,7 @@
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>5</strong> / 18</span>
+    <span class="pnum"><strong>5</strong> / 17</span>
   </div>
 </section>
 
@@ -414,7 +421,7 @@
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>6</strong> / 18</span>
+    <span class="pnum"><strong>6</strong> / 17</span>
   </div>
 </section>
 
@@ -463,91 +470,91 @@
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>7</strong> / 18</span>
+    <span class="pnum"><strong>7</strong> / 17</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 8 (UPDATED) ==================== -->
+<!-- ==================== SLIDE 8 (MERGED) ==================== -->
 <section class="slide">
   <div class="kicker">PHẦN 2 · PHÂN TÍCH BIẾN THỂ</div>
-  <h2 class="title" style="margin-bottom:26px;">Đo tương đồng: Identity và Similarity</h2>
+  <h2 class="title tight">Mức ảnh hưởng của đột biến trên protein</h2>
+  <div class="subtitle-lead">Protein của biến thể giống hay khác như thế nào so với protein tham chiếu TEM-1?</div>
 
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-bottom:24px;">
-    <div class="card" style="padding:20px 26px;">
-      <span class="badge">IDENTITY · ĐỘ GIỐNG HỆT</span>
-      <div class="mono" style="font-size:21px; font-weight:700; color:var(--slate); margin-bottom:8px;">= số cột khớp (|) / L</div>
-      <div style="font-size:18.5px; color:var(--muted);">Chỉ tính các vị trí hai amino acid trùng khớp hoàn toàn.</div>
+  <div style="display:grid; grid-template-columns: 1.15fr 0.92fr; gap:20px; align-items:stretch; margin-bottom:14px;">
+    <!-- LEFT CARD -->
+    <div class="card" style="padding:16px 20px; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:18.5px; font-weight:700;">1. Gióng hàng protein &amp; <span class="mono">matrix_score</span></span>
+          <span class="mono" style="font-size:13.5px; color:var(--teal); font-weight:700;">NW · BLOSUM62 · gap = -4</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+          <div style="background:#FFF; border:1.5px solid var(--border); border-radius:9px; padding:8px 11px;">
+            <div style="font-size:14.5px; font-weight:700; color:var(--slate);">So với gióng hàng trên gene (DNA)</div>
+            <div style="font-size:13px; color:var(--muted); margin-top:2px;">DNA chỉ dùng khớp +2 / lệch -1; protein tra <span class="mono">D[a][b]</span> từ BLOSUM62.</div>
+          </div>
+          <div style="background:var(--teal-bg); border:1.5px solid var(--teal-border); border-radius:9px; padding:8px 11px;">
+            <div style="font-size:14.5px; font-weight:700; color:var(--teal-dark);">Identity &amp; Similarity</div>
+            <div class="mono" style="font-size:13px; color:var(--teal-dark); margin-top:2px;">Id = khớp/L · Sim = (khớp + D&gt;0)/L</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:1.5px solid var(--border); border-radius:10px; padding:11px 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:14.5px; font-weight:700; margin-bottom:8px;">
+          <span>Ví dụ <span class="mono">matrix_score</span>: EDQL (TEM-1) vs EDKL (TEM-3)</span>
+          <span style="color:var(--teal);">Q→K (+1) · điểm = 16</span>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <table class="dpgrid">
+            <thead>
+              <tr><th></th><th>–</th><th>E</th><th>D</th><th style="color:var(--teal);">K</th><th>L</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>–</th><td class="dp-neu dp-path">0</td><td class="dp-neg">-4</td><td class="dp-neg">-8</td><td class="dp-neg">-12</td><td class="dp-neg">-16</td></tr>
+              <tr><th>E</th><td class="dp-neg">-4</td><td class="dp-tl dp-path">5</td><td class="dp-neu">1</td><td class="dp-neg">-3</td><td class="dp-neg">-7</td></tr>
+              <tr><th>D</th><td class="dp-neg">-8</td><td class="dp-neu">1</td><td class="dp-tl dp-path">11</td><td class="dp-tl">7</td><td class="dp-neu">3</td></tr>
+              <tr><th style="color:var(--teal);">Q</th><td class="dp-neg">-12</td><td class="dp-neg">-3</td><td class="dp-tl">7</td><td class="dp-tl dp-path">12</td><td class="dp-tl">8</td></tr>
+              <tr><th>L</th><td class="dp-neg">-16</td><td class="dp-neg">-7</td><td class="dp-neu">3</td><td class="dp-tl">8</td><td class="dp-tl dp-path">16</td></tr>
+            </tbody>
+          </table>
+          <div style="flex:1; background:var(--card-bg); border:1.5px solid var(--border); border-radius:9px; padding:10px 12px;">
+            <pre class="mono" style="font-size:15px; line-height:1.35; font-weight:700; margin-bottom:8px;">ED<span style="color:var(--teal);">Q</span>L
+||<span style="color:var(--teal);">+</span>|
+ED<span style="color:var(--teal);">K</span>L</pre>
+            <div style="font-size:13px; color:var(--slate); line-height:1.35; margin-bottom:8px;">Ô (Q,K): 11 + 1 = <strong>12</strong> (DNA sẽ bị trừ -1).</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--teal);">Id: 75% · Sim: 100%</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="card teal" style="padding:20px 26px;">
-      <span class="badge">SIMILARITY · CẦN BLOSUM62</span>
-      <div class="mono" style="font-size:21px; font-weight:700; color:var(--teal-dark); margin-bottom:8px;">= (khớp + cột &gt; 0) / L</div>
-      <div style="font-size:18.5px; color:var(--slate);">Cộng thêm thay thế bảo thủ có điểm BLOSUM62 <strong>&gt; 0</strong> (+).</div>
+
+    <!-- RIGHT CARD -->
+    <div class="card" style="padding:16px 20px; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div style="font-size:18.5px; font-weight:700; margin-bottom:3px;">2. Ma trận điểm BLOSUM62</div>
+        <div style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
+          Điểm thay thế tiến hóa giữa 20 amino acid (lớn hơn 0 là thay thế bảo thủ):
+        </div>
+      </div>
+      <div style="background:#FFFFFF; border:1.5px solid var(--border); border-radius:10px; padding:8px; display:flex; align-items:center; justify-content:center; flex:1;">
+        <img src="assets/BLOSUM62.png" alt="Ma trận điểm BLOSUM62" style="max-width:100%; max-height:315px; object-fit:contain;">
+      </div>
+      <div style="font-size:13.5px; color:var(--muted); text-align:center; margin-top:8px;">
+        Nguồn: <strong>LabXchange</strong> (Harvard University)
+      </div>
     </div>
   </div>
 
-  <div class="card" style="padding:22px 28px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <span style="font-size:21px; font-weight:700;">Ví dụ gióng hàng toàn cục: TEM-1 vs TEM-3 (286 aa)</span>
-      <span class="badge" style="margin:0;">NW · BLOSUM62 · gap = -4</span>
-    </div>
-    <pre class="mono" style="font-size:17.5px; line-height:1.45; color:var(--slate); background:#FFFFFF; padding:14px 18px; border-radius:9px; border:1.5px solid var(--border); margin-bottom:14px;">Vị trí     37(39)           102(104)         236(238)
-TEM-1   ...AED<strong style="color:#0F766E;">Q</strong>LGA...    ...DLV<strong style="color:#0F766E;">E</strong>YSP...    ...SGA<strong style="color:#DC2626;">G</strong>ERG...
-           |||<strong style="color:#0F766E;">+</strong>|||          |||<strong style="color:#0F766E;">+</strong>|||          |||<strong style="color:#DC2626;">.</strong>|||
-TEM-3   ...AED<strong style="color:#0F766E;">K</strong>LGA...    ...DLV<strong style="color:#0F766E;">K</strong>YSP...    ...SGA<strong style="color:#DC2626;">S</strong>ERG...
-BLOSUM62   <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong style="color:#64748B;">0 (≤0)</strong></pre>
-    <div style="display:flex; justify-content:space-between; font-size:18.5px; color:var(--slate);">
-      <span><strong>Identity:</strong> 283/286 = <strong>98,95%</strong> &nbsp;·&nbsp; <strong>Similarity:</strong> (283 + <strong style="color:var(--teal);">2</strong>)/286 = <strong style="color:var(--teal);">99,65%</strong></span>
-      <span style="color:var(--muted);">3 vị trí đổi AA (Ambler 39, 104, 238)</span>
-    </div>
+  <!-- Secondary compact stats footer bar -->
+  <div class="card teal" style="padding:10px 20px; display:flex; justify-content:space-between; align-items:center; font-size:16px;">
+    <span><strong>Tổng hợp 231 biến thể:</strong> Identity TB <strong style="color:var(--teal);">99,10%</strong> · Similarity TB <strong style="color:var(--teal);">99,46%</strong></span>
+    <span style="color:var(--muted);">Gần nhất: <strong style="color:var(--slate);">99,65%</strong> (khác 1 aa) · Xa nhất: <strong style="color:var(--red);">96,15%</strong> ở TEM-194 (khác 11/286 aa)</span>
   </div>
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>8</strong> / 18</span>
-  </div>
-</section>
-
-<!-- ==================== SLIDE 9 (UPDATED) ==================== -->
-<section class="slide">
-  <div class="kicker">PHẦN 2 · PHÂN TÍCH BIẾN THỂ</div>
-  <h2 class="title" style="margin-bottom:24px;">Ma trận BLOSUM62 và mức bảo tồn</h2>
-
-  <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap:30px; align-items:center;">
-    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
-      <img src="assets/BLOSUM62.png" alt="Ma trận điểm BLOSUM62" style="max-width:100%; max-height:455px; object-fit:contain;">
-      <div style="font-size:15px; color:var(--muted); text-align:center;">
-        Hình: Ma trận điểm BLOSUM62 (Nguồn: LabXchange, Harvard University).
-      </div>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:20px;">
-      <div class="card teal" style="padding:22px 26px;">
-        <span class="badge">TỔNG HỢP 231 BIẾN THỂ</span>
-        <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:10px;">
-          <span style="font-size:48px; font-weight:800; color:var(--teal); line-height:1;">99,10%</span>
-          <span style="font-size:19px; color:var(--muted);">Identity TB</span>
-        </div>
-        <div style="font-size:19px; line-height:1.5;">
-          Similarity TB đạt <strong style="color:var(--teal);">99,46%</strong><br>
-          Gần nhất: <strong>99,65%</strong> (1 aa)<br>
-          Xa nhất: <strong style="color:var(--red);">96,15%</strong> (TEM-194, 11/286 aa)
-        </div>
-      </div>
-      <div class="card" style="padding:20px 26px;">
-        <span class="badge">ĐỌC MA TRẬN BLOSUM62</span>
-        <div style="font-size:18.5px; line-height:1.5; margin-bottom:8px;">
-          <strong>&gt; 0:</strong> bảo thủ (+ Similarity)<br>
-          <strong>≤ 0:</strong> khác biệt tính chất lý hóa
-        </div>
-        <div style="font-size:17px; color:var(--muted);">
-          TEM-3: <strong>Q→K (+1)</strong>, <strong>E→K (+1)</strong>, <strong>G→S (0)</strong>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>9</strong> / 18</span>
+    <span class="pnum"><strong>8</strong> / 17</span>
   </div>
 </section>
 
@@ -626,7 +633,7 @@ BLOSUM62   <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong s
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>10</strong> / 18</span>
+    <span class="pnum"><strong>9</strong> / 17</span>
   </div>
 </section>
 
@@ -645,7 +652,7 @@ BLOSUM62   <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong s
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>11</strong> / 18</span>
+    <span class="pnum"><strong>10</strong> / 17</span>
   </div>
 </section>
 
@@ -691,7 +698,7 @@ BLOSUM62   <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong s
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>12</strong> / 18</span>
+    <span class="pnum"><strong>11</strong> / 17</span>
   </div>
 </section>
 
@@ -723,7 +730,7 @@ BLOSUM62   <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong s
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>13</strong> / 18</span>
+    <span class="pnum"><strong>12</strong> / 17</span>
   </div>
 </section>
 
@@ -776,7 +783,7 @@ BLOSUM62   <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong s
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>14</strong> / 18</span>
+    <span class="pnum"><strong>13</strong> / 17</span>
   </div>
 </section>
 
@@ -797,7 +804,7 @@ BLOSUM62   <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong s
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>15</strong> / 18</span>
+    <span class="pnum"><strong>14</strong> / 17</span>
   </div>
 </section>
 
@@ -836,7 +843,7 @@ BLOSUM62   <strong style="color:#0F766E;">+1 (&gt;0)</strong>          <strong s
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>16</strong> / 18</span>
+    <span class="pnum"><strong>15</strong> / 17</span>
   </div>
 </section>
 
@@ -899,7 +906,7 @@ TEM-125   TRLD<span style="color:var(--teal); font-weight:700;">SR</span>EPEL</p
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>17</strong> / 18</span>
+    <span class="pnum"><strong>16</strong> / 17</span>
   </div>
 </section>
 
@@ -936,7 +943,7 @@ TEM-125   TRLD<span style="color:var(--teal); font-weight:700;">SR</span>EPEL</p
 
   <div class="footer">
     <span>Nhóm 3 · Phân tích biến thể <i>bla</i><sub>TEM</sub></span>
-    <span class="pnum"><strong>18</strong> / 18</span>
+    <span class="pnum"><strong>17</strong> / 17</span>
   </div>
 </section>
 

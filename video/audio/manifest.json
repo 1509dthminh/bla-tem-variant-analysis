@@ -1,0 +1,49 @@
+{
+  "voice": "vi-VN-HoaiMyNeural",
+  "rate": "+5%",
+  "total_duration": 127.728,
+  "segments": [
+    {
+      "id": "s01_hook",
+      "title": "Mở hộp đen End-to-End",
+      "file": "s01_hook.mp3",
+      "duration": 12.288,
+      "start_estimate": 0.0
+    },
+    {
+      "id": "s02_dna_codon",
+      "title": "Lướt nửa đầu DNA & Codon",
+      "file": "s02_dna_codon.mp3",
+      "duration": 21.624,
+      "start_estimate": 12.288
+    },
+    {
+      "id": "s03_policy_contrast",
+      "title": "Chính sách điểm DNA vs Protein",
+      "file": "s03_policy_contrast.mp3",
+      "duration": 22.872,
+      "start_estimate": 33.912
+    },
+    {
+      "id": "s04_blosum_anatomy",
+      "title": "Giải phẫu ma trận BLOSUM62",
+      "file": "s04_blosum_anatomy.mp3",
+      "duration": 29.016,
+      "start_estimate": 56.784
+    },
+    {
+      "id": "s05_dp_similarity",
+      "title": "Bảng DP & chỉ số Similarity",
+      "file": "s05_dp_similarity.mp3",
+      "duration": 23.712,
+      "start_estimate": 85.8
+    },
+    {
+      "id": "s06_end_to_end_close",
+      "title": "Chuẩn Ambler, kiểm tra chéo & UPGMA",
+      "file": "s06_end_to_end_close.mp3",
+      "duration": 18.216,
+      "start_estimate": 109.512
+    }
+  ]
+}
